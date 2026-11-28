@@ -30,3 +30,14 @@ My name is Linda Mosep, and I'm the founder of LinTech software development with
 - 🌐 Uber API
 - 🌐 Not open source APIs
 - 🌐 more...
+
+## 📊 GitHub Contributions
+
+<!-- GitHub shows private contributions as counts, not as repository names or details. -->
+![LindaMosep's contribution graph](https://github-readme-activity-graph.vercel.app/graph?username=LindaMosep&theme=github-compact&bg_color=0d1117&color=c9d1d9&line=58a6ff&point=1f6feb&area=true&hide_border=true)
+
+## 📈 GitHub Stats
+
+![LindaMosep's GitHub stats](https://github-readme-stats.vercel.app/api?username=LindaMosep&show_icons=true&theme=github_dark&hide_border=true)
+
+![Top languages](https://github-readme-stats.vercel.app/api/top-langs/?username=LindaMosep&layout=compact&theme=github_dark&hide_border=true)
