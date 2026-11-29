@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="300" viewBox="0 0 800 300" role="img" aria-label="Activity · last 30 days">
+<title>Activity · last 30 days</title><style>
+:root{--bg1:#05070f;--bg2:#0b1224;--fg:#e8f1ff;--mut:#7f8fb0;--line:#1c2a4a;--tile:#0e1730;--c1:#00e5ff;--c2:#b26bff;--c3:#ff2bd6;--c4:#7cff6b}
+@media (prefers-color-scheme:light){:root{--bg1:#f4f7ff;--bg2:#e6ecfb;--fg:#0b1530;--mut:#55658a;--line:#c5d1ee;--tile:#ffffff;--c1:#0097c4;--c2:#7a35e0;--c3:#d4149f;--c4:#1f9d3a}}
+text{font-family:'Inter','SF Pro Display','Segoe UI',Helvetica,Arial,sans-serif}
+.t{fill:var(--fg)}.m{fill:var(--mut)}.a{fill:var(--c1)}
+.h{font-size:11px;letter-spacing:.22em;font-weight:600}.big{font-size:26px;font-weight:700}.sm{font-size:11px}
+.sweep{animation:sw 5.5s ease-in-out infinite}
+@keyframes sw{0%{transform:translateX(-340px)}55%,100%{transform:translateX(1000px)}}
+.glow{animation:gl 3.6s ease-in-out infinite}
+@keyframes gl{0%,100%{opacity:.55}50%{opacity:1}}
+.draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:dr 2.2s .3s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.fade{opacity:0;animation:fi .9s ease-out forwards}
+@keyframes fi{to{opacity:1}}
+.dot{animation:pl 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pl{0%,100%{transform:scale(1)}50%{transform:scale(1.7)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.draw{stroke-dashoffset:0}.fade{opacity:1}}
+</style>
+<defs>
+<linearGradient id="bga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--bg1)"/><stop offset="1" stop-color="var(--bg2)"/></linearGradient>
+<linearGradient id="aca" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--c1)"/><stop offset=".55" stop-color="var(--c2)"/><stop offset="1" stop-color="var(--c3)"/></linearGradient>
+<linearGradient id="swa" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#9fe9ff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="ara" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--c1)" stop-opacity=".45"/><stop offset="1" stop-color="var(--c1)" stop-opacity="0"/></linearGradient>
+<filter id="gfa" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<clipPath id="cpa"><rect width="800" height="300" rx="16"/></clipPath>
+<pattern id="gra" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--line)" stroke-width=".5" opacity=".5"/></pattern>
+</defs>
+<g clip-path="url(#cpa)">
+<rect width="800" height="300" fill="url(#bga)"/><rect width="800" height="300" fill="url(#gra)"/>
+<circle cx="740" cy="-20" r="140" fill="var(--c2)" opacity=".13" class="glow"/><circle cx="40" cy="310" r="120" fill="var(--c1)" opacity=".10" class="glow"/>
+<rect x="0" y="0" width="3" height="300" fill="url(#aca)"/>
+<text x="28" y="36" class="h a">ACTIVITY · LAST 30 DAYS</text>
+<text x="28" y="56" class="sm m">915 commits · 8 active days · peak 347 in one day</text>
+<circle cx="770" cy="32" r="4" fill="var(--c4)" class="dot"/><text x="758" y="36" text-anchor="end" class="sm m">live · 2026-11-29</text>
+<rect class="sweep" x="0" y="0" width="300" height="300" fill="url(#swa)"/><line x1="48" x2="772" y1="84.0" y2="84.0" stroke="var(--line)" stroke-dasharray="3 5"/><text x="40" y="88.0" text-anchor="end" class="sm m">347</text><line x1="48" x2="772" y1="140.7" y2="140.7" stroke="var(--line)" stroke-dasharray="3 5"/><text x="40" y="144.7" text-anchor="end" class="sm m">231</text><line x1="48" x2="772" y1="197.3" y2="197.3" stroke="var(--line)" stroke-dasharray="3 5"/><text x="40" y="201.3" text-anchor="end" class="sm m">116</text><line x1="48" x2="772" y1="254.0" y2="254.0" stroke="var(--line)" stroke-dasharray="3 5"/><text x="40" y="258.0" text-anchor="end" class="sm m">0</text><path d="M48.0,254.0 C60.5,254.0 60.5,254.0 73.0,254.0 C85.4,254.0 85.4,254.0 97.9,254.0 C110.4,254.0 110.4,254.0 122.9,254.0 C135.4,254.0 135.4,254.0 147.9,254.0 C160.3,254.0 160.3,254.0 172.8,254.0 C185.3,254.0 185.3,254.0 197.8,254.0 C210.3,254.0 210.3,254.0 222.8,254.0 C235.2,254.0 235.2,254.0 247.7,254.0 C260.2,254.0 260.2,254.0 272.7,254.0 C285.2,254.0 285.2,254.0 297.7,254.0 C310.1,254.0 310.1,254.0 322.6,254.0 C335.1,254.0 335.1,254.0 347.6,254.0 C360.1,254.0 360.1,254.0 372.6,254.0 C385.0,254.0 385.0,254.0 397.5,254.0 C410.0,254.0 410.0,254.0 422.5,254.0 C435.0,254.0 435.0,254.0 447.4,254.0 C459.9,254.0 459.9,254.0 472.4,254.0 C484.9,254.0 484.9,254.0 497.4,254.0 C509.9,254.0 509.9,254.0 522.3,254.0 C534.8,254.0 534.8,254.0 547.3,254.0 C559.8,254.0 559.8,254.0 572.3,254.0 C584.8,254.0 584.8,237.3 597.2,237.3 C609.7,237.3 609.7,198.1 622.2,198.1 C634.7,198.1 634.7,217.9 647.2,217.9 C659.7,217.9 659.7,213.0 672.1,213.0 C684.6,213.0 684.6,97.6 697.1,97.6 C709.6,97.6 709.6,224.3 722.1,224.3 C734.6,224.3 734.6,225.6 747.0,225.6 C759.5,225.6 759.5,205.8 772.0,205.8 L772.0,254 L48.0,254 Z" fill="url(#ara)" class="fade" style="animation-delay:1.4s"/><path d="M48.0,254.0 C60.5,254.0 60.5,254.0 73.0,254.0 C85.4,254.0 85.4,254.0 97.9,254.0 C110.4,254.0 110.4,254.0 122.9,254.0 C135.4,254.0 135.4,254.0 147.9,254.0 C160.3,254.0 160.3,254.0 172.8,254.0 C185.3,254.0 185.3,254.0 197.8,254.0 C210.3,254.0 210.3,254.0 222.8,254.0 C235.2,254.0 235.2,254.0 247.7,254.0 C260.2,254.0 260.2,254.0 272.7,254.0 C285.2,254.0 285.2,254.0 297.7,254.0 C310.1,254.0 310.1,254.0 322.6,254.0 C335.1,254.0 335.1,254.0 347.6,254.0 C360.1,254.0 360.1,254.0 372.6,254.0 C385.0,254.0 385.0,254.0 397.5,254.0 C410.0,254.0 410.0,254.0 422.5,254.0 C435.0,254.0 435.0,254.0 447.4,254.0 C459.9,254.0 459.9,254.0 472.4,254.0 C484.9,254.0 484.9,254.0 497.4,254.0 C509.9,254.0 509.9,254.0 522.3,254.0 C534.8,254.0 534.8,254.0 547.3,254.0 C559.8,254.0 559.8,254.0 572.3,254.0 C584.8,254.0 584.8,237.3 597.2,237.3 C609.7,237.3 609.7,198.1 622.2,198.1 C634.7,198.1 634.7,217.9 647.2,217.9 C659.7,217.9 659.7,213.0 672.1,213.0 C684.6,213.0 684.6,97.6 697.1,97.6 C709.6,97.6 709.6,224.3 722.1,224.3 C734.6,224.3 734.6,225.6 747.0,225.6 C759.5,225.6 759.5,205.8 772.0,205.8" fill="none" stroke="url(#aca)" stroke-width="2.5" stroke-linecap="round" pathLength="1200" class="draw" filter="url(#gfa)"/><circle cx="772.0" cy="205.8" r="4.5" fill="var(--c3)" class="dot"/><text x="48.0" y="276" text-anchor="middle" class="sm m">Oct 31</text><text x="222.8" y="276" text-anchor="middle" class="sm m">Nov 07</text><text x="397.5" y="276" text-anchor="middle" class="sm m">Nov 14</text><text x="572.3" y="276" text-anchor="middle" class="sm m">Nov 21</text><text x="772.0" y="276" text-anchor="middle" class="sm m">Nov 29</text></g><rect x=".5" y=".5" width="799" height="299" rx="16" fill="none" stroke="url(#aca)" stroke-opacity=".55"/></svg>

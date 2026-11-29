@@ -9,15 +9,15 @@ def gitstats(gd,local=False):
     commits=set();add=dele=0;days=set();ts=[]
     for l in log.splitlines():
         if l.startswith('@'):
-            h,t=l[1:].split('|');commits.add(h);t=int(t);ts.append(t);days.add(datetime.datetime.utcfromtimestamp(t).date().isoformat())
+            h,t=l[1:].split('|');commits.add(h);t=int(t);ts.append(t);days.add(datetime.datetime.fromtimestamp(t,datetime.timezone.utc).date().isoformat())
         elif l.strip():
             p=l.split('\t')
             if len(p)==3 and p[0].isdigit() and p[1].isdigit(): add+=int(p[0]);dele+=int(p[1])
     # total commits incl all files
     allc=sh(f"{base} log --all --no-merges --format='%H|%at'").splitlines()
     ts=[int(x.split('|')[1]) for x in allc]
-    days={datetime.datetime.utcfromtimestamp(t).date().isoformat() for t in ts}
-    return dict(commits=len(allc),added=add,deleted=dele,first=min(ts) if ts else None,last=max(ts) if ts else None,days=sorted(days))
+    days={datetime.datetime.fromtimestamp(t,datetime.timezone.utc).date().isoformat() for t in ts}
+    return dict(commits=len(allc),added=add,deleted=dele,first=min(ts) if ts else None,last=max(ts) if ts else None,days=sorted(days),daycount=dict(collections.Counter(datetime.datetime.fromtimestamp(t,datetime.timezone.utc).date().isoformat() for t in ts)))
 out=[]
 for r in repos:
     if r['isFork']: out.append(dict(name=r['name'],private=r['isPrivate'],fork=True,desc=r['description'],url=r['url']));continue
@@ -35,4 +35,4 @@ for n in ([] if os.environ.get("CI") else ["tk","fryway-ops","rivals-site","rent
     if os.path.isdir(gd+"/.git"):
         st=gitstats(gd+"/.git");st['name']=n;st['remote']=sh(f"git -C {gd} remote get-url origin").strip();loc.append(st)
 out_f=os.environ.get("RAW","raw.json")
-json.dump(dict(generated=datetime.datetime.utcnow().isoformat()+"Z",repos=out,local=loc),open(out_f,"w"))
+json.dump(dict(generated=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),repos=out,local=loc),open(out_f,"w"))

@@ -28,18 +28,25 @@ jobs:
           # (classic PAT, scope: repo, read:user). Yoksa sadece acik repolar sayilir.
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
           CI: "1"
+          FIVERR_STATS_URL: ${{ secrets.FIVERR_STATS_URL }}
+          FIVERR_STATS_TOKEN: ${{ secrets.FIVERR_STATS_TOKEN }}
           CLONES: ${{ runner.temp }}/clones
           RAW: ${{ runner.temp }}/raw.json
         run: |
-          mkdir -p "$CLONES" out
+          mkdir -p "$CLONES" out data
           python3 scripts/collect.py
-          cd out && python3 ../scripts/render.py "$RAW"
-          cd .. && cp out/stats.svg out/languages.svg assets/ && rm -rf out
+          # Optional Fiverr summary (public metrics only): JSON with rating, reviews,
+          # orders_completed, level, response_time, active_gigs, member_since, updated
+          if [ -n "$FIVERR_STATS_URL" ]; then
+            curl -fsS ${FIVERR_STATS_TOKEN:+-H "Authorization: Bearer $FIVERR_STATS_TOKEN"} "$FIVERR_STATS_URL" -o data/fiverr.json || echo "fiverr feed unavailable, keeping last data"
+          fi
+          cd out && python3 ../scripts/render.py "$RAW" ../data/fiverr.json
+          cd .. && cp out/*.svg assets/ && rm -rf out
           # stats.json public repoda tutulmaz (ozel repo adlari icerir)
       - name: Commit
         if: steps.tok.outputs.ok == '1'
         run: |
           git config user.name "stats-bot"
           git config user.email "stats-bot@users.noreply.github.com"
-          git add assets/*.svg
+          git add assets/*.svg data/fiverr.json 2>/dev/null || git add assets/*.svg
           git diff --cached --quiet || git commit -m "Update stats card" && git push

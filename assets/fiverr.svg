@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="230" viewBox="0 0 800 230" role="img" aria-label="Fiverr">
+<title>Fiverr</title><style>
+:root{--bg1:#05070f;--bg2:#0b1224;--fg:#e8f1ff;--mut:#7f8fb0;--line:#1c2a4a;--tile:#0e1730;--c1:#00e5ff;--c2:#b26bff;--c3:#ff2bd6;--c4:#7cff6b}
+@media (prefers-color-scheme:light){:root{--bg1:#f4f7ff;--bg2:#e6ecfb;--fg:#0b1530;--mut:#55658a;--line:#c5d1ee;--tile:#ffffff;--c1:#0097c4;--c2:#7a35e0;--c3:#d4149f;--c4:#1f9d3a}}
+text{font-family:'Inter','SF Pro Display','Segoe UI',Helvetica,Arial,sans-serif}
+.t{fill:var(--fg)}.m{fill:var(--mut)}.a{fill:var(--c1)}
+.h{font-size:11px;letter-spacing:.22em;font-weight:600}.big{font-size:26px;font-weight:700}.sm{font-size:11px}
+.sweep{animation:sw 5.5s ease-in-out infinite}
+@keyframes sw{0%{transform:translateX(-340px)}55%,100%{transform:translateX(1000px)}}
+.glow{animation:gl 3.6s ease-in-out infinite}
+@keyframes gl{0%,100%{opacity:.55}50%{opacity:1}}
+.draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:dr 2.2s .3s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.fade{opacity:0;animation:fi .9s ease-out forwards}
+@keyframes fi{to{opacity:1}}
+.dot{animation:pl 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pl{0%,100%{transform:scale(1)}50%{transform:scale(1.7)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.draw{stroke-dashoffset:0}.fade{opacity:1}}
+</style>
+<defs>
+<linearGradient id="bgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--bg1)"/><stop offset="1" stop-color="var(--bg2)"/></linearGradient>
+<linearGradient id="acf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--c1)"/><stop offset=".55" stop-color="var(--c2)"/><stop offset="1" stop-color="var(--c3)"/></linearGradient>
+<linearGradient id="swf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#9fe9ff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="arf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--c1)" stop-opacity=".45"/><stop offset="1" stop-color="var(--c1)" stop-opacity="0"/></linearGradient>
+<filter id="gff" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<clipPath id="cpf"><rect width="800" height="230" rx="16"/></clipPath>
+<pattern id="grf" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--line)" stroke-width=".5" opacity=".5"/></pattern>
+</defs>
+<g clip-path="url(#cpf)">
+<rect width="800" height="230" fill="url(#bgf)"/><rect width="800" height="230" fill="url(#grf)"/>
+<circle cx="740" cy="-20" r="140" fill="var(--c2)" opacity=".13" class="glow"/><circle cx="40" cy="240" r="120" fill="var(--c1)" opacity=".10" class="glow"/>
+<rect x="0" y="0" width="3" height="230" fill="url(#acf)"/>
+<text x="28" y="36" class="h a">FIVERR</text>
+<text x="28" y="56" class="sm m">Seller profile · lindamosep</text>
+<circle cx="770" cy="32" r="4" fill="var(--c4)" class="dot"/><text x="758" y="36" text-anchor="end" class="sm m">live · 2026-11-29</text>
+<rect class="sweep" x="0" y="0" width="300" height="230" fill="url(#swf)"/><text x="28" y="130" class="t" font-size="15" font-weight="600">Awaiting first data sync</text><text x="28" y="152" class="sm m">Rating, reviews, completed orders, level, response time and active gigs appear here once the stats feed is connected.</text></g><rect x=".5" y=".5" width="799" height="229" rx="16" fill="none" stroke="url(#acf)" stroke-opacity=".55"/></svg>
