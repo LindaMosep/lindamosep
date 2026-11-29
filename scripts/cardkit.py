@@ -186,6 +186,53 @@ def tile(x, y, w, h, label, value, delay, color, uid, note=None):
             + f'<text x="{x+16}" y="{y+h-20}" class="big t">{E(value)}</text></g>')
 
 
+# ---- Bybit wordmark (official SVG from Wikimedia Commons "File:Bybit Logo.svg", viewBox 13547x4513; paths unchanged).
+# Letters were #15182A for light backgrounds; they are drawn white here because every card is black.
+BYBIT_ORANGE = "#F7A600"
+_BYBIT_LETTERS = ('<path d="M1500 4514l-1500 0 0 -3481 1440 0c700,0 1107,381 1107,978 0,386 -262,636 -443,719 216,98 493,318 493,782 0,650 -458,1002 -1097,1002zm-116 -2875l0 0 -685 0 0 802 685 0c297,0 463,-161 463,-401 0,-239 -166,-401 -463,-401zm45 1413l0 0 -730 0 0 856 730 0c317,0 468,-195 468,-430 0,-235 -151,-425 -468,-425z"/>'
+                  '<polygon points="4732,3086 4732,4514 4037,4514 4037,3086 2960,1033 3720,1033 4389,2436 5049,1033 5809,1033 "/>'
+                  '<path d="M7793 4514l-1500 0 0 -3481 1440 0c700,0 1107,381 1107,978 0,386 -262,636 -443,719 216,98 493,318 493,782 0,650 -458,1002 -1097,1002zm-116 -2875l0 0 -685 0 0 802 685 0c297,0 463,-161 463,-401 0,-239 -166,-401 -463,-401zm45 1413l0 0 -730 0 0 856 730 0c317,0 468,-195 468,-430 0,-235 -151,-425 -468,-425z"/>'
+                  '<polygon points="12610,1639 12610,4514 11911,4514 11911,1639 10974,1639 10974,1033 13547,1033 13547,1639 "/>')
+_BYBIT_I = '<polygon points="9655,3480 9655,-1 10355,-1 10355,3480 "/>'
+BYBIT_RATIO = 4514 / 13547
+
+
+def bybit_logo(x, y, w, letters="#f5f7fa", i_col=BYBIT_ORANGE, extra=""):
+    """Inline Bybit wordmark with its top-left corner at (x, y), width w."""
+    k = w / 13547
+    return (f'<g transform="translate({x:.2f},{y:.2f}) scale({k:.5f}){extra}"><g fill="{letters}">{_BYBIT_LETTERS}</g>'
+            f'<g fill="{i_col}">{_BYBIT_I}</g></g>')
+
+
+def bybit_mockup(x, y, w, h, uid, logo_w=None):
+    """Tilted 3D slab with the Bybit wordmark: floor shadow, extruded edge, dark face, moving shine strip.
+    (x, y) is the top-left of the slab before tilt; the tilt leans the slab right and up. No filters, no SMIL.
+    The shine strip rests outside the slab (invisible) and only crosses it while animating, so reduced-motion
+    users never see it. uid must be unique per card: it namespaces the keyframes, class and gradient/clip ids."""
+    lw = logo_w or w * .62
+    lh = lw * BYBIT_RATIO
+    lx, ly = (w - lw) / 2, (h - lh) / 2
+    tilt = "matrix(1,-.16,-.30,.96,0,0)"
+    cid = f"bm{uid}"
+    o = [f'<g aria-hidden="true"><style>@keyframes shn{uid}{{0%{{transform:translateX(0)}}60%,100%{{transform:translateX({w*1.7:.0f}px)}}}}.shn{uid}{{animation:shn{uid} 6s ease-in-out infinite}}</style>',
+         f'<g transform="translate({x+w*.3:.1f},{y:.1f})">']
+    for dx, dy, op in ((9, 11, .20), (6, 8, .30), (3, 5, .35)):
+        o.append(f'<g transform="translate({dx},{dy}) {tilt}"><rect width="{w}" height="{h}" rx="7" fill="#000" opacity="{op}"/></g>')
+    for i in range(7, 0, -1):
+        o.append(f'<g transform="translate({i*.75:.2f},{i*.95:.2f}) {tilt}"><rect width="{w}" height="{h}" rx="7" fill="{"#241a05" if i > 3 else "#3a2a08"}"/></g>')
+    o.append(f'<g transform="{tilt}"><defs><linearGradient id="bf{uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c2027"/><stop offset="1" stop-color="#07080a"/></linearGradient>'
+             f'<linearGradient id="bs{uid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+             f'<clipPath id="{cid}"><rect width="{w}" height="{h}" rx="7"/></clipPath></defs>'
+             f'<rect width="{w}" height="{h}" rx="7" fill="url(#bf{uid})" stroke="{BYBIT_ORANGE}" stroke-opacity=".55" stroke-width="1"/>'
+             f'<g clip-path="url(#{cid})"><polygon class="shn{uid}" points="{-w*.5:.1f},0 {-w*.32:.1f},0 {-w*.48:.1f},{h} {-w*.66:.1f},{h}" fill="url(#bs{uid})"/></g>'
+             f'<path d="M7 1.2H{w-7}" stroke="#fff" stroke-opacity=".45"/>')
+    for i in range(4, 0, -1):
+        o.append(bybit_logo(lx + i * .5, ly + i * .7, lw, "#2a2f38", "#6b4a00"))
+    o.append(bybit_logo(lx, ly, lw))
+    o.append('</g></g></g>')
+    return "".join(o)
+
+
 def t3d(svg):
     """Extrude the big numerals: two offset dark layers, a bright top edge, then the gradient face."""
     def rep(m):

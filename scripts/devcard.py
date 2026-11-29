@@ -15,7 +15,7 @@ Precedence: feed < config "fiverr" < feed file "override".
 """
 import argparse, json, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cardkit import E, counter, foot, head, qr_svg, star, tile, write
+from cardkit import E, bybit_logo, bybit_mockup, counter, foot, head, qr_svg, star, tile, write
 
 FIVERR_GREEN = "#1dbf73"
 
@@ -95,12 +95,20 @@ def fiverr_card(cfg, fv, out):
     s = [head(W, H, "Fiverr", sub, uid, theme=cfg.get("theme"))]
     # notable client ribbon (top right)
     if nc:
-        txt = f"WORKED WITH {nc['name'].upper()}"
-        bw = int(len(txt) * 9.6 + 46)
-        s.append(f'<g class="fade" style="animation-delay:.15s"><rect x="{W-28-bw}" y="20" width="{bw}" height="30" rx="15" fill="var(--tside)" stroke="var(--gold)" stroke-width="1.5"/>'
-                 f'<rect x="{W-28-bw}" y="20" width="{bw}" height="30" rx="15" fill="var(--c1)" fill-opacity=".16"/>'
-                 + star(W - 28 - bw + 18, 35, 7, "var(--gold)") +
-                 f'<text x="{W-28-bw+32}" y="40" class="lb g">{E(txt)}</text></g>')
+        bybit = nc["name"].lower() == "bybit"
+        txt = "WORKED WITH" if bybit else f"WORKED WITH {nc['name'].upper()}"
+        lgw = 44 if bybit else 0
+        bw = int(len(txt) * 9.6 + 46 + (lgw + 8 if bybit else 0))
+        bx = W - 28 - bw
+        s.append(f'<g class="fade" style="animation-delay:.15s"><rect x="{bx}" y="20" width="{bw}" height="30" rx="15" fill="var(--tside)" stroke="var(--gold)" stroke-width="1.5"/>'
+                 f'<rect x="{bx}" y="20" width="{bw}" height="30" rx="15" fill="var(--c1)" fill-opacity=".16"/>'
+                 + star(bx + 18, 35, 7, "var(--gold)") +
+                 f'<text x="{bx+32}" y="40" class="lb g">{E(txt)}</text>')
+        if bybit:
+            lx, ly = bx + bw - 14 - lgw, 35 - lgw * 0.3332 / 2
+            s.append(f'<rect x="{lx-5:.1f}" y="25" width="{lgw+10}" height="20" rx="5" fill="#07080a"/>'
+                     + bybit_logo(lx + 1, ly + 1, lgw, "#3a2a08", "#6b4a00") + bybit_logo(lx, ly, lgw))
+        s.append('</g>')
     # metric tiles
     n = len(items)
     if n:
@@ -203,6 +211,9 @@ def uid_network(sc, cfg, out):
     s.append('</g></g>')
     s.append(f'<rect x="{fx}" y="{fy+30}" width="{fw}" height="26" fill="var(--tile)" opacity=".55"/><rect x="{fx}" y="{fy+fh-26}" width="{fw}" height="26" fill="var(--tile)" opacity=".7"/>')
     s.append(f'<path d="M{fx+8} {fy+fh/2+14}H{fx+fw-8}" stroke="var(--c4)" stroke-opacity=".5" stroke-dasharray="4 4"/>')
+    # Bybit logo mockup (header, right) with an honest label
+    s.append(bybit_mockup(552, 24, 150, 46, uid))
+    s.append(f'<text x="{W-28}" y="{H-32}" text-anchor="end" class="xs m">Client project. Not an official Bybit product.</text>')
     # stats (right)
     cols = ["var(--c4)", "var(--c1)", "var(--c2)"]
     for i, (lab, val) in enumerate(sc.get("stats", [])[:3]):
