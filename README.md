@@ -7,6 +7,7 @@
 I build games, autonomous AI agent pipelines and small SaaS products that actually run in production.
 5+ years at Lintech, 400+ completed Fiverr orders at a 5.0 rating, and work for clients such as Bybit: bots, automation, API integrations, mobile and desktop apps.
 
+<img src="assets/factory.svg" alt="Animated automation factory: plan, build, test, ship" width="800"/>
 <img src="assets/overview.svg" alt="GitHub overview" width="800"/>
 <img src="assets/activity.svg" alt="Activity, last 30 days" width="800"/>
 <img src="assets/languages.svg" alt="Languages" width="800"/>

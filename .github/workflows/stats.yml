@@ -47,6 +47,7 @@ jobs:
           cd out && python3 ../scripts/render.py "$RAW"
           cd .. && cp out/*.svg assets/ && rm -rf out
           python3 scripts/devcard.py devcards/lindamosep.json --out assets
+          python3 scripts/factory_card.py --out assets
           # stats.json public repoda tutulmaz (ozel repo adlari icerir)
       - name: Commit
         if: steps.tok.outputs.ok == '1'

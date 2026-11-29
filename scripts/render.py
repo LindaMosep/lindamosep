@@ -4,6 +4,9 @@ import json,datetime,collections,sys,html,os
 UTC=datetime.timezone.utc
 raw=json.load(open(sys.argv[1]))
 own=[r for r in raw["repos"] if not r.get("fork")]
+missing=[r.get("name","?") for r in own if "daycount" not in r]
+if not own or missing:
+    sys.exit(f"raw.json has no repos or repos without daycount (old collect.py output): {missing[:5]}; rerun scripts/collect.py, refusing to draw a wrong activity card")
 for r in own:
     if r["commits"]<=2 and r["added"]>100000: r["added"]=r["deleted"]=0  # bulk vendored imports are not counted
 BPL=38
