@@ -48,11 +48,11 @@ def k(n):
     return f"{n/1e6:.1f}M" if n>=1e6 else f"{n/1e3:.1f}K" if n>=1e4 else f"{n:,}"
 E=html.escape
 CSS="""<style>
-:root{--bg1:#05070f;--bg2:#0b1224;--fg:#e8f1ff;--mut:#7f8fb0;--line:#1c2a4a;--tile:#0e1730;--c1:#00e5ff;--c2:#b26bff;--c3:#ff2bd6;--c4:#7cff6b}
-@media (prefers-color-scheme:light){:root{--bg1:#f4f7ff;--bg2:#e6ecfb;--fg:#0b1530;--mut:#55658a;--line:#c5d1ee;--tile:#ffffff;--c1:#0097c4;--c2:#7a35e0;--c3:#d4149f;--c4:#1f9d3a}}
-text{font-family:'Inter','SF Pro Display','Segoe UI',Helvetica,Arial,sans-serif}
+:root{--bg1:#05070f;--bg2:#0b1224;--fg:#e6edf3;--mut:#a3b3d1;--line:#1c2a4a;--tile:#0e1730;--c1:#00e5ff;--c2:#b26bff;--c3:#ff2bd6;--c4:#7cff6b}
+@media (prefers-color-scheme:light){:root{--bg1:#f4f7ff;--bg2:#e6ecfb;--fg:#0b1530;--mut:#3b4b70;--line:#c5d1ee;--tile:#ffffff;--c1:#00749a;--c2:#7a35e0;--c3:#d4149f;--c4:#1f9d3a}}
+text{font-family:'Segoe UI',Inter,system-ui,-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}
 .t{fill:var(--fg)}.m{fill:var(--mut)}.a{fill:var(--c1)}
-.h{font-size:11px;letter-spacing:.22em;font-weight:600}.big{font-size:26px;font-weight:700}.sm{font-size:11px}
+.h{font-size:13px;letter-spacing:.12em;font-weight:700}.big{font-size:34px;font-weight:700}.sm{font-size:13px}.lb{font-size:12px;letter-spacing:.06em;font-weight:600}
 .sweep{animation:sw 5.5s ease-in-out infinite}
 @keyframes sw{0%{transform:translateX(-340px)}55%,100%{transform:translateX(1000px)}}
 .glow{animation:gl 3.6s ease-in-out infinite}
@@ -66,7 +66,7 @@ text{font-family:'Inter','SF Pro Display','Segoe UI',Helvetica,Arial,sans-serif}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.draw{stroke-dashoffset:0}.fade{opacity:1}}
 </style>"""
 def head(w,h,title,sub,uid):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{E(title)}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w+28}" height="{h+50}" viewBox="0 0 {w+28} {h+50}" role="img" aria-label="{E(title)}">
 <title>{E(title)}</title>{CSS}
 <defs>
 <linearGradient id="bg{uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--bg1)"/><stop offset="1" stop-color="var(--bg2)"/></linearGradient>
@@ -76,21 +76,27 @@ def head(w,h,title,sub,uid):
 <filter id="gf{uid}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <clipPath id="cp{uid}"><rect width="{w}" height="{h}" rx="16"/></clipPath>
 <pattern id="gr{uid}" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--line)" stroke-width=".5" opacity=".5"/></pattern>
+<filter id="sh{uid}" x="-10%" y="-10%" width="120%" height="130%"><feGaussianBlur stdDeviation="9"/></filter>
+<linearGradient id="gl{uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".35" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 </defs>
+<g transform="translate(8,24) skewY(-1)">
+<rect x="10" y="30" width="{w}" height="{h}" rx="16" fill="#000" opacity=".5" filter="url(#sh{uid})"/>
+<rect x="8" y="14" width="{w}" height="{h}" rx="16" fill="var(--c2)" opacity=".22"/>
+<rect x="4" y="7" width="{w}" height="{h}" rx="16" fill="var(--bg2)" stroke="var(--line)"/>
 <g clip-path="url(#cp{uid})">
 <rect width="{w}" height="{h}" fill="url(#bg{uid})"/><rect width="{w}" height="{h}" fill="url(#gr{uid})"/>
 <circle cx="{w-60}" cy="-20" r="140" fill="var(--c2)" opacity=".13" class="glow"/><circle cx="40" cy="{h+10}" r="120" fill="var(--c1)" opacity=".10" class="glow"/>
 <rect x="0" y="0" width="3" height="{h}" fill="url(#ac{uid})"/>
-<text x="28" y="36" class="h a">{E(title.upper())}</text>
-<text x="28" y="56" class="sm m">{E(sub)}</text>
+<text x="28" y="38" class="h a">{E(title.upper())}</text>
+<text x="28" y="60" class="sm m">{E(sub)}</text>
 <circle cx="{w-30}" cy="32" r="4" fill="var(--c4)" class="dot"/><text x="{w-42}" y="36" text-anchor="end" class="sm m">live · {raw["generated"][:10]}</text>
 <rect class="sweep" x="0" y="0" width="300" height="{h}" fill="url(#sw{uid})"/>'''
-def foot(w,h,uid): return f'</g><rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="16" fill="none" stroke="url(#ac{uid})" stroke-opacity=".55"/></svg>'
+def foot(w,h,uid): return f'<rect width="{w}" height="{h*0.42:.0f}" fill="url(#gl{uid})"/></g><rect x=".75" y=".75" width="{w-1.5}" height="{h-1.5}" rx="16" fill="none" stroke="url(#ac{uid})" stroke-width="1.5" stroke-opacity=".8"/><path d="M18 1.2H{w-18}" stroke="#fff" stroke-opacity=".5" stroke-width="1"/></g></svg>'
 def counter(x,y,final,delay,cls="big t",uid=""):
     """count-up using SMIL discrete frames; final is a string like '1,232' or '+680.0K'"""
     import re
     m=re.match(r'^([^\d]*)([\d,]*\.?\d+)(.*)$',final)
-    if not m: return f'<text x="{x}" y="{y}" class="{cls}" filter="url(#gf{uid})">{E(final)}</text>'
+    if not m: return f'<text x="{x}" y="{y}" class="{cls}">{E(final)}</text>'
     pre,num,suf=m.groups();dec=len(num.split('.')[1]) if '.' in num else 0
     v=float(num.replace(',',''));N=14;frames=[]
     for i in range(1,N+1):
@@ -100,54 +106,57 @@ def counter(x,y,final,delay,cls="big t",uid=""):
     frames[-1]=final
     out=[]
     for i,t in enumerate(frames):
-        t0=delay+i*0.07
+        t0=delay+i*0.07;last=i==N-1
         a=f'<set attributeName="opacity" to="1" begin="{t0:.2f}s" fill="freeze"/>'
-        b=f'<set attributeName="opacity" to="0" begin="{t0+0.07:.2f}s" fill="freeze"/>' if i<N-1 else ''
-        out.append(f'<text x="{x}" y="{y}" class="{cls}" opacity="0" filter="url(#gf{uid})">{E(t)}{a}{b}</text>')
+        b=f'<set attributeName="opacity" to="0" begin="{t0+0.07:.2f}s" fill="freeze"/>' if not last else ''
+        base='' if last else ' opacity="0"'
+        pre0='<set attributeName="opacity" to="0" begin="0s" fill="freeze"/>' if last else ''
+        out.append(f'<text x="{x}" y="{y}" class="{cls}"{base}>{E(t)}{pre0}{a}{b}</text>')
     return "".join(out)
 def tile(x,y,w,h,label,value,delay,color,uid):
     return (f'<g class="fade" style="animation-delay:{delay:.2f}s"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="var(--tile)" stroke="var(--line)"/>'
             f'<rect x="{x}" y="{y+h-3}" width="{w*0.45:.0f}" height="3" rx="1.5" fill="{color}" opacity=".9"/>'
-            f'<text x="{x+16}" y="{y+22}" class="sm m" letter-spacing=".08em">{E(label.upper())}</text></g>'
-            + counter(x+16,y+h-20,value,delay+0.2,"big t",uid))
+            f'<ellipse cx="{x+60}" cy="{y+h-30}" rx="70" ry="16" fill="{color}" opacity=".16" filter="url(#gf{uid})"/>'
+            f'<text x="{x+16}" y="{y+26}" class="lb m">{E(label.upper())}</text></g>'
+            + counter(x+16,y+h-18,value,delay+0.2,"big t",uid))
 def write(name,svg): open(name,"w").write(svg)
 
 # ---- Overview
-W,H=800,300;u="o"
+W,H=800,336;u="o"
 tl=[("Commits",f'{commits:,}',"var(--c1)"),("Lines added","+"+k(add),"var(--c4)"),("Net lines",k(add-dele),"var(--c2)"),
     ("Repositories",str(len(own)),"var(--c3)"),("Active days",str(len(ds)),"var(--c1)"),("Longest streak",f"{best} days","var(--c4)")]
 s=[head(W,H,"GitHub Overview",f'LindaMosep · {S["first_commit"]} to {S["last_commit"]} · {S["repos_public"]} public + {S["repos_private"]} private repos',u)]
 for i,(a,b,c) in enumerate(tl):
-    s.append(tile(28+(i%3)*250,78+(i//3)*84,236,72,a,b,0.3+i*0.12,c,u))
-y=256
-s.append(f'<text x="28" y="{y}" class="sm m" letter-spacing=".08em">TOP LANGUAGES</text>')
+    s.append(tile(28+(i%3)*250,80+(i//3)*100,236,90,a,b,0.3+i*0.12,c,u))
+y=298
+s.append(f'<text x="28" y="{y}" class="lb m">TOP LANGUAGES</text>')
 x=28;bw=744
 for i,l in enumerate(S["languages"][:8]):
     wd=bw*l["bytes"]/sum(z["bytes"] for z in S["languages"][:8])
     col=["var(--c1)","var(--c2)","var(--c3)","var(--c4)","#ffb347","#5b8cff","#ff6b6b","#9aa7c7"][i]
-    s.append(f'<rect x="{x:.1f}" y="{y+10}" width="0" height="8" rx="2" fill="{col}"><animate attributeName="width" from="0" to="{max(wd-2,1):.1f}" dur="1.1s" begin="{0.9+i*0.1:.1f}s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .2 1"/></rect>')
+    s.append(f'<rect x="{x:.1f}" y="{y+10}" width="{max(wd-2,1):.1f}" height="10" rx="2" fill="{col}"><animate attributeName="width" values="0;0;{max(wd-2,1):.1f}" keyTimes="0;{(0.9+i*0.1)/2.2:.3f};1" dur="2.2s" begin="0s" fill="freeze"/></rect>')
     x+=wd
-s.append(f'<text x="{W-28}" y="{y}" text-anchor="end" class="sm m">'+" · ".join(f'{l["name"]} {l["pct"]:.0f}%' for l in S["languages"][:4])+'</text>')
+s.append(f'<text x="{W-28}" y="{y}" text-anchor="end" class="lb m">'+" · ".join(f'{l["name"]} {l["pct"]:.0f}%' for l in S["languages"][:4])+'</text>')
 s.append(foot(W,H,u));write("overview.svg","".join(s))
 
 # ---- Languages
-n=8;W=800;H=96+n*34;u="l"
+n=8;W=800;H=100+n*38;u="l"
 cols=["var(--c1)","var(--c2)","var(--c3)","var(--c4)","#ffb347","#5b8cff","#ff6b6b","#9aa7c7"]
 s=[head(W,H,"Languages",f'~{k(S["approx_code_lines"])} lines of code across all repositories (estimated from bytes)',u)]
 mx=S["languages"][0]["pct"]
 for i,l in enumerate(S["languages"][:n]):
-    y=84+i*34
+    y=88+i*38
     wd=480*l["pct"]/mx
-    s.append(f'<g class="fade" style="animation-delay:{0.2+i*0.1:.1f}s"><text x="28" y="{y+14}" class="t" font-size="13" font-weight="600">{E(l["name"])}</text>'
+    s.append(f'<g class="fade" style="animation-delay:{0.2+i*0.1:.1f}s"><text x="28" y="{y+14}" class="t" font-size="15" font-weight="600">{E(l["name"])}</text>'
              f'<rect x="150" y="{y+4}" width="480" height="12" rx="6" fill="var(--tile)" stroke="var(--line)"/></g>'
-             f'<rect x="150" y="{y+4}" width="0" height="12" rx="6" fill="{cols[i]}" filter="url(#gf{u})"><animate attributeName="width" from="0" to="{max(wd,6):.1f}" dur="1.3s" begin="{0.4+i*0.12:.2f}s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .2 1"/></rect>'
-             f'<text x="{W-28}" y="{y+14}" text-anchor="end" class="sm m">{l["pct"]}% · ~{k(l["approx_lines"])} lines</text>')
+             f'<rect x="150" y="{y+4}" width="{max(wd,6):.1f}" height="12" rx="6" fill="{cols[i]}" filter="url(#gf{u})"><animate attributeName="width" values="0;0;{max(wd,6):.1f}" keyTimes="0;{(0.4+i*0.12)/2.4:.3f};1" dur="2.4s" begin="0s" fill="freeze"/></rect>'
+             f'<text x="{W-28}" y="{y+14}" text-anchor="end" class="sm t">{l["pct"]}% · ~{k(l["approx_lines"])} lines</text>')
 s.append(foot(W,H,u));write("languages.svg","".join(s))
 
 # ---- Activity (30 days)
-W,H=800,300;u="a"
+W,H=800,320;u="a"
 s=[head(W,H,"Activity · last 30 days",f'{S["commits_last30"]} commits · {sum(1 for v in series if v)} active days · peak {max(series)} in one day',u)]
-cx0,cy0,cw,ch=48,84,724,170
+cx0,cy0,cw,ch=56,92,716,172
 mxv=max(max(series),1)
 pts=[(cx0+cw*i/29, cy0+ch-ch*v/mxv*0.92) for i,v in enumerate(series)]
 for g in range(4):
@@ -164,21 +173,24 @@ s.append(f'<path d="{area}" fill="url(#ar{u})" class="fade" style="animation-del
 s.append(f'<path d="{line}" fill="none" stroke="url(#ac{u})" stroke-width="2.5" stroke-linecap="round" pathLength="1200" class="draw" filter="url(#gf{u})"/>')
 s.append(f'<circle cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="4.5" fill="var(--c3)" class="dot"/>')
 for i in (0,7,14,21,29):
-    s.append(f'<text x="{cx0+cw*i/29:.1f}" y="{cy0+ch+22}" text-anchor="middle" class="sm m">{last30[i].strftime("%b %d")}</text>')
+    s.append(f'<text x="{cx0+cw*i/29:.1f}" y="{cy0+ch+26}" text-anchor="middle" class="sm m">{last30[i].strftime("%b %d")}</text>')
 s.append(foot(W,H,u));write("activity.svg","".join(s))
 
 # ---- Fiverr
-W,H=800,230;u="f"
-sub="Seller profile · lindamosep" 
-s=[head(W,H,"Fiverr",sub,u)]
-keys=[("rating","Rating",lambda v:f"{float(v):.1f}","var(--c4)"),("reviews","Reviews",lambda v:f"{int(v):,}","var(--c1)"),("orders_completed","Orders completed",lambda v:f"{int(v):,}","var(--c2)"),
-      ("level","Level",lambda v:str(v),"var(--c3)"),("response_time","Avg. response",lambda v:str(v),"var(--c1)"),("active_gigs","Active gigs",lambda v:str(int(v)),"var(--c4)")]
+W,H=800,250;u="f"
+s=[]
+items=[]
 if fv:
-    for i,(kk,lab,f,c) in enumerate(keys):
-        val=fv.get(kk); txt=f(val) if val not in (None,"") else "n/a"
-        s.append(tile(28+(i%3)*250,78+(i//3)*66,236,58,lab,txt,0.3+i*0.12,c,u))
-    s.append(f'<text x="28" y="{H-16}" class="sm m">Member since {E(str(fv.get("member_since","n/a")))} · synced {E(str(fv.get("updated",""))[:10])}</text>')
+    spec=[("rating","Rating",lambda v:f"{float(v):.1f}","var(--c4)"),("reviews","Reviews",lambda v:f"{int(v):,}","var(--c1)"),("orders_completed","Orders completed",lambda v:f"{int(v):,}","var(--c2)"),
+      ("level","Level",lambda v:str(v),"var(--c3)"),("response_time","Avg. response",lambda v:str(v),"var(--c1)"),("active_gigs","Active gigs",lambda v:str(int(v)),"var(--c4)"),("member_since","Member since",lambda v:str(v),"var(--c2)"),("country","Country",lambda v:str(v),"var(--c3)")]
+    items=[(lab,f(fv[kk]),c) for kk,lab,f,c in spec if fv.get(kk) not in (None,"")][:6]
+rows=(len(items)+2)//3
+H=118+max(rows,1)*100 if items else 190
+s.append(head(W,H,"Fiverr","Seller profile · @lindamosep · public metrics only",u))
+if items:
+    for i,(lab,txt,c) in enumerate(items):
+        s.append(tile(28+(i%3)*250,80+(i//3)*100,236,90,lab,txt,0.3+i*0.12,c,u))
 else:
-    s.append(f'<text x="28" y="130" class="t" font-size="15" font-weight="600">Awaiting first data sync</text><text x="28" y="152" class="sm m">Rating, reviews, completed orders, level, response time and active gigs appear here once the stats feed is connected.</text>')
+    s.append('<text x="28" y="130" class="t" font-size="17" font-weight="600">Awaiting first data sync</text><text x="28" y="156" class="sm m">Metrics appear here once the stats feed is connected.</text>')
 s.append(foot(W,H,u));write("fiverr.svg","".join(s))
 print(json.dumps({x:S[x] for x in S if x in("repos_own","commits","added","deleted","net","active_days","longest_streak","commits_last30")}))
