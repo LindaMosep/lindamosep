@@ -48,11 +48,11 @@ def k(n):
     return f"{n/1e6:.1f}M" if n>=1e6 else f"{n/1e3:.1f}K" if n>=1e4 else f"{n:,}"
 E=html.escape
 CSS="""<style>
-:root{--bg1:#05070f;--bg2:#0b1224;--fg:#e6edf3;--mut:#a3b3d1;--line:#1c2a4a;--tile:#0e1730;--c1:#00e5ff;--c2:#b26bff;--c3:#ff2bd6;--c4:#7cff6b}
-@media (prefers-color-scheme:light){:root{--bg1:#f4f7ff;--bg2:#e6ecfb;--fg:#0b1530;--mut:#3b4b70;--line:#c5d1ee;--tile:#ffffff;--c1:#00749a;--c2:#7a35e0;--c3:#d4149f;--c4:#1f9d3a}}
+:root{--bg1:#05070f;--bg2:#0b1224;--fg:#e6edf3;--mut:#d6e6ff;--ext:#0c4a66;--sh:#000;--shop:.75;--tside:#060b19;--line:#1c2a4a;--tile:#0e1730;--c1:#00e5ff;--c2:#b26bff;--c3:#ff2bd6;--c4:#7cff6b}
+@media (prefers-color-scheme:light){:root{--bg1:#f4f7ff;--bg2:#e6ecfb;--fg:#0b1530;--mut:#1b2a4d;--ext:#7f97c9;--sh:#fff;--shop:.9;--tside:#aebce0;--line:#c5d1ee;--tile:#ffffff;--c1:#00749a;--c2:#7a35e0;--c3:#d4149f;--c4:#1f9d3a}}
 text{font-family:'Segoe UI',Inter,system-ui,-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}
 .t{fill:var(--fg)}.m{fill:var(--mut)}.a{fill:var(--c1)}
-.h{font-size:13px;letter-spacing:.12em;font-weight:700}.big{font-size:34px;font-weight:700}.sm{font-size:13px}.lb{font-size:12px;letter-spacing:.06em;font-weight:600}
+.h{font-size:13px;letter-spacing:.12em;font-weight:700}.big{font-size:34px;font-weight:700}.sm{font-size:13px;font-weight:600}.lb{font-size:13px;letter-spacing:.05em;font-weight:700}
 .sweep{animation:sw 5.5s ease-in-out infinite}
 @keyframes sw{0%{transform:translateX(-340px)}55%,100%{transform:translateX(1000px)}}
 .glow{animation:gl 3.6s ease-in-out infinite}
@@ -114,12 +114,29 @@ def counter(x,y,final,delay,cls="big t",uid=""):
         out.append(f'<text x="{x}" y="{y}" class="{cls}"{base}>{E(t)}{pre0}{a}{b}</text>')
     return "".join(out)
 def tile(x,y,w,h,label,value,delay,color,uid):
-    return (f'<g class="fade" style="animation-delay:{delay:.2f}s"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="var(--tile)" stroke="var(--line)"/>'
-            f'<rect x="{x}" y="{y+h-3}" width="{w*0.45:.0f}" height="3" rx="1.5" fill="{color}" opacity=".9"/>'
+    return (f'<g class="fade" style="animation-delay:{delay:.2f}s">'
+            f'<rect x="{x+5}" y="{y+6}" width="{w}" height="{h}" rx="10" fill="#000" opacity=".35" filter="url(#gf{uid})"/>'
+            f'<rect x="{x+4}" y="{y+5}" width="{w}" height="{h}" rx="10" fill="var(--tside)" stroke="var(--line)"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="var(--tile)" stroke="var(--line)"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h*0.45:.0f}" rx="10" fill="url(#gl{uid})"/>'
+            f'<path d="M{x+10} {y+.8}H{x+w-10}" stroke="#fff" stroke-opacity=".6"/>'
+            f'<rect x="{x}" y="{y+h-4}" width="{w*0.45:.0f}" height="4" rx="2" fill="{color}"/>'
             f'<ellipse cx="{x+60}" cy="{y+h-30}" rx="70" ry="16" fill="{color}" opacity=".16" filter="url(#gf{uid})"/>'
-            f'<text x="{x+16}" y="{y+26}" class="lb m">{E(label.upper())}</text></g>'
-            + counter(x+16,y+h-18,value,delay+0.2,"big t",uid))
-def write(name,svg): open(name,"w").write(svg)
+            f'<text x="{x+16}" y="{y+27}" class="lb m">{E(label.upper())}</text></g>'
+            + counter(x+16,y+h-20,value,delay+0.2,"big t",uid))
+import re as _re
+def _t3d(svg):
+    def rep(m):
+        attrs,inner=m.group(1),m.group(2)
+        big=('class="big' in attrs) or ('class="h ' in attrs)
+        def lay(dx,dy,style):
+            a=_re.sub(r' style="[^"]*"','',attrs)
+            return f'<text{a} transform="translate({dx},{dy})" style="{style}">{inner}</text>'
+        if big:
+            return (lay(3,3,"fill:var(--ext)")+lay(2,2,"fill:var(--ext)")+lay(1,1,"fill:var(--ext)")+lay(-0.6,-0.8,"fill:#fff;fill-opacity:.45")+m.group(0))
+        return lay(1,1,"fill:var(--sh);fill-opacity:var(--shop)")+m.group(0)
+    return _re.sub(r'<text((?:(?!<text)[^>])*)>((?:(?!</text>).)*)</text>',lambda m: rep(m) if 'aria' not in m.group(1) else m.group(0),svg,flags=_re.S)
+def write(name,svg): open(name,"w").write(_t3d(svg))
 
 # ---- Overview
 W,H=800,336;u="o"
