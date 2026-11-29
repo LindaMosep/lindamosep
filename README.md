@@ -1,43 +1,53 @@
-# Who am I? 👨‍💻
-My name is Linda Mosep, and I'm the founder of LinTech software development with more than five years of industry experience. I and my team have already been able to accomplish more than 400 projects, with specializations including chatbot development, web automation, API integrations, and mobile and desktop applications. LinTech was working and is still working for some big clients like Bybit, Bitget, and BingX, and huge influencers and famous NFT projects. At LinTech, we value precision and dedication in crafting customized services for businesses of any size.
+<div align="center">
 
-- ⚡I know how to code on C#, Unity C#, HTML, CSS, JS, Java, Node.JS, Python, MySQL.
-- 💬 I love creating tons of non-user accounts!
+# Linda Mosep
 
-# My skills! 🧙‍
-- 🌐 Web Scraping
-- 🌐 Selenium :()
-- 🌐 Game Development
-- 🌐 Game Modding
-- 🌐 Automation 
-- 🌐 Captcha AI's (image and text based)
-- 🌐 Non-user accounts
-- 🌐 Discord API
-- 🌐 Telegram API
-- 🌐 Instagram API
-- 🌐 Whatsapp API
-- 🌐 Binance API
-- 🌐 Uniswap API
-- 🌐 Dex.guru API
-- 🌐 Guilded API
-- 🌐 Twitter API
-- 🌐 Steam API
-- 🌐 Spotify API
-- 🌐 Wordpress API
-- 🌐 Google API
-- 🌐 OpenSea API
-- 🌐 Youtube Data API
-- 🌐 Uber API
-- 🌐 Not open source APIs
-- 🌐 more...
+**Oyun gelistirici · AI ajan sistemleri · SaaS**
 
-## 📊 GitHub Contributions
+Oyunlar, otonom AI ajan hatlari ve kucuk, isleyen SaaS urunleri yapiyorum.
+Lintech'te 5 yildan fazla, yuzlerce proje: botlar, otomasyon, API entegrasyonlari, mobil ve masaustu uygulamalar.
 
-<!-- GitHub shows private contributions as counts, not as repository names or details. -->
-![LindaMosep's contribution graph](https://github-readme-activity-graph.vercel.app/graph?username=LindaMosep&theme=github-compact&bg_color=0d1117&color=c9d1d9&line=58a6ff&point=1f6feb&area=true&hide_border=true)
+<img src="assets/stats.svg" alt="GitHub istatistikleri" width="600"/>
+<img src="assets/languages.svg" alt="Dil dagilimi" width="600"/>
 
-## 📈 GitHub Stats
+</div>
 
-![LindaMosep's GitHub stats](https://github-readme-stats.vercel.app/api?username=LindaMosep&show_icons=true&theme=github_dark&hide_border=true)
+## One cikan projeler
 
-![Top languages](https://github-readme-stats.vercel.app/api/top-langs/?username=LindaMosep&layout=compact&theme=github_dark&hide_border=true)
+| Proje | Ne |
+|---|---|
+| **Fryway** (ozel) | Telefonlarin kontrolcu oldugu cok oyunculu pixel-art mutfak oyunu; kendi playtest motoru ve AI buro sistemiyle gelistiriliyor. |
+| **Lintech OS** (ozel) | AI ajan ekibini yoneten operasyon katmani: is bolme, denetim kapisi, kullanim takibi. |
+| **Fryway Ops** (ozel) | Fiverr isleri icin AI operasyon sistemi. |
+| **Rivals** (ozel) | Rekabet odakli oyun ve topluluk sitesi. |
+| **Chaoly** (ozel) | Oyun/urun projesi, gelistirme asamasinda. |
+| **Seyir / Akis** (ozel) | Film, dizi, YouTube ve muzik icin ev medya merkezi. |
+| **relaymsg** (ozel) | Discord mesaj aktarici: dinleyici, teslim botu, API, admin paneli, watchdog. |
+| **AdPilot** (ozel) | Reklam ve SEO araci. |
+| [Discord bot koleksiyonu](https://github.com/LindaMosep?tab=repositories&q=Discord) | C# ile cok sayida Discord ve Telegram botu (acik kaynak). |
+| [VoiceProcessingProject-public](https://github.com/LindaMosep/VoiceProcessingProject-public) | Python ile ses isleme. |
+| [QR-Code-Generator](https://github.com/LindaMosep/QR-Code-Generator) | C# QR kod uretici. |
+
+## Teknoloji
+
+![C#](https://img.shields.io/badge/C%23-239120?logo=csharp&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Go](https://img.shields.io/badge/Go-00ADD8?logo=go&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white)
+![Unity](https://img.shields.io/badge/Unity-000000?logo=unity&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![Claude](https://img.shields.io/badge/Claude_Code-D97757?logo=anthropic&logoColor=white)
+![Discord](https://img.shields.io/badge/Discord_API-5865F2?logo=discord&logoColor=white)
+![Telegram](https://img.shields.io/badge/Telegram_API-26A5E4?logo=telegram&logoColor=white)
+
+## Istatistik karti hakkinda
+
+Kart [`scripts/`](scripts) altindaki betiklerle uretilir ve [GitHub Actions](.github/workflows/stats.yml) ile her gun yenilenir.
+Ozel repolar sadece toplam sayilarda yer alir, icerik ve ad detayi paylasilmaz.
+Satir sayilari: eklenen/silinen git verisinden (lock, dist, node_modules, gorsel ve json haric); dil satirlari bayttan tahmindir.
+
+<sub>Sahip notu: ozel repolari saymak icin repo ayarlarina `GH_TOKEN` secret'i (classic PAT, `repo` + `read:user`) eklenmeli; yoksa kart sadece acik repolari sayar.
+Yedek: [github-readme-stats](https://github.com/anuraghazra/github-readme-stats) kullanilabilir.</sub>
