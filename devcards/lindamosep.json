@@ -9,8 +9,11 @@
  "fiverr": {},
  "notable_client": {
   "name": "Bybit",
-  "line": "Built the Bybit UID Verification Bot for Telegram and Discord communities",
-  "line2": "500+ servers and channels · 50K+ UIDs · independent, not affiliated"
+  "label": "OFFICIAL BYBIT BOT",
+  "headline": "Bybit Bot Lead",
+  "ribbon": "BOT LEAD AT",
+  "line": "Led the official Bybit UID Verification Bot for Telegram and Discord",
+  "line2": "500+ servers and channels · 50K+ UIDs registered"
  },
  "categories": [
   "Discord bots",
@@ -27,7 +30,7 @@
    "slug": "bybit-uid-bot",
    "kind": "uid-network",
    "title": "Bybit UID Verification Bot",
-   "subtitle": "Telegram + Discord · Built for Bybit communities",
+   "subtitle": "Official Bybit bot · Telegram + Discord · I was the bot lead",
    "stats": [
     [
      "UIDs registered",
@@ -42,7 +45,8 @@
      "2"
     ]
    ],
-   "note": "Independent tool built for Bybit communities. Not affiliated with or endorsed by Bybit."
+   "note": "Role: Bot Lead.",
+   "label": "Official Bybit community bot."
   }
  ]
 }

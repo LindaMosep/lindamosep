@@ -7,15 +7,15 @@ Config keys (see devcards/example.json):
   handle, name, fiverr_url, theme{c1..c4,gold}
   fiverr_data      optional path to a feed JSON (hub export). Its "override" object wins over the feed.
   fiverr           static values (orders_completed, rating, repeat_buyers, response_time, active_gigs, ...)
-  notable_client   {"name": "...", "line": "..."}  rendered as a highlighted strip
+  notable_client   {"name", "line", "line2", optional "label", "headline", "ribbon"}  rendered as a highlighted strip
   categories       list of short labels
   reviews          list of {"text", "from", "rating"}; only real reviews, shown 3 at most
-  showcases        list of {"slug", "kind": "uid-network", "title", "subtitle", "stats": [[label, value], ...], "note"}
+  showcases        list of {"slug", "kind": "uid-network", "title", "subtitle", "stats": [[label, value], ...], "label", "note"}
 Precedence: feed < config "fiverr" < feed file "override".
 """
 import argparse, json, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cardkit import E, bybit_logo, bybit_mockup, counter, foot, head, qr_svg, star, tile, write
+from cardkit import E, bybit_logo, fiverr_logo, bybit_mockup, counter, foot, head, qr_svg, star, tile, write
 
 FIVERR_GREEN = "#1dbf73"
 
@@ -92,11 +92,12 @@ def fiverr_card(cfg, fv, out):
     sub = f"@{handle}" + "".join(f" · {t}" for t in (
         f"{fv['orders_completed']} orders" if fv.get("orders_completed") else None,
         f"{float(fv['rating']):.1f} rating" if fv.get("rating") else None) if t)
-    s = [head(W, H, "Fiverr", sub, uid, theme=cfg.get("theme"))]
+    s = [head(W, H, "Fiverr", sub, uid, theme=cfg.get("theme"), logo=fiverr_logo(28, 42, 30))]
     # notable client ribbon (top right)
     if nc:
         bybit = nc["name"].lower() == "bybit"
-        txt = "WORKED WITH" if bybit else f"WORKED WITH {nc['name'].upper()}"
+        rib = nc.get("ribbon", "WORKED WITH")
+        txt = rib.upper() if bybit else f"{rib.upper()} {nc['name'].upper()}"
         lgw = 44 if bybit else 0
         bw = int(len(txt) * 9.6 + 46 + (lgw + 8 if bybit else 0))
         bx = W - 28 - bw
@@ -143,8 +144,8 @@ def fiverr_card(cfg, fv, out):
         s.append(f'<g class="fade" style="animation-delay:1.3s"><rect x="31" y="{nc_y+4}" width="{pw}" height="128" rx="12" fill="var(--tside)"/>'
                  f'<rect x="28" y="{nc_y}" width="{pw}" height="128" rx="12" fill="var(--tile)" stroke="var(--gold)" stroke-opacity=".7"/>'
                  f'<rect x="28" y="{nc_y}" width="5" height="128" rx="2" fill="var(--gold)"/>'
-                 f'<text x="48" y="{nc_y+28}" class="lb g">NOTABLE CLIENT</text></g>'
-                 f'<text x="48" y="{nc_y+70}" class="big t">Worked with {E(nc["name"])}</text>')
+                 f'<text x="48" y="{nc_y+28}" class="lb g">{E(nc.get("label", "NOTABLE CLIENT"))}</text></g>'
+                 f'<text x="48" y="{nc_y+70}" class="big t">{E(nc.get("headline", "Worked with " + nc["name"]))}</text>')
         if nc.get("line"):
             s.append(f'<text x="48" y="{nc_y+100}" class="sm m">{E(nc["line"])}</text>')
         if nc.get("line2"):
@@ -213,7 +214,8 @@ def uid_network(sc, cfg, out):
     s.append(f'<path d="M{fx+8} {fy+fh/2+14}H{fx+fw-8}" stroke="var(--c4)" stroke-opacity=".5" stroke-dasharray="4 4"/>')
     # Bybit logo mockup (header, right) with an honest label
     s.append(bybit_mockup(552, 24, 150, 46, uid))
-    s.append(f'<text x="{W-28}" y="{H-32}" text-anchor="end" class="xs m">Client project. Not an official Bybit product.</text>')
+    if sc.get("label"):
+        s.append(f'<text x="{W-28}" y="{H-32}" text-anchor="end" class="xs m">{E(sc["label"])}</text>')
     # stats (right)
     cols = ["var(--c4)", "var(--c1)", "var(--c2)"]
     for i, (lab, val) in enumerate(sc.get("stats", [])[:3]):
@@ -234,7 +236,7 @@ def hire_button(cfg, out):
            f'<rect x="2" y="2" width="{W-8}" height="{H-12}" rx="16" fill="url(#hb)" stroke="{FIVERR_GREEN}" stroke-width="2"/>'
            f'<rect x="2" y="2" width="{W-8}" height="{H-12}" rx="16" fill="{FIVERR_GREEN}" class="p" opacity=".25"/>'
            f'<circle cx="34" cy="{(H-8)/2}" r="15" fill="{FIVERR_GREEN}"/><text x="34" y="{(H-8)/2+6}" text-anchor="middle" font-size="17" font-weight="800" fill="#04130b">fi</text>'
-           f'<text x="62" y="{(H-8)/2-3}" font-size="18" font-weight="800" fill="#eef4ff">Hire me on Fiverr</text>'
+           f'<text x="62" y="{(H-8)/2-3}" font-size="18" font-weight="800" fill="#eef4ff">Hire me on</text>' + fiverr_logo(170, (H-8)/2-2, 21, depth=2) +
            f'<text x="62" y="{(H-8)/2+15}" font-size="12.5" font-weight="600" fill="#cfe9dc">{E(label)}</text>'
            f'<g class="ar"><path d="M{W-48} {(H-8)/2}h18m-7-7l7 7-7 7" stroke="{FIVERR_GREEN}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>')
     open(os.path.join(out, "hire.svg"), "w").write(svg)

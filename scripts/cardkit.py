@@ -124,7 +124,7 @@ def factory(w, h, uid, opacity=0.20):
     return "".join(s)
 
 
-def head(w, h, title, sub, uid, stamp="", theme=None, bg=True):
+def head(w, h, title, sub, uid, stamp="", theme=None, bg=True, logo=None):
     global _cur
     _cur = dict(DEFAULT_THEME, **(theme or {}))
     live = (f'<circle cx="{w-30}" cy="32" r="4" fill="var(--c1)" class="dot"/><text x="{w-42}" y="36" text-anchor="end" class="sm m">live · {E(stamp)}</text>' if stamp else "")
@@ -154,7 +154,7 @@ def head(w, h, title, sub, uid, stamp="", theme=None, bg=True):
 <rect width="{w}" height="{h}" fill="url(#sc{uid})"/>
 <ellipse cx="{w-40}" cy="-10" rx="260" ry="120" fill="url(#rg{uid})" class="glow"/><ellipse cx="30" cy="{h+10}" rx="220" ry="90" fill="url(#rg{uid})" opacity=".6"/>
 <rect x="0" y="0" width="{w}" height="2.5" fill="url(#ac{uid})"/>
-<text x="28" y="38" class="h a">{E(title.upper())}</text>
+{logo if logo else f'<text x="28" y="38" class="h a">{E(title.upper())}</text>'}
 <text x="28" y="60" class="sm m">{E(sub)}</text>
 {live}
 <rect class="sweep" x="0" y="0" width="260" height="{h}" fill="url(#sw{uid})"/>'''
@@ -184,6 +184,17 @@ def tile(x, y, w, h, label, value, delay, color, uid, note=None):
             f'<text x="{x+16}" y="{y+27}" class="lb m">{E(label.upper())}</text>'
             + (f'<text x="{x+w-14}" y="{y+h-22}" text-anchor="end" class="xs m">{E(note)}</text>' if note else "")
             + f'<text x="{x+16}" y="{y+h-20}" class="big t">{E(value)}</text></g>')
+
+
+# ---- Fiverr wordmark: lowercase "fiverr" + green dot (brand green #1DBF73), drawn as text so it stays crisp.
+def fiverr_logo(x, y, size=30, word="#f5f7fa", dot="#1dbf73", depth=3):
+    """Fiverr wordmark, baseline at (x, y). The dot is a tspan so it always sits right after the word.
+    A few dark copies give it the same extruded 3D look as the titles."""
+    f = (f'font-family="Arial Black,Arial,Helvetica,sans-serif" font-size="{size}" font-weight="900" '
+         f'letter-spacing="{-size*0.03:.2f}" data-flat="1"')
+    o = [f'<text x="{x+i*.6:.1f}" y="{y+i*.8:.1f}" {f} fill="#0a3d25">fiverr.</text>' for i in range(depth, 0, -1)]
+    o.append(f'<text x="{x}" y="{y}" {f} fill="{word}">fiverr<tspan fill="{dot}">.</tspan></text>')
+    return f'<g role="img" aria-label="Fiverr">{"".join(o)}</g>'
 
 
 # ---- Bybit wordmark (official SVG from Wikimedia Commons "File:Bybit Logo.svg", viewBox 13547x4513; paths unchanged).
