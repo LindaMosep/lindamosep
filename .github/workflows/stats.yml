@@ -38,10 +38,15 @@ jobs:
           # Optional Fiverr summary (public metrics only): JSON with rating, reviews,
           # orders_completed, level, response_time, active_gigs, member_since, updated
           if [ -n "$FIVERR_STATS_URL" ]; then
-            curl -fsS ${FIVERR_STATS_TOKEN:+-H "Authorization: Bearer $FIVERR_STATS_TOKEN"} "$FIVERR_STATS_URL" -o data/fiverr.json || echo "fiverr feed unavailable, keeping last data"
+            if curl -fsS ${FIVERR_STATS_TOKEN:+-H "Authorization: Bearer $FIVERR_STATS_TOKEN"} "$FIVERR_STATS_URL" -o "$RUNNER_TEMP/fiverr.json"; then
+              # keep the owner-stated "override" object; the feed only refreshes the other fields
+              python3 -c "import json,sys;o=json.load(open('data/fiverr.json')).get('override');n=json.load(open(sys.argv[1]));n['override']=o if o else n.get('override');json.dump(n,open('data/fiverr.json','w'),indent=1,ensure_ascii=False)" "$RUNNER_TEMP/fiverr.json" || echo "fiverr merge failed, keeping last data"
+            else echo "fiverr feed unavailable, keeping last data"; fi
           fi
-          cd out && python3 ../scripts/render.py "$RAW" ../data/fiverr.json
+          pip install -q segno || echo "segno unavailable, QR kept"
+          cd out && python3 ../scripts/render.py "$RAW"
           cd .. && cp out/*.svg assets/ && rm -rf out
+          python3 scripts/devcard.py devcards/lindamosep.json --out assets
           # stats.json public repoda tutulmaz (ozel repo adlari icerir)
       - name: Commit
         if: steps.tok.outputs.ok == '1'

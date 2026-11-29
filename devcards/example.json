@@ -1,0 +1,35 @@
+{
+ "handle": "example-dev",
+ "name": "Example Dev",
+ "fiverr_url": "https://www.fiverr.com/example-dev",
+ "theme": {
+  "c1": "#4dd2ff",
+  "c2": "#8f7bff",
+  "c3": "#ff5ca8",
+  "c4": "#6cff9a",
+  "gold": "#ffc857"
+ },
+ "fiverr": {
+  "orders_completed": "120+",
+  "rating": 4.9,
+  "response_time": "1 hour",
+  "active_gigs": 4
+ },
+ "notable_client": {
+  "name": "Acme",
+  "line": "One line about the project you built for them"
+ },
+ "categories": [
+  "Web scraping",
+  "Python automation",
+  "Dashboards"
+ ],
+ "reviews": [
+  {
+   "text": "Paste a real 5-star review here, shortened.",
+   "from": "US",
+   "rating": 5
+  }
+ ],
+ "showcases": []
+}

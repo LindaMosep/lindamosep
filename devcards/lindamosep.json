@@ -1,0 +1,52 @@
+{
+ "handle": "lindamosep",
+ "name": "Linda Mosep",
+ "fiverr_url": "https://www.fiverr.com/lindamosep",
+ "fiverr_data": "data/fiverr.json",
+ "theme": {
+  "c1": "#00e5ff",
+  "c2": "#b26bff",
+  "c3": "#ff2bd6",
+  "c4": "#7cff6b",
+  "gold": "#ffb84d"
+ },
+ "fiverr": {},
+ "notable_client": {
+  "name": "Bybit",
+  "line": "Built the Bybit UID Verification Bot for Telegram and Discord communities",
+  "line2": "500+ servers and channels · 50K+ UIDs · independent tool, no official partnership"
+ },
+ "categories": [
+  "Discord bots",
+  "Telegram bots",
+  "Message forwarding",
+  "API integrations",
+  "Flutter apps",
+  "Discord server setup",
+  "Automation"
+ ],
+ "reviews": [],
+ "showcases": [
+  {
+   "slug": "bybit-uid-bot",
+   "kind": "uid-network",
+   "title": "Bybit UID Verification Bot",
+   "subtitle": "Telegram + Discord · Built for Bybit communities",
+   "stats": [
+    [
+     "UIDs registered",
+     "50K+"
+    ],
+    [
+     "Servers & channels",
+     "500+"
+    ],
+    [
+     "Platforms",
+     "2"
+    ]
+   ],
+   "note": "Independent tool built for Bybit communities. Not affiliated with or endorsed by Bybit."
+  }
+ ]
+}

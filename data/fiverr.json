@@ -1,1 +1,20 @@
-{"handle":"lindamosep","rating":null,"reviews":null,"level":"New Seller","response_time":null,"orders_completed":20,"active_gigs":5,"member_since":null,"country":"Türkiye","updated":"2026-11-29"}
+{
+ "handle": "lindamosep",
+ "rating": null,
+ "reviews": null,
+ "level": "New Seller",
+ "response_time": null,
+ "orders_completed": 20,
+ "active_gigs": 5,
+ "member_since": null,
+ "country": "Türkiye",
+ "updated": "2026-11-29",
+ "override": {
+  "_note": "Owner-stated values (2026-11-29). They win over the hub feed; the workflow keeps this object when it refreshes the feed.",
+  "orders_completed": "400+",
+  "rating": 5.0,
+  "level": null,
+  "repeat_buyers": "17%",
+  "repeat_note": "recent"
+ }
+}
