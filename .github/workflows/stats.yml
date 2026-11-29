@@ -9,15 +9,24 @@ jobs:
   stats:
     runs-on: ubuntu-latest
     steps:
+      - name: Token kontrol
+        id: tok
+        env:
+          T: ${{ secrets.GH_TOKEN }}
+        run: |
+          if [ -z "$T" ]; then echo "GH_TOKEN secret yok: ozel repolar sayilamaz, kart degistirilmedi"; echo ok=0 >> $GITHUB_OUTPUT; else echo ok=1 >> $GITHUB_OUTPUT; fi
       - uses: actions/checkout@v4
+        if: steps.tok.outputs.ok == '1'
       - uses: actions/setup-python@v5
+        if: steps.tok.outputs.ok == '1'
         with:
           python-version: "3.12"
       - name: Collect and render
+        if: steps.tok.outputs.ok == '1'
         env:
           # Ozel repolari okumak icin: Settings > Secrets > Actions > GH_TOKEN
           # (classic PAT, scope: repo, read:user). Yoksa sadece acik repolar sayilir.
-          GH_TOKEN: ${{ secrets.GH_TOKEN || github.token }}
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
           CI: "1"
           CLONES: ${{ runner.temp }}/clones
           RAW: ${{ runner.temp }}/raw.json
@@ -28,6 +37,7 @@ jobs:
           cd .. && cp out/stats.svg out/languages.svg assets/ && rm -rf out
           # stats.json public repoda tutulmaz (ozel repo adlari icerir)
       - name: Commit
+        if: steps.tok.outputs.ok == '1'
         run: |
           git config user.name "stats-bot"
           git config user.email "stats-bot@users.noreply.github.com"
