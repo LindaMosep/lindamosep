@@ -40,7 +40,7 @@ def load(cfg_path):
 def chips(x, y, labels, maxw, uid):
     out, cx, cy = [], x, y
     for i, lab in enumerate(labels):
-        w = int(len(lab) * 7.3 + 26)
+        w = int(len(lab) * 7.9 + 34)
         if cx + w > x + maxw:
             cx = x; cy += 34
         out.append(f'<g class="fade" style="animation-delay:{0.9+i*0.08:.2f}s"><rect x="{cx+2}" y="{cy+3}" width="{w}" height="26" rx="13" fill="var(--tside)"/>'
@@ -96,9 +96,9 @@ def fiverr_card(cfg, fv, out):
     # notable client ribbon (top right)
     if nc:
         txt = f"WORKED WITH {nc['name'].upper()}"
-        bw = int(len(txt) * 8.2 + 44)
+        bw = int(len(txt) * 9.6 + 46)
         s.append(f'<g class="fade" style="animation-delay:.15s"><rect x="{W-28-bw}" y="20" width="{bw}" height="30" rx="15" fill="var(--tside)" stroke="var(--gold)" stroke-width="1.5"/>'
-                 f'<rect x="{W-28-bw}" y="20" width="{bw}" height="30" rx="15" fill="var(--gold)" opacity=".14" class="glow"/>'
+                 f'<rect x="{W-28-bw}" y="20" width="{bw}" height="30" rx="15" fill="var(--c1)" fill-opacity=".16"/>'
                  + star(W - 28 - bw + 18, 35, 7, "var(--gold)") +
                  f'<text x="{W-28-bw+32}" y="40" class="lb g">{E(txt)}</text></g>')
     # metric tiles
@@ -110,7 +110,7 @@ def fiverr_card(cfg, fv, out):
             s.append(tile(round(x), y, round(tw), 90, lab, val, 0.3 + i * 0.12, col, uid, note=note))
             if key == "rating":
                 for k in range(5):
-                    s.append(f'<g class="fade" style="animation-delay:{1.1+k*0.1:.2f}s">{star(round(x)+86+k*17, y+58, 7, "var(--gold)")}</g>')
+                    s.append(f'<g class="fade" style="animation-delay:{1.1+k*0.1:.2f}s">{star(round(x)+98+k*17, y+58, 7, "var(--gold)")}</g>')
     # categories
     if cats:
         s.append(f'<text x="28" y="{cats_y+12}" class="lb m">WHAT I BUILD</text>')
@@ -202,7 +202,7 @@ def uid_network(sc, cfg, out):
                      f'<circle cx="{fx+fw-30}" cy="{y+12}" r="8" fill="var(--c4)" opacity=".18"/><path d="M{fx+fw-34} {y+12}l3 3 6-6" stroke="var(--c4)" stroke-width="2.2" fill="none" stroke-linecap="round"/>')
     s.append('</g></g>')
     s.append(f'<rect x="{fx}" y="{fy+30}" width="{fw}" height="26" fill="var(--tile)" opacity=".55"/><rect x="{fx}" y="{fy+fh-26}" width="{fw}" height="26" fill="var(--tile)" opacity=".7"/>')
-    s.append(f'<path d="M{fx+8} {fy+fh/2+14}H{fx+fw-8}" stroke="var(--c4)" stroke-opacity=".5" stroke-dasharray="4 4"/><text x="{fx+fw-10}" y="{fy+fh/2+10}" text-anchor="end" class="xs" style="fill:var(--c4)" data-flat="1">VERIFIED</text>')
+    s.append(f'<path d="M{fx+8} {fy+fh/2+14}H{fx+fw-8}" stroke="var(--c4)" stroke-opacity=".5" stroke-dasharray="4 4"/>')
     # stats (right)
     cols = ["var(--c4)", "var(--c1)", "var(--c2)"]
     for i, (lab, val) in enumerate(sc.get("stats", [])[:3]):
@@ -218,13 +218,13 @@ def hire_button(cfg, out):
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Hire me on Fiverr"><title>Hire me on Fiverr: {E(url)}</title>'
            '<style>text{font-family:\'Segoe UI\',Inter,system-ui,-apple-system,Arial,sans-serif}.p{animation:p 2.8s ease-in-out infinite}@keyframes p{0%,100%{opacity:.25}50%{opacity:.7}}'
            '.ar{animation:ar 1.4s ease-in-out infinite}@keyframes ar{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>'
-           f'<defs><linearGradient id="hb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#04060d"/><stop offset="1" stop-color="#0a1122"/></linearGradient></defs>'
+           f'<defs><linearGradient id="hb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050607"/><stop offset="1" stop-color="#111418"/></linearGradient></defs>'
            f'<rect x="4" y="8" width="{W-8}" height="{H-12}" rx="16" fill="{FIVERR_GREEN}" opacity=".25"/>'
            f'<rect x="2" y="2" width="{W-8}" height="{H-12}" rx="16" fill="url(#hb)" stroke="{FIVERR_GREEN}" stroke-width="2"/>'
            f'<rect x="2" y="2" width="{W-8}" height="{H-12}" rx="16" fill="{FIVERR_GREEN}" class="p" opacity=".25"/>'
            f'<circle cx="34" cy="{(H-8)/2}" r="15" fill="{FIVERR_GREEN}"/><text x="34" y="{(H-8)/2+6}" text-anchor="middle" font-size="17" font-weight="800" fill="#04130b">fi</text>'
            f'<text x="62" y="{(H-8)/2-3}" font-size="18" font-weight="800" fill="#eef4ff">Hire me on Fiverr</text>'
-           f'<text x="62" y="{(H-8)/2+15}" font-size="12.5" font-weight="600" fill="#bfe9d3">{E(label)}</text>'
+           f'<text x="62" y="{(H-8)/2+15}" font-size="12.5" font-weight="600" fill="#cfe9dc">{E(label)}</text>'
            f'<g class="ar"><path d="M{W-48} {(H-8)/2}h18m-7-7l7 7-7 7" stroke="{FIVERR_GREEN}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>')
     open(os.path.join(out, "hire.svg"), "w").write(svg)
 

@@ -60,23 +60,23 @@ s.append(f'<text x="28" y="{y}" class="lb m">TOP LANGUAGES</text>')
 x=28;bw=744
 for i,l in enumerate(S["languages"][:8]):
     wd=bw*l["bytes"]/sum(z["bytes"] for z in S["languages"][:8])
-    col=["var(--c1)","var(--c2)","var(--c3)","var(--c4)","#ffb347","#5b8cff","#ff6b6b","#9aa7c7"][i]
-    s.append(f'<rect x="{x:.1f}" y="{y+10}" width="{max(wd-2,1):.1f}" height="10" rx="2" fill="{col}"><animate attributeName="width" values="0;0;{max(wd-2,1):.1f}" keyTimes="0;{(0.9+i*0.1)/2.2:.3f};1" dur="2.2s" begin="0s" fill="freeze"/></rect>')
+    col=["var(--c1)","#e8edf3","#b9c2cf","#8d97a6","#6f7a8a","#5a6575","#485262","#3a4350"][i]
+    s.append(f'<rect x="{x:.1f}" y="{y+10}" width="{max(wd-2,1):.1f}" height="10" rx="2" fill="{col}" class="grow" style="animation-delay:{0.5+i*0.1:.1f}s"/>')
     x+=wd
 s.append(f'<text x="{W-28}" y="{y}" text-anchor="end" class="lb m">'+" · ".join(f'{l["name"]} {l["pct"]:.0f}%' for l in S["languages"][:4])+'</text>')
 s.append(foot(W,H,u));write("overview.svg","".join(s))
 
 # ---- Languages
 n=8;W=800;H=100+n*38;u="l"
-cols=["var(--c1)","var(--c2)","var(--c3)","var(--c4)","#ffb347","#5b8cff","#ff6b6b","#9aa7c7"]
+cols=["var(--c1)","#e8edf3","#b9c2cf","#8d97a6","#6f7a8a","#5a6575","#485262","#3a4350"]
 s=[head(W,H,"Languages",f'~{k(S["approx_code_lines"])} lines of code across all repositories (estimated from bytes)',u)]
 mx=S["languages"][0]["pct"]
 for i,l in enumerate(S["languages"][:n]):
     y=88+i*38
-    wd=480*l["pct"]/mx
+    wd=430*l["pct"]/mx
     s.append(f'<g class="fade" style="animation-delay:{0.2+i*0.1:.1f}s"><text x="28" y="{y+14}" class="t" font-size="15" font-weight="600">{E(l["name"])}</text>'
-             f'<rect x="150" y="{y+4}" width="480" height="12" rx="6" fill="var(--tile)" stroke="var(--line)"/></g>'
-             f'<rect x="150" y="{y+4}" width="{max(wd,6):.1f}" height="12" rx="6" fill="{cols[i]}" filter="url(#gf{u})"><animate attributeName="width" values="0;0;{max(wd,6):.1f}" keyTimes="0;{(0.4+i*0.12)/2.4:.3f};1" dur="2.4s" begin="0s" fill="freeze"/></rect>'
+             f'<rect x="150" y="{y+4}" width="430" height="12" rx="6" fill="var(--tile)" stroke="var(--line)"/></g>'
+             f'<rect x="150" y="{y+4}" width="{max(wd,6):.1f}" height="12" rx="6" fill="{cols[i]}" class="grow" style="animation-delay:{0.3+i*0.12:.2f}s"/>'
              f'<text x="{W-28}" y="{y+14}" text-anchor="end" class="sm t">{l["pct"]}% · ~{k(l["approx_lines"])} lines</text>')
 s.append(foot(W,H,u));write("languages.svg","".join(s))
 
@@ -97,8 +97,8 @@ def smooth(p):
     return d
 line=smooth(pts);area=line+f" L{pts[-1][0]:.1f},{cy0+ch} L{pts[0][0]:.1f},{cy0+ch} Z"
 s.append(f'<path d="{area}" fill="url(#ar{u})" class="fade" style="animation-delay:1.4s"/>')
-s.append(f'<path d="{line}" fill="none" stroke="url(#ac{u})" stroke-width="2.5" stroke-linecap="round" pathLength="1200" class="draw" filter="url(#gf{u})"/>')
-s.append(f'<circle cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="4.5" fill="var(--c3)" class="dot"/>')
+s.append(f'<path d="{line}" fill="none" stroke="url(#ac{u})" stroke-width="2.5" stroke-linecap="round" pathLength="1200" stroke-dasharray="1200" class="draw"/>')
+s.append(f'<circle cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="4.5" fill="var(--c1)" class="dot"/>')
 for i in (0,7,14,21,29):
     s.append(f'<text x="{cx0+cw*i/29:.1f}" y="{cy0+ch+26}" text-anchor="middle" class="sm m">{last30[i].strftime("%b %d")}</text>')
 s.append(foot(W,H,u));write("activity.svg","".join(s))
