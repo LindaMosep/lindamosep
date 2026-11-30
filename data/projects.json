@@ -1,0 +1,125 @@
+{
+ "_note": "Source for scripts/panels.py. Add a project here when it goes live (status: live | beta | dev). No customer names, revenue or private repo names beyond these public titles.",
+ "panels": [
+  {
+   "slug": "trading",
+   "kind": "trading",
+   "title": "Trading bots",
+   "tag": "Crypto exchange automation",
+   "points": [
+    "Exchange API integrations",
+    "Strategy and signal bots",
+    "Telegram, Discord alerts"
+   ],
+   "chips": [
+    "Exchange APIs",
+    "C#",
+    "Python"
+   ],
+   "status": "client work",
+   "char": "bot"
+  },
+  {
+   "slug": "relaymsg",
+   "kind": "relay",
+   "title": "relaymsg",
+   "tag": "Discord message relay bot",
+   "points": [
+    "Listener to delivery bot",
+    "REST API and admin panel",
+    "Watchdog auto-restart"
+   ],
+   "chips": [
+    "Discord API",
+    "Python",
+    "Postgres",
+    "Redis"
+   ],
+   "status": "live",
+   "char": "stick"
+  },
+  {
+   "slug": "gomm",
+   "kind": "gomm",
+   "title": "gomm.bot",
+   "tag": "Home of our live products",
+   "points": [
+    "Fryway, Rivals, AdPilot",
+    "nginx, pm2, health checks",
+    "Rollback-ready releases"
+   ],
+   "chips": [
+    "VPS",
+    "nginx",
+    "pm2"
+   ],
+   "status": "live",
+   "char": "poly",
+   "url": "https://gomm.bot"
+  },
+  {
+   "slug": "fryway",
+   "kind": "game",
+   "title": "Fryway",
+   "tag": "Phones are the controllers",
+   "points": [
+    "Co-op kitchen, 1-8 players",
+    "Saboteur, campaign modes",
+    "Own AI playtest engine"
+   ],
+   "chips": [
+    "TypeScript",
+    "Canvas",
+    "WebSocket"
+   ],
+   "status": "live",
+   "char": "stick",
+   "url": "https://fryway.gomm.bot"
+  }
+ ],
+ "projects": [
+  {
+   "name": "Fryway",
+   "what": "Multiplayer pixel kitchen game, phones as controllers",
+   "status": "live",
+   "url": "https://fryway.gomm.bot"
+  },
+  {
+   "name": "Fryway Tycoon",
+   "what": "Build mode: from one kitchen to a chain",
+   "status": "dev"
+  },
+  {
+   "name": "Lintech OS",
+   "what": "Runs a team of AI agents: tasks, audit gates, usage",
+   "status": "live"
+  },
+  {
+   "name": "Vantis (Rivals)",
+   "what": "Marvel Rivals stats tracker and companion site",
+   "status": "live",
+   "url": "https://rivals.gomm.bot"
+  },
+  {
+   "name": "Chaoly",
+   "what": "Motorbike, scooter and monitor rentals with live map",
+   "status": "dev"
+  },
+  {
+   "name": "AdPilot",
+   "what": "Ads and SEO control panel with approval queue",
+   "status": "live",
+   "url": "https://adpilot.gomm.bot"
+  },
+  {
+   "name": "relaymsg",
+   "what": "Discord message relay: bot, API, admin panel",
+   "status": "live"
+  },
+  {
+   "name": "Seyir / Akis",
+   "what": "Home media hub: movies, series, YouTube, music",
+   "status": "beta"
+  }
+ ]
+}
