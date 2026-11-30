@@ -166,7 +166,7 @@ def city_bg(w, h, uid, opacity=0.22):
 _CHARS = ("stick", "bot", "poly")
 
 
-def chars_defs(uid):
+def chars_defs(uid, kind=None):
     """Three original characters as <symbol>s (20x28 box): stickman, boxy AI bot, low-poly triangle figure.
     Legs swing via CSS (rotate around the hip, origin 0 0 of a translated group)."""
     lg = f'style="transform-box:view-box;transform-origin:0 0"'
@@ -182,7 +182,8 @@ def chars_defs(uid):
             '<polygon points="10,1 14,8 6,8" fill="var(--c1)" fill-opacity=".85"/><polygon points="6,8 14,8 10,19" fill="var(--c1)" fill-opacity=".45"/>'
             '<polygon points="6,8 10,19 2,14" fill="var(--c1)" fill-opacity=".25"/><polygon points="14,8 18,14 10,19" fill="var(--c1)" fill-opacity=".6"/>'
             '<g transform="translate(10,19)"><polygon class="lgA%s" %s points="0,0 -1,9 -5,9" fill="var(--c1)" fill-opacity=".5"/><polygon class="lgB%s" %s points="0,0 5,9 1,9" fill="var(--c1)" fill-opacity=".7"/></g></g></symbol>') % (uid, uid, lg, uid, lg)
-    return f'<defs>{stick}{bot}{poly}</defs>'
+    kind = kind or _CHARS[sum(map(ord, uid)) % 3]
+    return f'<defs>{ {"stick": stick, "bot": bot, "poly": poly}[kind] }</defs>'
 
 
 def walker(w, h, uid, kind=None, rev=False, opacity=0.6):
@@ -226,14 +227,14 @@ def head(w, h, title, sub, uid, stamp="", theme=None, bg=True, logo=None, city=T
 <g clip-path="url(#cp{uid})">
 <rect width="{w}" height="{h}" fill="url(#bg{uid})"/><rect width="{w}" height="{h}" fill="url(#gr{uid})"/>
 {factory(w, h, uid) if bg else ""}
-{city_bg(w, h, uid) if city else ""}{chars_defs(uid) if char else ""}
+{city_bg(w, h, uid) if city else ""}{chars_defs(uid, char_kind) + walker(w, h, uid, char_kind, rev=bool(sum(map(ord, uid)) % 2)) if char else ""}
 <rect width="{w}" height="{h}" fill="url(#sc{uid})"/>
 <ellipse cx="{w-40}" cy="-10" rx="260" ry="120" fill="url(#rg{uid})" class="glow"/><ellipse cx="30" cy="{h+10}" rx="220" ry="90" fill="url(#rg{uid})" opacity=".6"/>
 <rect x="0" y="0" width="{w}" height="2.5" fill="url(#ac{uid})"/>
 {logo if logo else f'<text x="28" y="38" class="h a">{E(title.upper())}</text>'}
 <text x="28" y="60" class="sm m">{E(sub)}</text>
 {live}
-<rect class="sweep" x="0" y="0" width="260" height="{h}" fill="url(#sw{uid})"/>{walker(w, h, uid, char_kind, rev=bool(sum(map(ord, uid)) % 2)) if char else ""}'''
+<rect class="sweep" x="0" y="0" width="260" height="{h}" fill="url(#sw{uid})"/>'''
 
 
 def foot(w, h, uid):
@@ -325,18 +326,22 @@ def t3d(svg):
     headings (class "h a") get 2 dark copies. Copies are plain <text> (no filters)."""
     def rep(m):
         attrs, inner = m.group(1), m.group(2)
+        def put(a, dx, dy, style):
+            if 'transform=' in a:   # keep the text's own transform, shift via a wrapper (no duplicate attribute)
+                return f'<g transform="translate({dx},{dy})"><text{a} style="{style}">{inner}</text></g>'
+            return f'<text{a} transform="translate({dx},{dy})" style="{style}">{inner}</text>'
         if 'data-flat' in attrs:
             return m.group(0)
         if 'class="big' in attrs:
             def lay(dx, dy, style):
                 a = re.sub(r' style="[^"]*"', '', attrs).replace('class="big t"', 'class="big"')
-                return f'<text{a} transform="translate({dx},{dy})" style="{style}">{inner}</text>'
+                return put(a, dx, dy, style)
             return (lay(2.4, 3, "fill:#000;fill-opacity:.6") + lay(1.6, 2, "fill:var(--ext)") + lay(0.8, 1, "fill:var(--ext)")
                     + lay(0, -0.8, "fill:#fff;fill-opacity:.8") + m.group(0))
         if 'class="h a"' in attrs:
             def lay(dx, dy, style):
                 a = re.sub(r' style="[^"]*"', '', attrs).replace('class="h a"', 'class="h"')
-                return f'<text{a} transform="translate({dx},{dy})" style="{style}">{inner}</text>'
+                return put(a, dx, dy, style)
             return lay(1.5, 1.8, "fill:#000;fill-opacity:.55") + lay(.8, 1, "fill:var(--ext)") + m.group(0)
         return m.group(0)
     return re.sub(r'<text((?:(?!<text)[^>])*)>((?:(?!</text>).)*)</text>', lambda m: rep(m) if 'aria' not in m.group(1) else m.group(0), svg, flags=re.S)
@@ -357,7 +362,7 @@ def star(cx, cy, r, fill):
     return f'<polygon points="{" ".join(pts)}" fill="{fill}"/>'
 
 
-def qr_svg(url, size=164, fg="#f2fff8", bg="#0b0d10", accent="#1dbf73", label=None):
+def qr_svg(url, size=164, fg="#f2fff8", bg="#0b0d10", accent="#1dbf73", label=None, depth=True):
     """Dark-framed QR code (dark modules on a light inset for reliable scanning). Needs 'segno'; returns None without it."""
     try:
         import segno
@@ -374,7 +379,7 @@ def qr_svg(url, size=164, fg="#f2fff8", bg="#0b0d10", accent="#1dbf73", label=No
                 p.append(f"M{(x+quiet)*cell:.2f} {(y+quiet)*cell:.2f}h{cell:.2f}v{cell:.2f}h-{cell:.2f}z")
     pad = 10
     ex = []
-    for k, col in ((.16, "#46534c"), (.08, "#2a332e")):   # two extrusion layers under the top face, down-right
+    for k, col in (((.16, "#46534c"), (.08, "#2a332e")) if depth else ()):   # two extrusion layers under the top face, down-right
         ex.append(f'<path transform="translate({cell*k:.2f},{cell*k:.2f})" d="{"".join(p)}" fill="{col}" shape-rendering="crispEdges"/>')
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size+lab_h}" viewBox="0 0 {size} {size+lab_h}" role="img" aria-label="QR code: {E(url)}"><title>{E(url)}</title>',
            f'<rect width="{size}" height="{size+lab_h}" rx="16" fill="{bg}"/><rect x="1" y="1" width="{size-2}" height="{size+lab_h-2}" rx="15" fill="none" stroke="{accent}" stroke-opacity=".8"/>',

@@ -155,7 +155,7 @@ def fiverr_card(cfg, fv, out):
     # CTA box (QR placed unskewed after the card group)
     s.append(f'<text x="{W-28-66}" y="{nc_y+146}" text-anchor="middle" class="xs" fill="{FIVERR_GREEN}" style="fill:{FIVERR_GREEN}">SCAN · HIRE ON FIVERR</text>')
     svg = "".join(s) + foot(W, H, uid)
-    q = qr_svg(cfg["fiverr_url"], size=128, accent=FIVERR_GREEN)
+    q = qr_svg(cfg["fiverr_url"], size=128, accent=FIVERR_GREEN, depth=False)
     if q:
         inner = q[q.index(">", q.index("<svg")) + 1:q.rindex("</svg>")]
         qx, qy = 8 + W - 28 - 130, 24 + nc_y - 6 - (W - 28 - 130) * 0.0175
@@ -219,7 +219,7 @@ def uid_network(sc, cfg, out):
     cy2 = fy + 204
     s.append(f'<text x="{fx+20}" y="{cy2}" class="lb m" data-flat="1">THIS RUN</text>')
     s.append(f'<text x="{fx+fw-20}" y="{cy2}" text-anchor="end" class="sm t s5 sc" data-flat="1">0127</text>'
-             f'<text x="{fx+fw-20}" y="{cy2}" text-anchor="end" class="sm t s6 sc" data-flat="1">0128</text>'
+             f'<text x="{fx+fw-20}" y="{cy2}" text-anchor="end" class="sm t s6 sc" opacity="0" data-flat="1">0128</text>'
              f'<text x="{fx+fw-62}" y="{cy2-2}" class="xs s7 sc" style="fill:var(--c4);opacity:0" data-flat="1">+1</text>')
     # earlier results
     for i, u in enumerate(uids[1:]):
