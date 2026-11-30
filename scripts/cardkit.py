@@ -124,7 +124,82 @@ def factory(w, h, uid, opacity=0.20):
     return "".join(s)
 
 
-def head(w, h, title, sub, uid, stamp="", theme=None, bg=True, logo=None):
+def mask_uid(u, keep=3):
+    """Short masked Bybit UID: 12345678 -> '123•••678' (first and last `keep` digits)."""
+    u = re.sub(r"\D", "", str(u))
+    return u if len(u) <= keep * 2 else u[:keep] + "•••" + u[-keep:]
+
+
+def city_bg(w, h, uid, opacity=0.22):
+    """Transparent thin-line city: buildings rise one after another (scaleY), hold, then all collapse
+    (fall and fade); 12 s loop. An original rotating AI core (abstract ring and nodes, no company logo)
+    sits in the middle. Static / reduced-motion view = finished city. Only transform and opacity animate."""
+    base = h - 8
+    n = max(10, int(w / 58))
+    seq = [38, 70, 52, 96, 60, 84, 44, 76, 56, 104, 48, 80, 64, 90, 42, 72, 58, 86]
+    bw = w / n
+    b = []
+    for i in range(n):
+        bh = seq[i % len(seq)] * (h / 300) ** .5
+        x = i * bw + 3
+        d = (i * 0.17) % 2.4
+        cls = f'class="cb{uid}" style="animation-delay:{d:.2f}s"'
+        b.append(f'<g {cls}><rect x="{x:.1f}" y="{base-bh:.1f}" width="{bw-8:.1f}" height="{bh:.1f}" fill="none" stroke="var(--c1)" stroke-width="1"/>'
+                 f'<path d="M{x+(bw-8)/2:.1f} {base-bh+8:.1f}V{base-3:.1f}" stroke="var(--c1)" stroke-opacity=".7" stroke-width="{max(4, (bw-8)*.5):.1f}" stroke-dasharray="1.5 6" fill="none"/></g>')
+    cx, cy = w / 2, h / 2
+    core = (f'<g transform="translate({cx:.0f},{cy:.0f})"><g class="spin{uid}" style="transform-box:fill-box;transform-origin:center">'
+            '<circle r="46" fill="none" stroke="var(--c1)" stroke-width="1.2" stroke-dasharray="70 30 12 30"/>'
+            '<circle r="32" fill="none" stroke="var(--c1)" stroke-width="1" stroke-opacity=".7"/>'
+            '<polygon points="0,-20 17.3,-10 17.3,10 0,20 -17.3,10 -17.3,-10" fill="none" stroke="var(--c1)" stroke-width="1.6"/>'
+            '<circle r="6" fill="var(--c1)"/>'
+            '<path d="M0 -6V-20M5.2 3L17.3 10M-5.2 3L-17.3 10" stroke="var(--c1)" stroke-width="1.2"/>'
+            '<circle cx="0" cy="-46" r="3" fill="var(--c1)"/><circle cx="39.8" cy="23" r="3" fill="var(--c1)"/><circle cx="-39.8" cy="23" r="3" fill="var(--c1)"/>'
+            '</g></g>')
+    st = (f'<style>.cb{uid}{{animation:cb{uid} 12s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}}'
+          f'@keyframes cb{uid}{{0%{{transform:translateY(0) scaleY(0);opacity:1}}30%,68%{{transform:translateY(0) scaleY(1);opacity:1}}'
+          f'80%{{transform:translateY(26px) scaleY(.7);opacity:0}}100%{{transform:translateY(0) scaleY(0);opacity:0}}}}'
+          f'.spin{uid}{{animation:spin 30s linear infinite}}</style>')
+    return (f'<g opacity="{opacity}" aria-hidden="true">{st}<path d="M0 {base}H{w}" stroke="var(--c1)" stroke-opacity=".6"/>'
+            + "".join(b) + core + '</g>')
+
+
+_CHARS = ("stick", "bot", "poly")
+
+
+def chars_defs(uid):
+    """Three original characters as <symbol>s (20x28 box): stickman, boxy AI bot, low-poly triangle figure.
+    Legs swing via CSS (rotate around the hip, origin 0 0 of a translated group)."""
+    lg = f'style="transform-box:view-box;transform-origin:0 0"'
+    stick = ('<symbol id="ch-stick%s" viewBox="0 0 20 28"><g fill="none" stroke="var(--fg)" stroke-width="1.8" stroke-linecap="round">'
+             '<circle cx="10" cy="5" r="3.6"/><path d="M10 9V18M10 11L5.5 15M10 11L14.5 15"/>'
+             '<g transform="translate(10,18)"><path class="lgA%s" %s d="M0 0L-3 9"/><path class="lgB%s" %s d="M0 0L3 9"/></g></g></symbol>') % (uid, uid, lg, uid, lg)
+    bot = ('<symbol id="ch-bot%s" viewBox="0 0 20 28"><g stroke="var(--c1)" stroke-width="1.4" fill="var(--tile)">'
+           '<path d="M10 1V4" fill="none"/><circle cx="10" cy="1" r="1" fill="var(--c1)"/><rect x="4" y="4" width="12" height="9" rx="2"/>'
+           '<rect x="5" y="14" width="10" height="7" rx="1.5"/><path d="M5 16L2 20M15 16L18 20" fill="none"/>'
+           '<g transform="translate(7,21)"><rect class="lgA%s" %s x="-1.5" y="0" width="3" height="6" rx="1"/></g><g transform="translate(13,21)"><rect class="lgB%s" %s x="-1.5" y="0" width="3" height="6" rx="1"/></g></g>'
+           '<circle cx="7.5" cy="8.5" r="1.3" fill="var(--c1)"/><circle cx="12.5" cy="8.5" r="1.3" fill="var(--c1)"/></symbol>') % (uid, uid, lg, uid, lg)
+    poly = ('<symbol id="ch-poly%s" viewBox="0 0 20 28"><g stroke="var(--c1)" stroke-width=".8" stroke-linejoin="round">'
+            '<polygon points="10,1 14,8 6,8" fill="var(--c1)" fill-opacity=".85"/><polygon points="6,8 14,8 10,19" fill="var(--c1)" fill-opacity=".45"/>'
+            '<polygon points="6,8 10,19 2,14" fill="var(--c1)" fill-opacity=".25"/><polygon points="14,8 18,14 10,19" fill="var(--c1)" fill-opacity=".6"/>'
+            '<g transform="translate(10,19)"><polygon class="lgA%s" %s points="0,0 -1,9 -5,9" fill="var(--c1)" fill-opacity=".5"/><polygon class="lgB%s" %s points="0,0 5,9 1,9" fill="var(--c1)" fill-opacity=".7"/></g></g></symbol>') % (uid, uid, lg, uid, lg)
+    return f'<defs>{stick}{bot}{poly}</defs>'
+
+
+def walker(w, h, uid, kind=None, rev=False, opacity=0.6):
+    """One character walking in from the card edge along the bottom, crossing and leaving (24 s loop, mostly
+    off-card). Static view: character off-screen. kind: stick | bot | poly (default picked from uid)."""
+    kind = kind or _CHARS[sum(map(ord, uid)) % 3]
+    a, b = (w + 30, -40) if rev else (-40, w + 30)
+    st = (f'<style>.wk{uid}{{animation:wk{uid} 24s linear infinite}}@keyframes wk{uid}{{0%{{transform:translateX({a}px)}}46%,100%{{transform:translateX({b}px)}}}}'
+          f'.lgA{uid}{{animation:lg{uid} .7s ease-in-out infinite alternate}}.lgB{uid}{{animation:lg{uid} .7s ease-in-out infinite alternate-reverse}}'
+          f'@keyframes lg{uid}{{from{{transform:rotate(-26deg)}}to{{transform:rotate(26deg)}}}}</style>')
+    flip = f'translate(20,0) scale(-1,1)' if rev else ''
+    return (f'{st}<g opacity="{opacity}" aria-hidden="true"><g transform="translate(0,{h-31})"><g class="wk{uid}" style="transform:translateX({a}px)">'
+            f'<g transform="{flip}"><use href="#ch-{kind}{uid}" width="20" height="28"/></g></g></g></g>')
+
+
+
+def head(w, h, title, sub, uid, stamp="", theme=None, bg=True, logo=None, city=True, char=True, char_kind=None):
     global _cur
     _cur = dict(DEFAULT_THEME, **(theme or {}))
     live = (f'<circle cx="{w-30}" cy="32" r="4" fill="var(--c1)" class="dot"/><text x="{w-42}" y="36" text-anchor="end" class="sm m">live · {E(stamp)}</text>' if stamp else "")
@@ -151,13 +226,14 @@ def head(w, h, title, sub, uid, stamp="", theme=None, bg=True, logo=None):
 <g clip-path="url(#cp{uid})">
 <rect width="{w}" height="{h}" fill="url(#bg{uid})"/><rect width="{w}" height="{h}" fill="url(#gr{uid})"/>
 {factory(w, h, uid) if bg else ""}
+{city_bg(w, h, uid) if city else ""}{chars_defs(uid) if char else ""}
 <rect width="{w}" height="{h}" fill="url(#sc{uid})"/>
 <ellipse cx="{w-40}" cy="-10" rx="260" ry="120" fill="url(#rg{uid})" class="glow"/><ellipse cx="30" cy="{h+10}" rx="220" ry="90" fill="url(#rg{uid})" opacity=".6"/>
 <rect x="0" y="0" width="{w}" height="2.5" fill="url(#ac{uid})"/>
 {logo if logo else f'<text x="28" y="38" class="h a">{E(title.upper())}</text>'}
 <text x="28" y="60" class="sm m">{E(sub)}</text>
 {live}
-<rect class="sweep" x="0" y="0" width="260" height="{h}" fill="url(#sw{uid})"/>'''
+<rect class="sweep" x="0" y="0" width="260" height="{h}" fill="url(#sw{uid})"/>{walker(w, h, uid, char_kind, rev=bool(sum(map(ord, uid)) % 2)) if char else ""}'''
 
 
 def foot(w, h, uid):
@@ -245,15 +321,24 @@ def bybit_mockup(x, y, w, h, uid, logo_w=None):
 
 
 def t3d(svg):
-    """Extrude the big numerals: two offset dark layers, a bright top edge, then the gradient face."""
+    """Layered extrusion: big numerals get 3 dark offset copies, a bright top edge and the gradient face;
+    headings (class "h a") get 2 dark copies. Copies are plain <text> (no filters)."""
     def rep(m):
         attrs, inner = m.group(1), m.group(2)
-        if 'data-flat' in attrs or 'class="big' not in attrs:
+        if 'data-flat' in attrs:
             return m.group(0)
-        def lay(dx, dy, style):
-            a = re.sub(r' style="[^"]*"', '', attrs).replace('class="big t"', 'class="big"')
-            return f'<text{a} transform="translate({dx},{dy})" style="{style}">{inner}</text>'
-        return lay(1.6, 2, "fill:var(--ext)") + lay(0.8, 1, "fill:var(--ext)") + lay(0, -0.8, "fill:#fff;fill-opacity:.8") + m.group(0)
+        if 'class="big' in attrs:
+            def lay(dx, dy, style):
+                a = re.sub(r' style="[^"]*"', '', attrs).replace('class="big t"', 'class="big"')
+                return f'<text{a} transform="translate({dx},{dy})" style="{style}">{inner}</text>'
+            return (lay(2.4, 3, "fill:#000;fill-opacity:.6") + lay(1.6, 2, "fill:var(--ext)") + lay(0.8, 1, "fill:var(--ext)")
+                    + lay(0, -0.8, "fill:#fff;fill-opacity:.8") + m.group(0))
+        if 'class="h a"' in attrs:
+            def lay(dx, dy, style):
+                a = re.sub(r' style="[^"]*"', '', attrs).replace('class="h a"', 'class="h"')
+                return f'<text{a} transform="translate({dx},{dy})" style="{style}">{inner}</text>'
+            return lay(1.5, 1.8, "fill:#000;fill-opacity:.55") + lay(.8, 1, "fill:var(--ext)") + m.group(0)
+        return m.group(0)
     return re.sub(r'<text((?:(?!<text)[^>])*)>((?:(?!</text>).)*)</text>', lambda m: rep(m) if 'aria' not in m.group(1) else m.group(0), svg, flags=re.S)
 
 
@@ -288,10 +373,13 @@ def qr_svg(url, size=164, fg="#f2fff8", bg="#0b0d10", accent="#1dbf73", label=No
             if v:
                 p.append(f"M{(x+quiet)*cell:.2f} {(y+quiet)*cell:.2f}h{cell:.2f}v{cell:.2f}h-{cell:.2f}z")
     pad = 10
+    ex = []
+    for k, col in ((.16, "#46534c"), (.08, "#2a332e")):   # two extrusion layers under the top face, down-right
+        ex.append(f'<path transform="translate({cell*k:.2f},{cell*k:.2f})" d="{"".join(p)}" fill="{col}" shape-rendering="crispEdges"/>')
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size+lab_h}" viewBox="0 0 {size} {size+lab_h}" role="img" aria-label="QR code: {E(url)}"><title>{E(url)}</title>',
            f'<rect width="{size}" height="{size+lab_h}" rx="16" fill="{bg}"/><rect x="1" y="1" width="{size-2}" height="{size+lab_h-2}" rx="15" fill="none" stroke="{accent}" stroke-opacity=".8"/>',
            f'<g transform="translate({pad},{pad}) scale({(size-2*pad)/size:.4f})"><rect width="{size}" height="{size}" rx="12" fill="{fg}"/>',
-           f'<path d="{"".join(p)}" fill="{bg}" shape-rendering="crispEdges"/></g>']
+           "".join(ex) + f'<path d="{"".join(p)}" fill="{bg}" shape-rendering="crispEdges"/></g>']
     if label:
         out.append(f'<text x="{size/2}" y="{size+lab_h/2+1}" text-anchor="middle" font-family="Segoe UI,Inter,system-ui,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing=".06em" fill="{accent}">{E(label)}</text>')
     out.append('</svg>')

@@ -15,7 +15,7 @@ Precedence: feed < config "fiverr" < feed file "override".
 """
 import argparse, json, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cardkit import E, bybit_logo, fiverr_logo, bybit_mockup, counter, foot, head, qr_svg, star, tile, write
+from cardkit import E, mask_uid, bybit_logo, fiverr_logo, bybit_mockup, counter, foot, head, qr_svg, star, tile, write
 
 FIVERR_GREEN = "#1dbf73"
 
@@ -187,31 +187,45 @@ def uid_network(sc, cfg, out):
              f'<circle cx="{cx}" cy="{cy}" r="32" fill="var(--tile)" stroke="url(#ac{uid})" stroke-width="2.5"/>'
              f'<text x="{cx}" y="{cy-1}" text-anchor="middle" class="lb a" data-flat="1">UID</text><text x="{cx}" y="{cy+14}" text-anchor="middle" class="xs m" data-flat="1">VERIFY</text>')
     s.append(f'<text x="28" y="{H-34}" class="xs m">DC = Discord server · TG = Telegram group or channel</text>')
-    # live verification feed (middle)
+    # verification scenario (middle), 12 s loop: UID arrives -> verify ring -> tick -> role badge -> counter +1
     fx, fy, fw, fh = 322, 82, 220, 268
     rnd = random.Random(sc.get("slug", "x"))
-    rows = []
-    for i in range(10):
-        u = f"{rnd.randint(1,4)}{rnd.randint(0,9)}" + "•" * 5 + f"{rnd.randint(100,999)}"
-        rows.append((u, "TG" if rnd.random() < .5 else "DC"))
-    rh = 30; L = len(rows) * rh
-    s.append(f'<defs><clipPath id="fc{uid}"><rect x="{fx}" y="{fy+30}" width="{fw}" height="{fh-30}" rx="8"/></clipPath></defs>')
+    uids = [mask_uid(rnd.randint(10000000, 99999999)) for _ in range(3)]
+    mx = fx + fw / 2; ry = fy + 108
     s.append(f'<rect x="{fx+3}" y="{fy+4}" width="{fw}" height="{fh}" rx="10" fill="var(--tside)"/><rect x="{fx}" y="{fy}" width="{fw}" height="{fh}" rx="10" fill="var(--tile)" stroke="var(--line)"/>'
              f'<text x="{fx+14}" y="{fy+21}" class="lb m">LIVE VERIFICATION</text><circle cx="{fx+fw-16}" cy="{fy+16}" r="4" fill="var(--c4)" class="dot"/>')
-    s.append(f'<style>@keyframes feed{{0%{{transform:translateY(0)}}100%{{transform:translateY(-{L}px)}}}}.feed{{animation:feed 12s linear infinite}}'
-             f'@keyframes chk{{0%,30%{{opacity:0}}45%,100%{{opacity:1}}}}.chk{{animation:chk 12s linear infinite}}</style>')
-    s.append(f'<g clip-path="url(#fc{uid})"><g class="feed">')
-    for rep in range(2):
-        for i, (u, p) in enumerate(rows):
-            y = fy + 38 + rep * L + i * rh
-            col = "var(--c1)" if p == "TG" else "var(--c2)"
-            s.append(f'<rect x="{fx+10}" y="{y}" width="{fw-20}" height="{rh-6}" rx="6" fill="var(--bg2)" stroke="var(--line)"/>'
-                     f'<text x="{fx+20}" y="{y+16.5}" class="sm t" data-flat="1">UID {u}</text>'
-                     f'<text x="{fx+fw-70}" y="{y+16.5}" class="xs" style="fill:{col}" data-flat="1">{p}</text>'
-                     f'<circle cx="{fx+fw-30}" cy="{y+12}" r="8" fill="var(--c4)" opacity=".18"/><path d="M{fx+fw-34} {y+12}l3 3 6-6" stroke="var(--c4)" stroke-width="2.2" fill="none" stroke-linecap="round"/>')
-    s.append('</g></g>')
-    s.append(f'<rect x="{fx}" y="{fy+30}" width="{fw}" height="26" fill="var(--tile)" opacity=".55"/><rect x="{fx}" y="{fy+fh-26}" width="{fw}" height="26" fill="var(--tile)" opacity=".7"/>')
-    s.append(f'<path d="M{fx+8} {fy+fh/2+14}H{fx+fw-8}" stroke="var(--c4)" stroke-opacity=".5" stroke-dasharray="4 4"/>')
+    s.append('<style>'
+             '.sc{transform-box:fill-box;transform-origin:center}'
+             '.s1{animation:s1 12s ease-out infinite}@keyframes s1{0%{opacity:0;transform:translateX(-26px)}7%,88%{opacity:1;transform:translateX(0)}95%,100%{opacity:0;transform:translateX(0)}}'
+             '.s2{animation:s2 12s ease-in-out infinite}@keyframes s2{0%,9%{opacity:0;transform:scale(.6)}15%,34%{opacity:1;transform:scale(1)}41%,100%{opacity:0;transform:scale(1.25)}}'
+             '.s3{animation:s3 12s ease-out infinite}@keyframes s3{0%,36%{opacity:0;transform:scale(.4)}43%{opacity:1;transform:scale(1.18)}47%,88%{opacity:1;transform:scale(1)}95%,100%{opacity:0;transform:scale(1)}}'
+             '.s4{animation:s4 12s ease-out infinite}@keyframes s4{0%,46%{opacity:0;transform:translateY(14px)}54%,88%{opacity:1;transform:translateY(0)}95%,100%{opacity:0;transform:translateY(0)}}'
+             '.s5{animation:s5 12s ease-in-out infinite}@keyframes s5{0%,60%{opacity:1;transform:translateY(0)}66%,100%{opacity:0;transform:translateY(-8px)}}'
+             '.s6{animation:s6 12s ease-out infinite}@keyframes s6{0%,60%{opacity:0;transform:translateY(8px)}66%,88%{opacity:1;transform:translateY(0)}95%,100%{opacity:0;transform:translateY(0)}}'
+             '.s7{animation:s7 12s ease-out infinite}@keyframes s7{0%,62%{opacity:0;transform:translateY(0)}66%{opacity:1;transform:translateY(0)}78%,100%{opacity:0;transform:translateY(-16px)}}'
+             '</style>')
+    # 1 UID arrives
+    s.append(f'<g class="s1 sc"><rect x="{fx+20}" y="{fy+36}" width="{fw-40}" height="28" rx="7" fill="var(--bg2)" stroke="var(--c1)" stroke-opacity=".6"/>'
+             f'<text x="{mx}" y="{fy+55}" text-anchor="middle" class="sm t" data-flat="1">UID {uids[0]}</text></g>')
+    # 2 verification ring (spins while checking) and 3 tick (finished look = tick shown)
+    s.append(f'<g class="s2 sc" opacity="0"><g class="spin" style="transform-box:fill-box;transform-origin:center"><circle cx="{mx}" cy="{ry}" r="26" fill="none" stroke="var(--c1)" stroke-width="3" stroke-dasharray="46 118" stroke-linecap="round"/></g>'
+             f'<circle cx="{mx}" cy="{ry}" r="26" fill="none" stroke="var(--line)" stroke-width="1.5"/></g>')
+    s.append(f'<g class="s3 sc"><circle cx="{mx}" cy="{ry}" r="26" fill="var(--c4)" fill-opacity=".16" stroke="var(--c4)" stroke-width="2.5"/>'
+             f'<path d="M{mx-11} {ry+1}l8 8 15-17" stroke="var(--c4)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>')
+    # 4 role badge
+    s.append(f'<g class="s4 sc"><rect x="{fx+34}" y="{fy+148}" width="{fw-68}" height="26" rx="13" fill="var(--c1)" fill-opacity=".18" stroke="var(--c1)"/>'
+             f'<circle cx="{fx+50}" cy="{fy+161}" r="4" fill="var(--c1)"/><text x="{fx+60}" y="{fy+165.5}" class="xs t" data-flat="1">ROLE · VERIFIED</text></g>')
+    # 5 counter (odometer: old value out, new value in, +1 flies up)
+    cy2 = fy + 204
+    s.append(f'<text x="{fx+20}" y="{cy2}" class="lb m" data-flat="1">THIS RUN</text>')
+    s.append(f'<text x="{fx+fw-20}" y="{cy2}" text-anchor="end" class="sm t s5 sc" data-flat="1">0127</text>'
+             f'<text x="{fx+fw-20}" y="{cy2}" text-anchor="end" class="sm t s6 sc" data-flat="1">0128</text>'
+             f'<text x="{fx+fw-62}" y="{cy2-2}" class="xs s7 sc" style="fill:var(--c4);opacity:0" data-flat="1">+1</text>')
+    # earlier results
+    for i, u in enumerate(uids[1:]):
+        y = fy + 218 + i * 22
+        s.append(f'<rect x="{fx+14}" y="{y}" width="{fw-28}" height="18" rx="5" fill="var(--bg2)" stroke="var(--line)"/>'
+                 f'<text x="{fx+24}" y="{y+13}" class="xs m" data-flat="1">UID {u}</text><path d="M{fx+fw-34} {y+9}l3 3 6-6" stroke="var(--c4)" stroke-width="2" fill="none" stroke-linecap="round"/>')
     # Bybit logo mockup (header, right) with an honest label
     s.append(bybit_mockup(552, 24, 150, 46, uid))
     if sc.get("label"):
@@ -230,15 +244,19 @@ def hire_button(cfg, out):
     W, H = 420, 72
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Hire me on Fiverr"><title>Hire me on Fiverr: {E(url)}</title>'
            '<style>text{font-family:\'Segoe UI\',Inter,system-ui,-apple-system,Arial,sans-serif}.p{animation:p 2.8s ease-in-out infinite}@keyframes p{0%,100%{opacity:.25}50%{opacity:.7}}'
-           '.ar{animation:ar 1.4s ease-in-out infinite}@keyframes ar{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>'
+           '.ar{animation:ar 1.4s ease-in-out infinite}@keyframes ar{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}.pr{animation:pr 2.8s ease-in-out infinite}@keyframes pr{0%,100%{transform:translateY(0)}50%{transform:translateY(1.5px)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>'
            f'<defs><linearGradient id="hb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050607"/><stop offset="1" stop-color="#111418"/></linearGradient></defs>'
-           f'<rect x="4" y="8" width="{W-8}" height="{H-12}" rx="16" fill="{FIVERR_GREEN}" opacity=".25"/>'
-           f'<rect x="2" y="2" width="{W-8}" height="{H-12}" rx="16" fill="url(#hb)" stroke="{FIVERR_GREEN}" stroke-width="2"/>'
+           f'<rect x="1" y="11" width="{W-4}" height="{H-12}" rx="18" fill="#000" opacity=".28"/>'
+           f'<rect x="2" y="9" width="{W-8}" height="{H-12}" rx="16" fill="#0a3d27"/>'
+           f'<rect x="2" y="7" width="{W-8}" height="{H-12}" rx="16" fill="#0f6b40"/>'
+           f'<rect x="2" y="5" width="{W-8}" height="{H-12}" rx="16" fill="#14935a"/>'
+           f'<g class="pr"><rect x="2" y="2" width="{W-8}" height="{H-12}" rx="16" fill="url(#hb)" stroke="{FIVERR_GREEN}" stroke-width="2"/>'
            f'<rect x="2" y="2" width="{W-8}" height="{H-12}" rx="16" fill="{FIVERR_GREEN}" class="p" opacity=".25"/>'
+           f'<path d="M18 3.5H{W-24}" stroke="#fff" stroke-opacity=".5"/>'
            f'<circle cx="34" cy="{(H-8)/2}" r="15" fill="{FIVERR_GREEN}"/><text x="34" y="{(H-8)/2+6}" text-anchor="middle" font-size="17" font-weight="800" fill="#04130b">fi</text>'
            f'<text x="62" y="{(H-8)/2-3}" font-size="18" font-weight="800" fill="#eef4ff">Hire me on</text>' + fiverr_logo(170, (H-8)/2-2, 21, depth=2) +
            f'<text x="62" y="{(H-8)/2+15}" font-size="12.5" font-weight="600" fill="#cfe9dc">{E(label)}</text>'
-           f'<g class="ar"><path d="M{W-48} {(H-8)/2}h18m-7-7l7 7-7 7" stroke="{FIVERR_GREEN}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>')
+           f'<g class="ar"><path d="M{W-48} {(H-8)/2}h18m-7-7l7 7-7 7" stroke="{FIVERR_GREEN}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg>')
     open(os.path.join(out, "hire.svg"), "w").write(svg)
 
 
