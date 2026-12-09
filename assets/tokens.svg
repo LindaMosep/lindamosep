@@ -1,103 +1,104 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 462" width="800" height="462" role="img" aria-label="AI token usage across all tools, last 30 days"><style>.fss{fill:#ffffff}.sss{stroke:#ffffff}.fsp{fill:#191919}.ssp{stroke:#191919}.fst{fill:#666666}.sst{stroke:#666666}.fsg{fill:#e7e7e7}.ssg{stroke:#e7e7e7}.fsb{fill:#c2c2c2}.ssb{stroke:#c2c2c2}.fstile{fill:#f9f9f9}.sstile{stroke:#f9f9f9}@media(prefers-color-scheme:dark){.fss{fill:#191919}.sss{stroke:#191919}.fsp{fill:#efefef}.ssp{stroke:#efefef}.fst{fill:#9c9c9c}.sst{stroke:#9c9c9c}.fsg{fill:#303030}.ssg{stroke:#303030}.fsb{fill:#474747}.ssb{stroke:#474747}.fstile{fill:#222222}.sstile{stroke:#222222}}.c0{fill:#257de0}.c1{fill:#f47230}.c2{fill:#00b894}.c3{fill:#f2a600}.c4{fill:#ee7fac}@media(prefers-color-scheme:dark){.c0{fill:#338ced}.c1{fill:#e76624}.c2{fill:#00a888}.c3{fill:#d28e05}.c4{fill:#e24d8b}}text{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif}.p{fill:#191919}.t{fill:#666666}@media(prefers-color-scheme:dark){.p{fill:#efefef}.t{fill:#9c9c9c}}</style>
 <rect width="800" height="462" rx="12" class="fss ssg"/>
 <text x="28" y="40" font-size="20" font-weight="600" class="p">AI token usage</text>
-<text x="28" y="60" font-size="12" class="t">All tools combined, tokens processed. Updated 2026-12-08 (UTC)</text>
+<text x="28" y="60" font-size="12" class="t">All tools combined, tokens processed. Updated 2026-12-09 (UTC)</text>
 <rect x="28.0" y="76" width="177.0" height="70" rx="8" class="fstile ssg"/>
 <text x="42.0" y="96" font-size="11" class="t">Total</text>
-<text x="42.0" y="125" font-size="26" font-weight="600" class="p">23.1B</text>
+<text x="42.0" y="125" font-size="26" font-weight="600" class="p">23.8B</text>
 <text x="42.0" y="140" font-size="10" class="t">all time</text>
 <rect x="217.0" y="76" width="177.0" height="70" rx="8" class="fstile ssg"/>
 <text x="231.0" y="96" font-size="11" class="t">Last 30 days</text>
-<text x="231.0" y="125" font-size="26" font-weight="600" class="p">19.9B</text>
-<text x="231.0" y="140" font-size="10" class="t">662M per day</text>
+<text x="231.0" y="125" font-size="26" font-weight="600" class="p">20.6B</text>
+<text x="231.0" y="140" font-size="10" class="t">686M per day</text>
 <rect x="406.0" y="76" width="177.0" height="70" rx="8" class="fstile ssg"/>
 <text x="420.0" y="96" font-size="11" class="t">Output</text>
-<text x="420.0" y="125" font-size="26" font-weight="600" class="p">79.9M</text>
+<text x="420.0" y="125" font-size="26" font-weight="600" class="p">81.5M</text>
 <text x="420.0" y="140" font-size="10" class="t">generated tokens</text>
 <rect x="595.0" y="76" width="177.0" height="70" rx="8" class="fstile ssg"/>
 <text x="609.0" y="96" font-size="11" class="t">Cache read</text>
-<text x="609.0" y="125" font-size="26" font-weight="600" class="p">22.3B</text>
-<text x="609.0" y="140" font-size="10" class="t">input 192M, cache write 539M</text>
+<text x="609.0" y="125" font-size="26" font-weight="600" class="p">23.0B</text>
+<text x="609.0" y="140" font-size="10" class="t">input 196M, cache write 556M</text>
 <line x1="64" x2="772" y1="330.0" y2="330.0" class="ssb"/>
 <text x="56" y="334.0" font-size="10" text-anchor="end" class="t">0</text>
 <line x1="64" x2="772" y1="253.0" y2="253.0" class="ssg"/>
 <text x="56" y="257.0" font-size="10" text-anchor="end" class="t">2.50B</text>
 <line x1="64" x2="772" y1="176.0" y2="176.0" class="ssg"/>
 <text x="56" y="180.0" font-size="10" text-anchor="end" class="t">5.00B</text>
-<rect x="64.0" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-09: 0 tokens</title></rect>
-<rect x="87.6" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-10: 0 tokens</title></rect>
-<text x="99.4" y="346" font-size="10" text-anchor="middle" class="t">11-10</text>
-<rect x="111.2" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-11: 0 tokens</title></rect>
-<rect x="134.8" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-12: 0 tokens</title></rect>
-<rect x="158.4" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-13: 0 tokens</title></rect>
-<rect x="182.0" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-14: 0 tokens</title></rect>
-<rect x="205.6" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-15: 0 tokens</title></rect>
-<rect x="229.2" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-16: 0 tokens</title></rect>
-<rect x="252.8" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-17: 0 tokens</title></rect>
-<text x="264.6" y="346" font-size="10" text-anchor="middle" class="t">11-17</text>
-<rect x="276.4" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-18: 0 tokens</title></rect>
-<rect x="300.0" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-19: 0 tokens</title></rect>
-<rect x="323.6" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-20: 0 tokens</title></rect>
-<rect x="347.2" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-21: 0 tokens</title></rect>
-<rect x="372.3" y="320.2" width="20.6" height="9.8" class="c0 sss" stroke-width="1"/>
-<rect x="370.8" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-22: 320M tokens | Claude 320M</title></rect>
-<rect x="395.9" y="287.9" width="20.6" height="42.1" class="c0 sss" stroke-width="1"/>
-<rect x="394.4" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-23: 1.37B tokens | Claude 1.37B</title></rect>
-<rect x="419.5" y="294.5" width="20.6" height="35.5" class="c0 sss" stroke-width="1"/>
-<rect x="418.0" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-24: 1.15B tokens | Claude 1.15B</title></rect>
-<text x="429.8" y="346" font-size="10" text-anchor="middle" class="t">11-24</text>
-<rect x="443.1" y="322.1" width="20.6" height="7.9" class="c0 sss" stroke-width="1"/>
-<rect x="441.6" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-25: 256M tokens | Claude 256M</title></rect>
-<rect x="466.7" y="287.9" width="20.6" height="42.1" class="c0 sss" stroke-width="1"/>
-<rect x="465.2" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-26: 1.37B tokens | Claude 1.37B</title></rect>
-<rect x="490.3" y="315.8" width="20.6" height="14.2" class="c0 sss" stroke-width="1"/>
-<rect x="488.8" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-27: 460M tokens | Claude 460M</title></rect>
-<rect x="513.9" y="326.7" width="20.6" height="3.3" class="c0 sss" stroke-width="1"/>
-<rect x="512.4" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-28: 108M tokens | Claude 108M</title></rect>
-<rect x="537.5" y="291.7" width="20.6" height="38.3" class="c0 sss" stroke-width="1"/>
-<rect x="536.0" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-29: 1.27B tokens | Claude 1.24B | Codex 9.51M | Gemini 193K | OpenCode 16.1M</title></rect>
-<rect x="561.1" y="314.8" width="20.6" height="15.2" class="c0 sss" stroke-width="1"/>
-<rect x="559.6" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-30: 495M tokens | Claude 494M | Gemini 430K | OpenCode 61.4K</title></rect>
-<rect x="584.7" y="309.7" width="20.6" height="20.3" class="c0 sss" stroke-width="1"/>
-<rect x="584.7" y="307.8" width="20.6" height="1.9" class="c1 sss" stroke-width="1"/>
-<rect x="584.7" y="303.6" width="20.6" height="4.2" class="c3 sss" stroke-width="1"/>
-<rect x="583.2" y="176" width="23.6" height="154" fill="transparent"><title>2026-12-01: 859M tokens | Claude 659M | Codex 63.3M | Gemini 1.16M | OpenCode 136M</title></rect>
-<text x="595.0" y="346" font-size="10" text-anchor="middle" class="t">12-01</text>
-<rect x="608.3" y="325.0" width="20.6" height="5.0" class="c0 sss" stroke-width="1"/>
-<rect x="608.3" y="311.0" width="20.6" height="14.0" class="c3 sss" stroke-width="1"/>
-<rect x="606.8" y="176" width="23.6" height="154" fill="transparent"><title>2026-12-02: 624M tokens | Claude 162M | Gemini 6.75M | OpenCode 456M</title></rect>
-<rect x="631.9" y="322.7" width="20.6" height="7.3" class="c0 sss" stroke-width="1"/>
-<rect x="631.9" y="321.5" width="20.6" height="1.2" class="c2 sss" stroke-width="1"/>
-<rect x="631.9" y="320.2" width="20.6" height="1.3" class="c3 sss" stroke-width="1"/>
-<rect x="630.4" y="176" width="23.6" height="154" fill="transparent"><title>2026-12-03: 317M tokens | Claude 235M | Gemini 40.4M | OpenCode 41.4M</title></rect>
-<rect x="655.5" y="325.7" width="20.6" height="4.3" class="c0 sss" stroke-width="1"/>
-<rect x="654.0" y="176" width="23.6" height="154" fill="transparent"><title>2026-12-04: 150M tokens | Claude 139M | Codex 711K | Gemini 10.8M</title></rect>
-<rect x="679.1" y="178.2" width="20.6" height="151.8" class="c0 sss" stroke-width="1"/>
-<rect x="679.1" y="176.3" width="20.6" height="1.9" class="c3 sss" stroke-width="1"/>
-<rect x="677.6" y="176" width="23.6" height="154" fill="transparent"><title>2026-12-05: 5.00B tokens | Claude 4.93B | OpenCode 63.1M | Evren 5.34M</title></rect>
-<rect x="702.7" y="244.8" width="20.6" height="85.2" class="c0 sss" stroke-width="1"/>
-<rect x="701.2" y="176" width="23.6" height="154" fill="transparent"><title>2026-12-06: 2.77B tokens | Claude 2.77B | OpenCode 3.09M | Evren 469K</title></rect>
-<rect x="726.3" y="244.2" width="20.6" height="85.8" class="c0 sss" stroke-width="1"/>
-<rect x="726.3" y="242.7" width="20.6" height="1.5" class="c3 sss" stroke-width="1"/>
-<rect x="724.8" y="176" width="23.6" height="154" fill="transparent"><title>2026-12-07: 2.84B tokens | Claude 2.79B | OpenCode 49.8M | Evren 577K</title></rect>
-<rect x="749.9" y="314.4" width="20.6" height="15.6" class="c0 sss" stroke-width="1"/>
-<rect x="748.4" y="176" width="23.6" height="154" fill="transparent"><title>2026-12-08: 511M tokens | Claude 507M | OpenCode 4.01M</title></rect>
-<text x="760.2" y="346" font-size="10" text-anchor="middle" class="t">12-08</text>
+<rect x="64.0" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-10: 0 tokens</title></rect>
+<rect x="87.6" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-11: 0 tokens</title></rect>
+<text x="99.4" y="346" font-size="10" text-anchor="middle" class="t">11-11</text>
+<rect x="111.2" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-12: 0 tokens</title></rect>
+<rect x="134.8" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-13: 0 tokens</title></rect>
+<rect x="158.4" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-14: 0 tokens</title></rect>
+<rect x="182.0" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-15: 0 tokens</title></rect>
+<rect x="205.6" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-16: 0 tokens</title></rect>
+<rect x="229.2" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-17: 0 tokens</title></rect>
+<rect x="252.8" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-18: 0 tokens</title></rect>
+<text x="264.6" y="346" font-size="10" text-anchor="middle" class="t">11-18</text>
+<rect x="276.4" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-19: 0 tokens</title></rect>
+<rect x="300.0" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-20: 0 tokens</title></rect>
+<rect x="323.6" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-21: 0 tokens</title></rect>
+<rect x="348.7" y="320.2" width="20.6" height="9.8" class="c0 sss" stroke-width="1"/>
+<rect x="347.2" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-22: 320M tokens | Claude 320M</title></rect>
+<rect x="372.3" y="287.9" width="20.6" height="42.1" class="c0 sss" stroke-width="1"/>
+<rect x="370.8" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-23: 1.37B tokens | Claude 1.37B</title></rect>
+<rect x="395.9" y="294.5" width="20.6" height="35.5" class="c0 sss" stroke-width="1"/>
+<rect x="394.4" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-24: 1.15B tokens | Claude 1.15B</title></rect>
+<rect x="419.5" y="322.1" width="20.6" height="7.9" class="c0 sss" stroke-width="1"/>
+<rect x="418.0" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-25: 256M tokens | Claude 256M</title></rect>
+<text x="429.8" y="346" font-size="10" text-anchor="middle" class="t">11-25</text>
+<rect x="443.1" y="287.9" width="20.6" height="42.1" class="c0 sss" stroke-width="1"/>
+<rect x="441.6" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-26: 1.37B tokens | Claude 1.37B</title></rect>
+<rect x="466.7" y="315.8" width="20.6" height="14.2" class="c0 sss" stroke-width="1"/>
+<rect x="465.2" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-27: 460M tokens | Claude 460M</title></rect>
+<rect x="490.3" y="326.7" width="20.6" height="3.3" class="c0 sss" stroke-width="1"/>
+<rect x="488.8" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-28: 108M tokens | Claude 108M</title></rect>
+<rect x="513.9" y="291.7" width="20.6" height="38.3" class="c0 sss" stroke-width="1"/>
+<rect x="512.4" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-29: 1.27B tokens | Claude 1.24B | Codex 9.51M | Gemini 193K | OpenCode 16.1M</title></rect>
+<rect x="537.5" y="314.8" width="20.6" height="15.2" class="c0 sss" stroke-width="1"/>
+<rect x="536.0" y="176" width="23.6" height="154" fill="transparent"><title>2026-11-30: 495M tokens | Claude 494M | Gemini 430K | OpenCode 61.4K</title></rect>
+<rect x="561.1" y="309.7" width="20.6" height="20.3" class="c0 sss" stroke-width="1"/>
+<rect x="561.1" y="307.8" width="20.6" height="1.9" class="c1 sss" stroke-width="1"/>
+<rect x="561.1" y="303.6" width="20.6" height="4.2" class="c3 sss" stroke-width="1"/>
+<rect x="559.6" y="176" width="23.6" height="154" fill="transparent"><title>2026-12-01: 859M tokens | Claude 659M | Codex 63.3M | Gemini 1.16M | OpenCode 136M</title></rect>
+<rect x="584.7" y="325.0" width="20.6" height="5.0" class="c0 sss" stroke-width="1"/>
+<rect x="584.7" y="311.0" width="20.6" height="14.0" class="c3 sss" stroke-width="1"/>
+<rect x="583.2" y="176" width="23.6" height="154" fill="transparent"><title>2026-12-02: 624M tokens | Claude 162M | Gemini 6.75M | OpenCode 456M</title></rect>
+<text x="595.0" y="346" font-size="10" text-anchor="middle" class="t">12-02</text>
+<rect x="608.3" y="322.7" width="20.6" height="7.3" class="c0 sss" stroke-width="1"/>
+<rect x="608.3" y="321.5" width="20.6" height="1.2" class="c2 sss" stroke-width="1"/>
+<rect x="608.3" y="320.2" width="20.6" height="1.3" class="c3 sss" stroke-width="1"/>
+<rect x="606.8" y="176" width="23.6" height="154" fill="transparent"><title>2026-12-03: 317M tokens | Claude 235M | Gemini 40.4M | OpenCode 41.4M</title></rect>
+<rect x="631.9" y="325.7" width="20.6" height="4.3" class="c0 sss" stroke-width="1"/>
+<rect x="630.4" y="176" width="23.6" height="154" fill="transparent"><title>2026-12-04: 150M tokens | Claude 139M | Codex 711K | Gemini 10.8M</title></rect>
+<rect x="655.5" y="178.2" width="20.6" height="151.8" class="c0 sss" stroke-width="1"/>
+<rect x="655.5" y="176.3" width="20.6" height="1.9" class="c3 sss" stroke-width="1"/>
+<rect x="654.0" y="176" width="23.6" height="154" fill="transparent"><title>2026-12-05: 5.00B tokens | Claude 4.93B | OpenCode 63.1M | Evren 5.34M</title></rect>
+<rect x="679.1" y="244.8" width="20.6" height="85.2" class="c0 sss" stroke-width="1"/>
+<rect x="677.6" y="176" width="23.6" height="154" fill="transparent"><title>2026-12-06: 2.77B tokens | Claude 2.77B | OpenCode 3.09M | Evren 469K</title></rect>
+<rect x="702.7" y="244.2" width="20.6" height="85.8" class="c0 sss" stroke-width="1"/>
+<rect x="702.7" y="242.7" width="20.6" height="1.5" class="c3 sss" stroke-width="1"/>
+<rect x="701.2" y="176" width="23.6" height="154" fill="transparent"><title>2026-12-07: 2.84B tokens | Claude 2.79B | OpenCode 49.8M | Evren 577K</title></rect>
+<rect x="726.3" y="314.2" width="20.6" height="15.8" class="c0 sss" stroke-width="1"/>
+<rect x="724.8" y="176" width="23.6" height="154" fill="transparent"><title>2026-12-08: 516M tokens | Claude 512M | OpenCode 4.01M</title></rect>
+<rect x="749.9" y="307.7" width="20.6" height="22.3" class="c0 sss" stroke-width="1"/>
+<rect x="748.4" y="176" width="23.6" height="154" fill="transparent"><title>2026-12-09: 727M tokens | Claude 723M | OpenCode 3.73M | Evren 3.73K</title></rect>
+<text x="760.2" y="346" font-size="10" text-anchor="middle" class="t">12-09</text>
 <text x="64" y="168" font-size="11" class="t">Tokens per day, last 30 days (input, output, cache read and write)</text>
 <text x="28" y="372" font-size="11" class="t">Share by tool, all time</text>
-<rect x="28.0" y="380" width="712.7" height="12" rx="2" class="c0"><title>Claude: 22.2B (96.1%)</title></rect>
-<rect x="742.7" y="380" width="1.0" height="12" rx="2" class="c1"><title>Codex: 73.5M (0.3%)</title></rect>
-<rect x="745.1" y="380" width="1.0" height="12" rx="2" class="c2"><title>Gemini: 59.8M (0.3%)</title></rect>
-<rect x="747.0" y="380" width="22.8" height="12" rx="2" class="c3"><title>OpenCode: 769M (3.3%)</title></rect>
+<rect x="28.0" y="380" width="713.5" height="12" rx="2" class="c0"><title>Claude: 22.9B (96.2%)</title></rect>
+<rect x="743.5" y="380" width="1.0" height="12" rx="2" class="c1"><title>Codex: 73.5M (0.3%)</title></rect>
+<rect x="745.8" y="380" width="1.0" height="12" rx="2" class="c2"><title>Gemini: 59.8M (0.3%)</title></rect>
+<rect x="747.6" y="380" width="22.2" height="12" rx="2" class="c3"><title>OpenCode: 773M (3.2%)</title></rect>
 <rect x="771.8" y="380" width="1.0" height="12" rx="2" class="c4"><title>Evren: 6.39M (0.0%)</title></rect>
 <rect x="28" y="408" width="10" height="10" rx="2" class="c0"/>
-<text x="44" y="417" font-size="11" class="p">Claude 96.1%</text>
+<text x="44" y="417" font-size="11" class="p">Claude 96.2%</text>
 <rect x="142.8" y="408" width="10" height="10" rx="2" class="c1"/>
 <text x="158.8" y="417" font-size="11" class="p">Codex 0.3%</text>
 <rect x="244.8" y="408" width="10" height="10" rx="2" class="c2"/>
 <text x="260.8" y="417" font-size="11" class="p">Gemini 0.3%</text>
 <rect x="353.20000000000005" y="408" width="10" height="10" rx="2" class="c3"/>
-<text x="369.20000000000005" y="417" font-size="11" class="p">OpenCode 3.3%</text>
+<text x="369.20000000000005" y="417" font-size="11" class="p">OpenCode 3.2%</text>
 <rect x="474.40000000000003" y="408" width="10" height="10" rx="2" class="c4"/>
 <text x="490.40000000000003" y="417" font-size="11" class="p">Evren &lt;0.1%</text>
 <text x="772" y="450" font-size="9" text-anchor="end" class="t">Local logs of Claude, Codex, Gemini CLI, OpenCode and Evren; messages counted once by id.</text>
