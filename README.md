@@ -12,7 +12,7 @@ I build games, autonomous AI agent pipelines and small SaaS products that actual
 <img src="assets/activity.svg" alt="Activity, last 30 days" width="800"/>
 <img src="assets/languages.svg" alt="Languages" width="800"/>
 <!-- tokens:start -->
-<img src="assets/tokens.svg" alt="AI token usage: 24.2B tokens processed in total, 21.0B in the last 30 days" width="800"/>
+<img src="assets/tokens.svg" alt="AI token usage: 24.4B tokens processed in total, 21.2B in the last 30 days" width="800"/>
 <!-- tokens:end -->
 
 </div>
