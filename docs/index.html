@@ -9,12 +9,12 @@
 <style>
 :root{
   --bg:#07090b;--panel:#0e1216;--panel2:#12171c;--line:#1f262e;--fg:#f2f5f8;--mut:#93a0ae;--dim:#26303a;
-  --acc:#3fd0ff;--a2:#8fe3ff;--a3:#5b7c8f;--a4:#c7d0da;--a5:#6b7684;
+  --acc:#3fd0ff;--a2:#8fe3ff;--a3:#5b7c8f;--a4:#c7d0da;--a5:#6b7684;--a6:#a78bfa;
   --ease:cubic-bezier(.23,1,.32,1);--r:14px;
 }
 @media (prefers-color-scheme:light){
   :root{--bg:#f4f6f8;--panel:#ffffff;--panel2:#f7f9fb;--line:#e2e7ed;--fg:#0f1419;--mut:#5a6472;--dim:#e7ecf1;
-    --acc:#0a8cc4;--a2:#58b6dd;--a3:#7f97a6;--a4:#3c4652;--a5:#a3adb8}
+    --acc:#0a8cc4;--a2:#58b6dd;--a3:#7f97a6;--a4:#3c4652;--a5:#a3adb8;--a6:#7c5cd6}
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -107,7 +107,7 @@ footer a{color:var(--fg)}
 (() => {
 const RAW = "https://raw.githubusercontent.com/LindaMosep/LindaMosep/main/data/";
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const SRC = [["Claude","var(--acc)"],["OpenCode","var(--a2)"],["Codex","var(--a3)"],["Gemini","var(--a4)"],["Evren","var(--a5)"]];
+const SRC = [["Claude","var(--acc)"],["OpenCode","var(--a2)"],["Antigravity","var(--a6)"],["Codex","var(--a3)"],["Gemini","var(--a4)"],["Evren","var(--a5)"]];
 const $ = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstChild; };
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num = (v) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };

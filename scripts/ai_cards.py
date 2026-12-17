@@ -14,10 +14,10 @@ EASE = "cubic-bezier(.23,1,.32,1)"
 W = 800
 
 DARK = dict(bg="#0b0d10", line="#232a33", tile="#12161b", fg="#f2f5f8", mut="#9aa5b3", dim="#2a323c",
-            acc="#3fd0ff", a2="#8fe3ff", a3="#5b7c8f", a4="#c7d0da", a5="#6b7684")
+            acc="#3fd0ff", a2="#8fe3ff", a3="#5b7c8f", a4="#c7d0da", a5="#6b7684", a6="#a78bfa")
 LIGHT = dict(bg="#ffffff", line="#e2e7ed", tile="#f6f8fa", fg="#0f1419", mut="#5a6472", dim="#e7ecf1",
-             acc="#0a8cc4", a2="#58b6dd", a3="#7f97a6", a4="#3c4652", a5="#a3adb8")
-ROLES = ("bg", "line", "tile", "fg", "mut", "dim", "acc", "a2", "a3", "a4", "a5")
+             acc="#0a8cc4", a2="#58b6dd", a3="#7f97a6", a4="#3c4652", a5="#a3adb8", a6="#7c5cd6")
+ROLES = ("bg", "line", "tile", "fg", "mut", "dim", "acc", "a2", "a3", "a4", "a5", "a6")
 
 
 def fmt(n, d=1):
@@ -116,8 +116,8 @@ def nice_top(v):
 
 
 # ---------------------------------------------------------------- tokens card
-SRC_ORDER = ("Claude", "OpenCode", "Codex", "Gemini", "Evren")
-SRC_CLASS = dict(Claude="f-acc", OpenCode="f-a2", Codex="f-a3", Gemini="f-a4", Evren="f-a5")
+SRC_ORDER = ("Claude", "OpenCode", "Antigravity", "Codex", "Gemini", "Evren")
+SRC_CLASS = dict(Claude="f-acc", OpenCode="f-a2", Antigravity="f-a6", Codex="f-a3", Gemini="f-a4", Evren="f-a5")
 
 
 def tokens_card(t):
