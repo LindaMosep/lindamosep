@@ -15,13 +15,13 @@
  },
  "month": {
   "month": "2026-12",
-  "msgs": 1283,
-  "chars": 191786,
-  "in": 48790733,
-  "out": 43649678,
-  "cr": 17859562427,
-  "cw": 440150725,
-  "tools": 66440
+  "msgs": 1286,
+  "chars": 192588,
+  "in": 48806937,
+  "out": 43863386,
+  "cr": 17960207022,
+  "cw": 440939258,
+  "tools": 66711
  },
  "last30": {
   "msgs": 2043,
@@ -38,23 +38,23 @@
   "chars_per_msg": 177
  },
  "total": {
-  "msgs": 2678,
-  "chars": 678377,
-  "in": 48922014,
-  "out": 86040473,
-  "cr": 27220540713,
-  "cw": 643836811,
-  "tools": 124245,
-  "out_per_msg": 32129,
-  "out_per_typed_token": 507.3,
+  "msgs": 2681,
+  "chars": 679179,
+  "in": 48938218,
+  "out": 86254181,
+  "cr": 27321185308,
+  "cw": 644625344,
+  "tools": 124516,
+  "out_per_msg": 32172,
+  "out_per_typed_token": 508.0,
   "cache_hit": 0.9752,
   "tools_per_msg": 46.4,
   "chars_per_msg": 253
  },
  "hours": [
   111,
-  152,
-  120,
+  154,
+  121,
   68,
   66,
   47,
@@ -104,8 +104,8 @@
   119
  ],
  "models": {
-  "fable": 0.0346,
-  "opus": 0.6389,
+  "fable": 0.0345,
+  "opus": 0.639,
   "sonnet": 0.3219,
   "haiku": 0.0046,
   "other": 0.0,
@@ -124,7 +124,7 @@
   "max_sessions_day30": 170,
   "peak_concurrent30": 24,
   "subagents30": 1358,
-  "subagents_total": 1707
+  "subagents_total": 1708
  },
  "streak": {
   "best": 19,
