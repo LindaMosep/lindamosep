@@ -14,6 +14,7 @@ I build games, autonomous AI agent pipelines and small SaaS products that actual
 <!-- tokens:start -->
 <img src="assets/tokens.svg" alt="AI token usage: 25.0B tokens processed in total, 21.8B in the last 30 days" width="800"/>
 <!-- tokens:end -->
+<img src="assets/ai.svg" alt="How I work with AI: hand-typed messages, hourly rhythm, cache hit rate, tools per message, parallel sessions and model mix (counts only)" width="800"/>
 
 </div>
 
