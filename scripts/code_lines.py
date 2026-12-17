@@ -9,8 +9,7 @@ scan:  code_lines.py scan --out part.json ROOT [ROOT ...]
 merge: code_lines.py merge --out data/code.json part.json [part.json ...]
        Unions the parts by commit hash (the same repo cloned on several machines counts once),
        keeps the owner's commits and writes public totals.
-Lock files, build output, vendored code, images, JSON and minified files are excluded, and a
-single commit adding more than BULK lines is treated as an import and skipped.
+Lock files, build output, vendored code, images, JSON and minified files are excluded.
 """
 import argparse, collections, datetime as dt, json, os, re, subprocess, sys
 
@@ -19,7 +18,7 @@ EXCLUDE = ["*node_modules*", "*package-lock.json", "*yarn.lock", "*pnpm-lock.yam
            "*.map", "*.csv", "*.pb", "*.bin", "*__pycache__*", "*.venv*", "*venv/*", "*.min.css", "*.lockb"]
 SKIP_DIRS = {"node_modules", ".venv", "venv", "__pycache__", "AppData", ".cache", ".npm", ".cargo", ".rustup",
              "site-packages", ".nuget", "Library", "go", ".local", "snap", ".vscode-server", ".cursor-server"}
-BULK = 50000
+BULK = 0   # 0: every owner commit counts (owner choice); >0 skips single commits adding more lines than this
 # Author names that count as the owner. The default is the owner's own GitHub name; the private daily
 # job passes its full list (the owner's agent accounts) with --owner-re.
 DEFAULT_OWNER_RE = r"^(linda|lindamosep|linda[- ]?mosep)$"
@@ -130,7 +129,7 @@ def cmd_merge(a):
         if not mine:
             others += 1
             continue
-        if ad > BULK:
+        if BULK and ad > BULK:
             bulk += 1
             continue
         d = dt.datetime.fromtimestamp(t, tz).date().isoformat()
