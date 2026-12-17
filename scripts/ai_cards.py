@@ -52,8 +52,10 @@ def style():
         f".hbar{{transform-box:fill-box;transform-origin:0 50%;animation:grow-x .9s {EASE} backwards}}"
         "@keyframes grow-x{from{transform:scaleX(.02)}}"
         ".cell{animation:fade .5s ease-out backwards}"
+        ".pulse{animation:pulse 2.4s ease-in-out 1.5s infinite}"
+        "@keyframes pulse{50%{opacity:.25}}"
         "@keyframes fade{from{opacity:0}}"
-        "@media(prefers-reduced-motion:reduce){.in,.bar,.hbar,.cell{animation:fade .25s ease-out backwards!important}}"
+        "@media(prefers-reduced-motion:reduce){.in,.bar,.hbar,.cell{animation:fade .25s ease-out backwards!important}.pulse{animation:none}}"
         "</style>"
     )
 
@@ -67,7 +69,11 @@ def frame(h, title, sub, label):
             f'aria-label="{E(label)}">', style(),
             f'<rect x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="14" class="f-bg s-line"/>',
             f'<g class="in"><text x="28" y="40" font-size="19" font-weight="650" class="f-fg">{E(title)}</text>',
-            f'<text x="28" y="60" font-size="12" class="f-mut">{E(sub)}</text></g>']
+            f'<text x="28" y="60" font-size="12" class="f-mut">{E(sub)}</text></g>',
+            # hint that the card links to the interactive page (README wraps the image in a link)
+            f'<g class="in"{d(900)}><rect x="{W - 150}" y="22" width="122" height="26" rx="13" class="f-tile s-line"/>'
+            f'<circle cx="{W - 134}" cy="35" r="3.5" class="f-acc pulse"/>'
+            f'<text x="{W - 122}" y="39.5" font-size="12" font-weight="600" class="f-fg">Explore live \u2197</text></g>']
 
 
 def tile(x, y, w, h, label, value, note, delay, accent=False):
