@@ -189,7 +189,7 @@ def tokens_card(t):
 
 
 # ---------------------------------------------------------------- how-I-work card
-def ai_card(a):
+def ai_card(a, code=None):
     T, L, M, Y = a["total"], a["last30"], a["month"], a["yesterday"]
     h = 552
     o = frame(h, "How I work with AI",
@@ -238,7 +238,10 @@ def ai_card(a):
     P, S, MM = a["parallel"], a["streak"], a["models30"]
     o += tiles(372, [("Parallel sessions", f"{P['peak_concurrent30']}", f"peak at once, {P['avg_sessions_per_day30']}/day avg"),
                      ("Subagents, 30 d", fmt(P["subagents30"]), f"{fmt(P['subagents_total'])} all time"),
-                     ("Day streak", f"{S['best']}", f"days longest, now {S['current']}")], h=86)
+                     ("Day streak", f"{S['best']}", f"days longest, now {S['current']}")]
+                + ([("Lines by AI", fmt(code["ai_written"]["total"]),
+                     f"written by {len(code['ai_written']['by_source'])} AI tools")]
+                   if code and (code.get("ai_written") or {}).get("total") else []), h=86)
     # model mix bar
     y = 482
     o.append(f'<text x="28" y="{y}" font-size="11" font-weight="600" letter-spacing=".04em" class="f-mut in"{d(900)}>MODEL MIX, OUTPUT TOKENS, 30 D</text>'
@@ -272,6 +275,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tokens", default="data/tokens.json")
     ap.add_argument("--ai", default="data/ai.json")
+    ap.add_argument("--code", default="data/code.json")
     ap.add_argument("--out", default="assets")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -281,7 +285,14 @@ def main():
             out["tokens.svg"] = tokens_card(json.load(f))
     if os.path.exists(a.ai):
         with open(a.ai, encoding="utf-8") as f:
-            out["ai.svg"] = ai_card(json.load(f))
+            ai = json.load(f)
+        code = None
+        try:
+            with open(a.code, encoding="utf-8") as f:
+                code = json.load(f)
+        except (OSError, ValueError):
+            pass
+        out["ai.svg"] = ai_card(ai, code)
     for name, svg in out.items():
         path = os.path.join(a.out, name)
         with open(path + ".tmp", "w", encoding="utf-8") as f:

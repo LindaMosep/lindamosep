@@ -14,7 +14,7 @@ A per-file cache (~/.cache/ai-usage/cache.json.gz) keyed on size and mtime keeps
 import argparse, datetime as dt, gzip, json, os, sys
 from collections import Counter, defaultdict
 
-CACHE_VERSION = 2
+CACHE_VERSION = 3
 CACHE = os.path.join(os.path.expanduser("~"), ".cache", "ai-usage", "cache.json.gz")
 AUTO_ORIGINS = {"peer", "scheduled", "host_synthetic", "task_notification", "system", "sdk", "hook"}
 AUTO_PREFIX = ("this session is being continued", "[request interrupted", "caveat:", "another claude session",
@@ -68,6 +68,26 @@ def human_text(d):
     return t
 
 
+def _nlines(x):
+    return x.count("\n") + 1 if isinstance(x, str) and x else 0
+
+
+def written_lines(b):
+    """Lines of code an edit tool call writes (Write: whole file, Edit: replacement text)."""
+    name, i = b.get("name") or "", b.get("input") or {}
+    if not isinstance(i, dict):
+        return 0
+    if name == "Write":
+        return _nlines(i.get("content"))
+    if name == "Edit":
+        return _nlines(i.get("new_string"))
+    if name == "MultiEdit":
+        return sum(_nlines(e.get("new_string")) for e in i.get("edits") or [] if isinstance(e, dict))
+    if name == "NotebookEdit":
+        return _nlines(i.get("new_source"))
+    return 0
+
+
 def model_family(m):
     m = (m or "").lower()
     for k in ("fable", "opus", "sonnet", "haiku"):
@@ -78,7 +98,7 @@ def model_family(m):
 
 def scan_file(path):
     """Per-file records. users: [uuid, ts, chars]; asst: [key, ts, family, in, out, cr, cw, tools]."""
-    users, asst, tools = [], {}, defaultdict(set)
+    users, asst, tools, wl = [], {}, defaultdict(set), defaultdict(dict)
     norm = os.path.normpath(path).replace("\\", "/")
     sub = "/subagents/" in norm or os.path.basename(path).startswith("agent-")
     with open(path, encoding="utf-8", errors="ignore") as fh:
@@ -109,15 +129,19 @@ def scan_file(path):
             for b in msg.get("content") or []:
                 if isinstance(b, dict) and b.get("type") == "tool_use":
                     tools[mid].add(b.get("id"))
+                    n = written_lines(b)
+                    if n:
+                        wl[mid][b.get("id")] = n
             u = msg.get("usage") or {}
             rec = asst.get(mid)
             row = [mid, ts, model_family(msg.get("model")), u.get("input_tokens", 0) or 0,
                    u.get("output_tokens", 0) or 0, u.get("cache_read_input_tokens", 0) or 0,
-                   u.get("cache_creation_input_tokens", 0) or 0, 0]
+                   u.get("cache_creation_input_tokens", 0) or 0, 0, 0]
             if rec is None or row[4] >= rec[4]:   # streamed rows repeat; keep the most complete usage
                 asst[mid] = row
     for mid, r in asst.items():
         r[7] = len(tools.get(mid, ()))
+        r[8] = sum(wl.get(mid, {}).values())
     return {"users": users, "asst": list(asst.values()), "sub": sub}
 
 
@@ -202,7 +226,7 @@ def summarize(files, tz_hours):
     msgs, chars = Counter(), Counter()
     hours, hours30 = [0] * 24, [0] * 24
     tok = defaultdict(lambda: [0, 0, 0, 0])      # day -> in, out, cr, cw
-    tool_day = Counter()
+    tool_day, lines_day = Counter(), Counter()
     fam_out, fam_out30 = Counter(), Counter()
     sessions_day, subs_day = defaultdict(set), defaultdict(set)
     buckets = defaultdict(set)                     # 10-minute bucket -> main sessions with AI activity
@@ -222,7 +246,7 @@ def summarize(files, tz_hours):
             hours[h] += 1
             if in30(dk):
                 hours30[h] += 1
-        for mid, ts, fam, a, b, c, w, nt in ent["asst"]:
+        for mid, ts, fam, a, b, c, w, nt, nl in ent["asst"]:
             if mid in seen_a:
                 continue
             seen_a.add(mid)
@@ -230,13 +254,14 @@ def summarize(files, tz_hours):
             t = tok[dk]
             t[0] += a; t[1] += b; t[2] += c; t[3] += w
             tool_day[dk] += nt
+            lines_day[dk] += nl
             fam_out[fam] += b
             if in30(dk):
                 fam_out30[fam] += b
                 if not ent["sub"]:
                     buckets[int(ts // 600)].add(sid)
             (subs_day if ent["sub"] else sessions_day)[dk].add(sid)
-    return msgs, chars, hours, hours30, tok, tool_day, fam_out, fam_out30, sessions_day, subs_day, buckets, today
+    return msgs, chars, hours, hours30, tok, (tool_day, lines_day), fam_out, fam_out30, sessions_day, subs_day, buckets, today
 
 
 def streaks(days_set, today):
@@ -257,7 +282,7 @@ def streaks(days_set, today):
 
 
 def build(files, tz_hours):
-    (msgs, chars, hours, hours30, tok, tool_day, fam_out, fam_out30,
+    (msgs, chars, hours, hours30, tok, (tool_day, lines_day), fam_out, fam_out30,
      sessions_day, subs_day, buckets, today) = summarize(files, tz_hours)
     yday = (today - dt.timedelta(days=1)).isoformat()
     month = today.strftime("%Y-%m")
@@ -267,7 +292,8 @@ def build(files, tz_hours):
         keys = list(keys)
         t = [sum(tok[k][i] for k in keys if k in tok) for i in range(4)]
         return {"msgs": sum(msgs[k] for k in keys), "chars": sum(chars[k] for k in keys),
-                "in": t[0], "out": t[1], "cr": t[2], "cw": t[3], "tools": sum(tool_day[k] for k in keys)}
+                "in": t[0], "out": t[1], "cr": t[2], "cw": t[3], "tools": sum(tool_day[k] for k in keys),
+                "ai_lines": sum(lines_day[k] for k in keys)}
 
     alldays = sorted(set(msgs) | set(tok))
     tot = agg(alldays)
@@ -303,7 +329,7 @@ def build(files, tz_hours):
                      "subagents30": len(set().union(*(subs_day.get(d, set()) for d in last30))),
                      "subagents_total": len(set().union(*subs_day.values())) if subs_day else 0},
         "streak": {"best": best, "current": cur, "active_days": sum(1 for n in msgs.values() if n)},
-        "daily": {d: [msgs[d], chars[d], tok[d][1], tool_day[d]] for d in last30},
+        "daily": {d: [msgs[d], chars[d], tok[d][1], tool_day[d], lines_day[d]] for d in last30},
     }
 
 

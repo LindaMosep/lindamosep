@@ -32,6 +32,21 @@ if ds and (today-ds[-1]).days<=1:
         if (ds[i]-ds[i-1]).days==1: cur+=1
         else: break
 commits=sum(r["commits"] for r in own);add=sum(r["added"] for r in own);dele=sum(r["deleted"] for r in own)
+# Commits made on the owner's PC, WSL and server that never reached GitHub are counted by the daily
+# local job (scripts/code_lines.py -> data/code.json, numbers only, union of all machines and the GitHub
+# clones by commit hash). Use it when it is fresh; otherwise keep the GitHub-only numbers.
+code_src="GitHub";code_days=len(ds)
+try:
+    _cp=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","data","code.json")
+    _c=json.load(open(_cp))
+    if (today-datetime.date.fromisoformat(_c["generated"])).days<=3 and int(_c["added"])>0:
+        if int(_c["added"])>=add:
+            commits=max(commits,int(_c["commits"]));add=int(_c["added"]);dele=int(_c["deleted"])
+            best=max(best,int(_c.get("longest_streak") or 0))
+            code_days=max(len(ds),int(_c.get("active_days") or 0))
+            code_src="all machines"
+except Exception as _e:
+    print("code.json not used:",type(_e).__name__,file=sys.stderr)
 fd=lambda t:datetime.datetime.fromtimestamp(t,UTC).date().isoformat()
 firsts=[r["first"] for r in own if r.get("first")];lasts=[r["last"] for r in own if r.get("last")]
 last30=[(today-datetime.timedelta(days=29-i)) for i in range(30)]
@@ -54,8 +69,8 @@ def head(w,h,title,sub,uid): return _head(w,h,title,sub,uid,stamp=GEN)
 # ---- Overview
 W,H=800,336;u="o"
 tl=[("Commits",f'{commits:,}',"var(--c1)"),("Lines added","+"+k(add),"var(--c4)"),("Net lines",k(add-dele),"var(--c2)"),
-    ("Repositories",str(len(own)),"var(--c3)"),("Active days",str(len(ds)),"var(--c1)"),("Longest streak",f"{best} days","var(--c4)")]
-s=[head(W,H,"GitHub Overview",f'LindaMosep · {S["first_commit"]} to {S["last_commit"]} · {S["repos_public"]} public + {S["repos_private"]} private repos',u)]
+    ("Repositories",str(len(own)),"var(--c3)"),("Active days",str(code_days),"var(--c1)"),("Longest streak",f"{best} days","var(--c4)")]
+s=[head(W,H,"GitHub Overview",f'LindaMosep · {S["first_commit"]} to {S["last_commit"]} · {S["repos_public"]} public + {S["repos_private"]} private repos'+(" · lines from all machines" if code_src!="GitHub" else ""),u)]
 for i,(a,b,c) in enumerate(tl):
     s.append(tile(28+(i%3)*250,80+(i//3)*100,236,90,a,b,0.3+i*0.12,c,u))
 y=298

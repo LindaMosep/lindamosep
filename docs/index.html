@@ -200,7 +200,7 @@ function seg(opts, cur, onPick) {
   return el;
 }
 
-function render(ai, tk) {
+function render(ai, tk, code) {
   const app = document.getElementById("app"); app.innerHTML = "";
   const T = ai.total, L = ai.last30, P = ai.parallel, S = ai.streak;
   const allTok = sum(Object.values(tk.total)), l30 = sum(Object.values(tk.last30));
@@ -282,7 +282,20 @@ function render(ai, tk) {
     <div class="big">${num(S.best)} <span style="font-size:15px;color:var(--mut);font-weight:500">days longest · now ${num(S.current)}</span></div>
     <div class="streak">${days.map(k => `<i class="${num(ai.daily[k][0]) ? "on" : ""}" title="${esc(day(k))}: ${num(ai.daily[k][0])} messages"></i>`).join("")}</div></section>`);
 
-  [...cards, tokCard, clk, msgCard, how, mixCard, stk].forEach(c => app.appendChild(c));
+  // code shipped on every machine (GitHub, PC, WSL, server), and lines AI tools wrote
+  const codeCards = [];
+  if (code && num(code.added) > 0) {
+    const aw = code.ai_written || {}, by = Object.entries(aw.by_source || {}).map(([k, v]) => [String(k), num(v)]).filter(([, v]) => v > 0);
+    codeCards.push(stat("c4", "Lines of code added", num(code.added), fmt, `${fmt(num(code.last30 && code.last30.added))} in the last 30 days, every machine`, true));
+    codeCards.push(stat("c4", "Commits", num(code.commits), v => Math.round(v).toLocaleString("en-US"), `${num(code.active_days)} active days, ${num(code.longest_streak)} in a row`));
+    if (num(aw.total) > 0) {
+      const tot = sum(by.map(([, v]) => v)) || 1;
+      const c = stat("c4", "Lines written by AI", num(aw.total), fmt, "");
+      c.querySelector(".note").textContent = by.slice(0, 5).map(([k, v]) => `${k} ${pct(v / tot)}`).join(" · ");
+      codeCards.push(c);
+    }
+  }
+  [...cards, ...codeCards, tokCard, clk, msgCard, how, mixCard, stk].forEach(c => app.appendChild(c));
   const reveal = (c) => { if (c.classList.contains("in")) return; c.classList.add("in"); c._go && c._go(); };
   const io = new IntersectionObserver((es) => es.forEach(e => { if (!e.isIntersecting) return; const c = e.target; io.unobserve(c);
     setTimeout(() => reveal(c), reduce ? 0 : (+c.dataset.d || 0)); }), {threshold: .15});
@@ -290,8 +303,9 @@ function render(ai, tk) {
   setTimeout(() => [...app.children].forEach(reveal), 2500);   // never leave a card hidden if the observer does not fire
 }
 
-Promise.all(["ai.json", "tokens.json"].map(f => fetch(RAW + f, {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })))
-  .then(([ai, tk]) => render(ai, tk))
+const get = f => fetch(RAW + f, {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+Promise.all([get("ai.json"), get("tokens.json"), get("code.json").catch(() => null)])
+  .then(([ai, tk, code]) => render(ai, tk, code))
   .catch(() => { document.getElementById("app").innerHTML = '<p class="err c12">Could not load the data right now. Try again in a minute.</p>';
     document.querySelector("#live span").textContent = "offline"; document.querySelector("#live i").style.animation = "none"; });
 })();
