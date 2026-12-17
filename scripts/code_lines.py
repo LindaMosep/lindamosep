@@ -52,10 +52,16 @@ def scan_repo(gd):
         return {}
     if not any(OWNER_RE.match(n.strip()) for n in set(names)):
         return {}
-    args = base + ["log", "--all", "--no-merges", "--format=@%H|%at|%an", "--numstat", "--", "."]
+    # diff only the owner's commits: git matches --author against "Name <email>"
+    pat = OWNER_RE.pattern[:-1] if OWNER_RE.pattern.endswith("$") else OWNER_RE.pattern
+    args = base + ["log", "--perl-regexp", "--regexp-ignore-case", "--author=" + pat + " <", "--all", "--no-merges", "--format=@%H|%at|%an", "--numstat", "--", "."]
     args += [f":(exclude){p}" for p in EXCLUDE]
     try:
-        out = subprocess.run(args, capture_output=True, text=True, timeout=900, errors="replace").stdout
+        r = subprocess.run(args, capture_output=True, text=True, timeout=900, errors="replace")
+        if r.returncode != 0:   # git without PCRE: diff every commit, the name filter below still applies
+            r = subprocess.run([x for x in args if not x.startswith(("--perl-regexp", "--regexp-ignore", "--author="))],
+                               capture_output=True, text=True, timeout=900, errors="replace")
+        out = r.stdout
     except Exception:
         return {}
     commits, cur = {}, None
@@ -74,9 +80,18 @@ def scan_repo(gd):
 def cmd_scan(a):
     global OWNER_RE
     OWNER_RE = re.compile(a.owner_re or DEFAULT_OWNER_RE, re.I)
-    allc, nrepo = {}, 0
+    allc, nrepo, stores = {}, 0, set()
     for root in a.roots:
         for gd in find_repos(root):
+            try:   # worktrees share one object store: scan each store once
+                cd = subprocess.run(["git", "-c", "safe.directory=*", "-C", gd, "rev-parse", "--git-common-dir"],
+                                    capture_output=True, text=True, timeout=60).stdout.strip()
+                cd = os.path.realpath(os.path.join(gd, cd)) if cd else gd
+            except Exception:
+                cd = gd
+            if cd in stores:
+                continue
+            stores.add(cd)
             c = scan_repo(gd)
             if c:
                 nrepo += 1
