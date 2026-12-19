@@ -1,23 +1,23 @@
 {
- "generated": "2026-12-19",
+ "generated": "2026-12-20",
  "tz": "UTC+7",
  "source": "Claude Code",
  "first_day": "2026-04-23",
  "yesterday": {
-  "date": "2026-12-18",
-  "msgs": 150,
-  "chars": 19142,
-  "in": 1207653,
-  "out": 4724173,
-  "cr": 2475543772,
-  "cw": 43585211,
-  "tools": 7741,
-  "ai_lines": 13629
+  "date": "2026-12-19",
+  "msgs": 2,
+  "chars": 108,
+  "in": 0,
+  "out": 0,
+  "cr": 0,
+  "cw": 0,
+  "tools": 0,
+  "ai_lines": 0
  },
  "month": {
   "month": "2026-12",
-  "msgs": 1391,
-  "chars": 207490,
+  "msgs": 1393,
+  "chars": 207598,
   "in": 49612290,
   "out": 46777816,
   "cr": 19583993359,
@@ -26,31 +26,31 @@
   "ai_lines": 240410
  },
  "last30": {
-  "msgs": 2193,
-  "chars": 380000,
+  "msgs": 2195,
+  "chars": 380108,
   "in": 49685845,
   "out": 74612513,
   "cr": 25818144311,
   "cw": 596485048,
   "tools": 109757,
   "ai_lines": 460638,
-  "out_per_msg": 34023,
-  "out_per_typed_token": 785.4,
+  "out_per_msg": 33992,
+  "out_per_typed_token": 785.2,
   "cache_hit": 0.9756,
   "tools_per_msg": 50.0,
   "chars_per_msg": 173
  },
  "total": {
-  "msgs": 2786,
-  "chars": 694081,
+  "msgs": 2788,
+  "chars": 694189,
   "in": 49743571,
   "out": 89168611,
   "cr": 28944971645,
   "cw": 674706575,
   "tools": 129354,
   "ai_lines": 695318,
-  "out_per_msg": 32006,
-  "out_per_typed_token": 513.9,
+  "out_per_msg": 31983,
+  "out_per_typed_token": 513.8,
   "cache_hit": 0.9756,
   "tools_per_msg": 46.4,
   "chars_per_msg": 249
@@ -76,7 +76,7 @@
   197,
   166,
   111,
-  127,
+  129,
   114,
   164,
   148
@@ -102,7 +102,7 @@
   150,
   101,
   61,
-  95,
+  97,
   52,
   116,
   119
@@ -132,17 +132,10 @@
  },
  "streak": {
   "best": 19,
-  "current": 2,
-  "active_days": 58
+  "current": 3,
+  "active_days": 59
  },
  "daily": {
-  "2026-11-19": [
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
   "2026-11-20": [
    0,
    0,
@@ -345,6 +338,13 @@
    4724173,
    7741,
    13629
+  ],
+  "2026-12-19": [
+   2,
+   108,
+   0,
+   0,
+   0
   ]
  }
 }

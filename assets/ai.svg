@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 552" width="800" height="552" role="img" aria-label="How I work with AI: 2786 hand-typed messages, 98% cache hit rate, 34.0k output tokens per message in the last 30 days">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 552" width="800" height="552" role="img" aria-label="How I work with AI: 2788 hand-typed messages, 98% cache hit rate, 34.0k output tokens per message in the last 30 days">
 <style>text{font-family:'Segoe UI',Inter,system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;font-variant-numeric:tabular-nums}.f-bg{fill:#0b0d10}.s-bg{stroke:#0b0d10}.f-line{fill:#232a33}.s-line{stroke:#232a33}.f-tile{fill:#12161b}.s-tile{stroke:#12161b}.f-fg{fill:#f2f5f8}.s-fg{stroke:#f2f5f8}.f-mut{fill:#9aa5b3}.s-mut{stroke:#9aa5b3}.f-dim{fill:#2a323c}.s-dim{stroke:#2a323c}.f-acc{fill:#3fd0ff}.s-acc{stroke:#3fd0ff}.f-a2{fill:#8fe3ff}.s-a2{stroke:#8fe3ff}.f-a3{fill:#5b7c8f}.s-a3{stroke:#5b7c8f}.f-a4{fill:#c7d0da}.s-a4{stroke:#c7d0da}.f-a5{fill:#6b7684}.s-a5{stroke:#6b7684}.f-a6{fill:#a78bfa}.s-a6{stroke:#a78bfa}@media(prefers-color-scheme:light){.f-bg{fill:#ffffff}.s-bg{stroke:#ffffff}.f-line{fill:#e2e7ed}.s-line{stroke:#e2e7ed}.f-tile{fill:#f6f8fa}.s-tile{stroke:#f6f8fa}.f-fg{fill:#0f1419}.s-fg{stroke:#0f1419}.f-mut{fill:#5a6472}.s-mut{stroke:#5a6472}.f-dim{fill:#e7ecf1}.s-dim{stroke:#e7ecf1}.f-acc{fill:#0a8cc4}.s-acc{stroke:#0a8cc4}.f-a2{fill:#58b6dd}.s-a2{stroke:#58b6dd}.f-a3{fill:#7f97a6}.s-a3{stroke:#7f97a6}.f-a4{fill:#3c4652}.s-a4{stroke:#3c4652}.f-a5{fill:#a3adb8}.s-a5{stroke:#a3adb8}.f-a6{fill:#7c5cd6}.s-a6{stroke:#7c5cd6}}.in{animation:rise .7s cubic-bezier(.23,1,.32,1) backwards}@keyframes rise{from{opacity:0;transform:translateY(6px)}}.bar{transform-box:fill-box;transform-origin:50% 100%;animation:grow .8s cubic-bezier(.23,1,.32,1) backwards}@keyframes grow{from{transform:scaleY(.04)}}.hbar{transform-box:fill-box;transform-origin:0 50%;animation:grow-x .9s cubic-bezier(.23,1,.32,1) backwards}@keyframes grow-x{from{transform:scaleX(.02)}}.cell{animation:fade .5s ease-out backwards}.pulse{animation:pulse 2.4s ease-in-out 1.5s infinite}@keyframes pulse{50%{opacity:.25}}@keyframes fade{from{opacity:0}}@media(prefers-reduced-motion:reduce){.in,.bar,.hbar,.cell{animation:fade .25s ease-out backwards!important}.pulse{animation:none}}</style>
 <rect x=".5" y=".5" width="799" height="551" rx="14" class="f-bg s-line"/>
 <g class="in"><text x="28" y="40" font-size="19" font-weight="650" class="f-fg">How I work with AI</text>
-<text x="28" y="60" font-size="12" class="f-mut">Claude Code sessions, messages I typed by hand. Counts only, no content. Updated 2026-12-19</text></g>
+<text x="28" y="60" font-size="12" class="f-mut">Claude Code sessions, messages I typed by hand. Counts only, no content. Updated 2026-12-20</text></g>
 <g class="in" style="animation-delay:900ms"><rect x="650" y="22" width="122" height="26" rx="13" class="f-tile s-line"/><circle cx="666" cy="35" r="3.5" class="f-acc pulse"/><text x="678" y="39.5" font-size="12" font-weight="600" class="f-fg">Explore live ↗</text></g>
-<g class="in" style="animation-delay:80ms"><rect x="28.0" y="76" width="177.0" height="86" rx="10" class="f-tile s-line"/><text x="42.0" y="97" font-size="11" font-weight="600" letter-spacing=".04em" class="f-mut">MESSAGES TYPED</text><text x="42.0" y="129" font-size="26" font-weight="700" class="f-acc">2,786</text><text x="42.0" y="149" font-size="11" class="f-mut">1,391 this month</text></g>
+<g class="in" style="animation-delay:80ms"><rect x="28.0" y="76" width="177.0" height="86" rx="10" class="f-tile s-line"/><text x="42.0" y="97" font-size="11" font-weight="600" letter-spacing=".04em" class="f-mut">MESSAGES TYPED</text><text x="42.0" y="129" font-size="26" font-weight="700" class="f-acc">2,788</text><text x="42.0" y="149" font-size="11" class="f-mut">1,393 this month</text></g>
 <g class="in" style="animation-delay:140ms"><rect x="217.0" y="76" width="177.0" height="86" rx="10" class="f-tile s-line"/><text x="231.0" y="97" font-size="11" font-weight="600" letter-spacing=".04em" class="f-mut">CHARS TYPED</text><text x="231.0" y="129" font-size="26" font-weight="700" class="f-fg">694k</text><text x="231.0" y="149" font-size="11" class="f-mut">249 per message</text></g>
 <g class="in" style="animation-delay:200ms"><rect x="406.0" y="76" width="177.0" height="86" rx="10" class="f-tile s-line"/><text x="420.0" y="97" font-size="11" font-weight="600" letter-spacing=".04em" class="f-mut">AI OUTPUT / MESSAGE</text><text x="420.0" y="129" font-size="26" font-weight="700" class="f-fg">34.0k</text><text x="420.0" y="149" font-size="11" class="f-mut">785x my input, 30 d</text></g>
 <g class="in" style="animation-delay:260ms"><rect x="595.0" y="76" width="177.0" height="86" rx="10" class="f-tile s-line"/><text x="609.0" y="97" font-size="11" font-weight="600" letter-spacing=".04em" class="f-mut">CACHE HIT</text><text x="609.0" y="129" font-size="26" font-weight="700" class="f-fg">98%</text><text x="609.0" y="149" font-size="11" class="f-mut">of context, 30 d</text></g>
@@ -15,39 +15,39 @@
 <text x="56" y="279.0" font-size="10" text-anchor="end" class="f-mut">125</text>
 <line x1="64" x2="478" y1="210.0" y2="210.0" class="s-dim" stroke-width="1"/>
 <text x="56" y="214.0" font-size="10" text-anchor="end" class="f-mut">250</text>
-<rect class="bar f-acc" x="65.5" y="339.5" width="10.8" height="0.5" rx="1.5" style="animation-delay:350ms"><title>2026-11-19: 0 messages</title></rect>
-<rect class="bar f-acc" x="79.3" y="339.5" width="10.8" height="0.5" rx="1.5" style="animation-delay:375ms"><title>2026-11-20: 0 messages</title></rect>
-<rect class="bar f-acc" x="93.1" y="339.5" width="10.8" height="0.5" rx="1.5" style="animation-delay:400ms"><title>2026-11-21: 0 messages</title></rect>
-<rect class="bar f-acc" x="106.9" y="313.5" width="10.8" height="26.5" rx="1.5" style="animation-delay:425ms"><title>2026-11-22: 51 messages</title></rect>
-<rect class="bar f-acc" x="120.7" y="314.0" width="10.8" height="26.0" rx="1.5" style="animation-delay:450ms"><title>2026-11-23: 50 messages</title></rect>
-<rect class="bar f-acc" x="134.5" y="307.2" width="10.8" height="32.8" rx="1.5" style="animation-delay:475ms"><title>2026-11-24: 63 messages</title></rect>
-<rect class="bar f-acc" x="148.3" y="314.0" width="10.8" height="26.0" rx="1.5" style="animation-delay:500ms"><title>2026-11-25: 50 messages</title></rect>
-<rect class="bar f-acc" x="162.1" y="257.8" width="10.8" height="82.2" rx="1.5" style="animation-delay:525ms"><title>2026-11-26: 158 messages</title></rect>
-<rect class="bar f-acc" x="175.9" y="261.0" width="10.8" height="79.0" rx="1.5" style="animation-delay:550ms"><title>2026-11-27: 152 messages</title></rect>
-<rect class="bar f-acc" x="189.7" y="307.8" width="10.8" height="32.2" rx="1.5" style="animation-delay:575ms"><title>2026-11-28: 62 messages</title></rect>
-<rect class="bar f-acc" x="203.5" y="290.6" width="10.8" height="49.4" rx="1.5" style="animation-delay:600ms"><title>2026-11-29: 95 messages</title></rect>
-<rect class="bar f-acc" x="217.3" y="277.1" width="10.8" height="62.9" rx="1.5" style="animation-delay:625ms"><title>2026-11-30: 121 messages</title></rect>
-<rect class="bar f-acc" x="231.1" y="269.8" width="10.8" height="70.2" rx="1.5" style="animation-delay:650ms"><title>2026-12-01: 135 messages</title></rect>
-<rect class="bar f-acc" x="244.9" y="304.6" width="10.8" height="35.4" rx="1.5" style="animation-delay:675ms"><title>2026-12-02: 68 messages</title></rect>
-<rect class="bar f-acc" x="258.7" y="280.2" width="10.8" height="59.8" rx="1.5" style="animation-delay:700ms"><title>2026-12-03: 115 messages</title></rect>
-<rect class="bar f-acc" x="272.5" y="286.4" width="10.8" height="53.6" rx="1.5" style="animation-delay:725ms"><title>2026-12-04: 103 messages</title></rect>
-<rect class="bar f-acc" x="286.3" y="277.1" width="10.8" height="62.9" rx="1.5" style="animation-delay:750ms"><title>2026-12-05: 121 messages</title></rect>
-<rect class="bar f-acc" x="300.1" y="224.0" width="10.8" height="116.0" rx="1.5" style="animation-delay:775ms"><title>2026-12-06: 223 messages</title></rect>
-<rect class="bar f-acc" x="313.9" y="246.4" width="10.8" height="93.6" rx="1.5" style="animation-delay:800ms"><title>2026-12-07: 180 messages</title></rect>
-<rect class="bar f-acc" x="327.7" y="330.1" width="10.8" height="9.9" rx="1.5" style="animation-delay:825ms"><title>2026-12-08: 19 messages</title></rect>
-<rect class="bar f-acc" x="341.5" y="297.4" width="10.8" height="42.6" rx="1.5" style="animation-delay:850ms"><title>2026-12-09: 82 messages</title></rect>
-<rect class="bar f-acc" x="355.3" y="331.7" width="10.8" height="8.3" rx="1.5" style="animation-delay:875ms"><title>2026-12-10: 16 messages</title></rect>
-<rect class="bar f-acc" x="369.1" y="339.5" width="10.8" height="0.5" rx="1.5" style="animation-delay:900ms"><title>2026-12-11: 0 messages</title></rect>
-<rect class="bar f-acc" x="382.9" y="337.9" width="10.8" height="2.1" rx="1.5" style="animation-delay:925ms"><title>2026-12-12: 4 messages</title></rect>
-<rect class="bar f-acc" x="396.7" y="334.8" width="10.8" height="5.2" rx="1.5" style="animation-delay:950ms"><title>2026-12-13: 10 messages</title></rect>
-<rect class="bar f-acc" x="410.5" y="334.8" width="10.8" height="5.2" rx="1.5" style="animation-delay:975ms"><title>2026-12-14: 10 messages</title></rect>
-<rect class="bar f-acc" x="424.3" y="339.5" width="10.8" height="0.5" rx="1.5" style="animation-delay:1000ms"><title>2026-12-15: 0 messages</title></rect>
-<rect class="bar f-acc" x="438.1" y="339.5" width="10.8" height="0.5" rx="1.5" style="animation-delay:1025ms"><title>2026-12-16: 0 messages</title></rect>
-<rect class="bar f-acc" x="451.9" y="259.4" width="10.8" height="80.6" rx="1.5" style="animation-delay:1050ms"><title>2026-12-17: 155 messages</title></rect>
-<rect class="bar f-acc" x="465.7" y="262.0" width="10.8" height="78.0" rx="1.5" style="animation-delay:1075ms"><title>2026-12-18: 150 messages</title></rect>
-<text x="64.0" y="356" font-size="10" text-anchor="start" class="f-mut">Nov 19</text>
-<text x="277.9" y="356" font-size="10" text-anchor="middle" class="f-mut">Dec 04</text>
-<text x="478.0" y="356" font-size="10" text-anchor="end" class="f-mut">Dec 18</text>
+<rect class="bar f-acc" x="65.5" y="339.5" width="10.8" height="0.5" rx="1.5" style="animation-delay:350ms"><title>2026-11-20: 0 messages</title></rect>
+<rect class="bar f-acc" x="79.3" y="339.5" width="10.8" height="0.5" rx="1.5" style="animation-delay:375ms"><title>2026-11-21: 0 messages</title></rect>
+<rect class="bar f-acc" x="93.1" y="313.5" width="10.8" height="26.5" rx="1.5" style="animation-delay:400ms"><title>2026-11-22: 51 messages</title></rect>
+<rect class="bar f-acc" x="106.9" y="314.0" width="10.8" height="26.0" rx="1.5" style="animation-delay:425ms"><title>2026-11-23: 50 messages</title></rect>
+<rect class="bar f-acc" x="120.7" y="307.2" width="10.8" height="32.8" rx="1.5" style="animation-delay:450ms"><title>2026-11-24: 63 messages</title></rect>
+<rect class="bar f-acc" x="134.5" y="314.0" width="10.8" height="26.0" rx="1.5" style="animation-delay:475ms"><title>2026-11-25: 50 messages</title></rect>
+<rect class="bar f-acc" x="148.3" y="257.8" width="10.8" height="82.2" rx="1.5" style="animation-delay:500ms"><title>2026-11-26: 158 messages</title></rect>
+<rect class="bar f-acc" x="162.1" y="261.0" width="10.8" height="79.0" rx="1.5" style="animation-delay:525ms"><title>2026-11-27: 152 messages</title></rect>
+<rect class="bar f-acc" x="175.9" y="307.8" width="10.8" height="32.2" rx="1.5" style="animation-delay:550ms"><title>2026-11-28: 62 messages</title></rect>
+<rect class="bar f-acc" x="189.7" y="290.6" width="10.8" height="49.4" rx="1.5" style="animation-delay:575ms"><title>2026-11-29: 95 messages</title></rect>
+<rect class="bar f-acc" x="203.5" y="277.1" width="10.8" height="62.9" rx="1.5" style="animation-delay:600ms"><title>2026-11-30: 121 messages</title></rect>
+<rect class="bar f-acc" x="217.3" y="269.8" width="10.8" height="70.2" rx="1.5" style="animation-delay:625ms"><title>2026-12-01: 135 messages</title></rect>
+<rect class="bar f-acc" x="231.1" y="304.6" width="10.8" height="35.4" rx="1.5" style="animation-delay:650ms"><title>2026-12-02: 68 messages</title></rect>
+<rect class="bar f-acc" x="244.9" y="280.2" width="10.8" height="59.8" rx="1.5" style="animation-delay:675ms"><title>2026-12-03: 115 messages</title></rect>
+<rect class="bar f-acc" x="258.7" y="286.4" width="10.8" height="53.6" rx="1.5" style="animation-delay:700ms"><title>2026-12-04: 103 messages</title></rect>
+<rect class="bar f-acc" x="272.5" y="277.1" width="10.8" height="62.9" rx="1.5" style="animation-delay:725ms"><title>2026-12-05: 121 messages</title></rect>
+<rect class="bar f-acc" x="286.3" y="224.0" width="10.8" height="116.0" rx="1.5" style="animation-delay:750ms"><title>2026-12-06: 223 messages</title></rect>
+<rect class="bar f-acc" x="300.1" y="246.4" width="10.8" height="93.6" rx="1.5" style="animation-delay:775ms"><title>2026-12-07: 180 messages</title></rect>
+<rect class="bar f-acc" x="313.9" y="330.1" width="10.8" height="9.9" rx="1.5" style="animation-delay:800ms"><title>2026-12-08: 19 messages</title></rect>
+<rect class="bar f-acc" x="327.7" y="297.4" width="10.8" height="42.6" rx="1.5" style="animation-delay:825ms"><title>2026-12-09: 82 messages</title></rect>
+<rect class="bar f-acc" x="341.5" y="331.7" width="10.8" height="8.3" rx="1.5" style="animation-delay:850ms"><title>2026-12-10: 16 messages</title></rect>
+<rect class="bar f-acc" x="355.3" y="339.5" width="10.8" height="0.5" rx="1.5" style="animation-delay:875ms"><title>2026-12-11: 0 messages</title></rect>
+<rect class="bar f-acc" x="369.1" y="337.9" width="10.8" height="2.1" rx="1.5" style="animation-delay:900ms"><title>2026-12-12: 4 messages</title></rect>
+<rect class="bar f-acc" x="382.9" y="334.8" width="10.8" height="5.2" rx="1.5" style="animation-delay:925ms"><title>2026-12-13: 10 messages</title></rect>
+<rect class="bar f-acc" x="396.7" y="334.8" width="10.8" height="5.2" rx="1.5" style="animation-delay:950ms"><title>2026-12-14: 10 messages</title></rect>
+<rect class="bar f-acc" x="410.5" y="339.5" width="10.8" height="0.5" rx="1.5" style="animation-delay:975ms"><title>2026-12-15: 0 messages</title></rect>
+<rect class="bar f-acc" x="424.3" y="339.5" width="10.8" height="0.5" rx="1.5" style="animation-delay:1000ms"><title>2026-12-16: 0 messages</title></rect>
+<rect class="bar f-acc" x="438.1" y="259.4" width="10.8" height="80.6" rx="1.5" style="animation-delay:1025ms"><title>2026-12-17: 155 messages</title></rect>
+<rect class="bar f-acc" x="451.9" y="262.0" width="10.8" height="78.0" rx="1.5" style="animation-delay:1050ms"><title>2026-12-18: 150 messages</title></rect>
+<rect class="bar f-acc" x="465.7" y="339.0" width="10.8" height="1.0" rx="1.5" style="animation-delay:1075ms"><title>2026-12-19: 2 messages</title></rect>
+<text x="64.0" y="356" font-size="10" text-anchor="start" class="f-mut">Nov 20</text>
+<text x="277.9" y="356" font-size="10" text-anchor="middle" class="f-mut">Dec 05</text>
+<text x="478.0" y="356" font-size="10" text-anchor="end" class="f-mut">Dec 19</text>
 <text x="510" y="186" font-size="11" font-weight="600" letter-spacing=".04em" class="f-mut in" style="animation-delay:300ms">WHEN I TYPE, BY HOUR (UTC+7)</text>
 <rect class="cell f-acc" x="510.0" y="206" width="8.5" height="44" rx="2.5" fill-opacity="0.65" style="animation-delay:400ms"><title>00:00 93 messages</title></rect>
 <rect class="cell f-acc" x="520.5" y="206" width="8.5" height="44" rx="2.5" fill-opacity="0.87" style="animation-delay:430ms"><title>01:00 128 messages</title></rect>
@@ -69,7 +69,7 @@
 <rect class="cell f-acc" x="688.5" y="206" width="8.5" height="44" rx="2.5" fill-opacity="1.00" style="animation-delay:910ms"><title>17:00 150 messages</title></rect>
 <rect class="cell f-acc" x="699.0" y="206" width="8.5" height="44" rx="2.5" fill-opacity="0.70" style="animation-delay:940ms"><title>18:00 101 messages</title></rect>
 <rect class="cell f-acc" x="709.5" y="206" width="8.5" height="44" rx="2.5" fill-opacity="0.45" style="animation-delay:970ms"><title>19:00 61 messages</title></rect>
-<rect class="cell f-acc" x="720.0" y="206" width="8.5" height="44" rx="2.5" fill-opacity="0.66" style="animation-delay:1000ms"><title>20:00 95 messages</title></rect>
+<rect class="cell f-acc" x="720.0" y="206" width="8.5" height="44" rx="2.5" fill-opacity="0.67" style="animation-delay:1000ms"><title>20:00 97 messages</title></rect>
 <rect class="cell f-acc" x="730.5" y="206" width="8.5" height="44" rx="2.5" fill-opacity="0.40" style="animation-delay:1030ms"><title>21:00 52 messages</title></rect>
 <rect class="cell f-acc" x="741.0" y="206" width="8.5" height="44" rx="2.5" fill-opacity="0.79" style="animation-delay:1060ms"><title>22:00 116 messages</title></rect>
 <rect class="cell f-acc" x="751.5" y="206" width="8.5" height="44" rx="2.5" fill-opacity="0.81" style="animation-delay:1090ms"><title>23:00 119 messages</title></rect>
@@ -78,10 +78,10 @@
 <text x="640.2" y="266" font-size="10" text-anchor="middle" class="f-mut">12</text>
 <text x="703.2" y="266" font-size="10" text-anchor="middle" class="f-mut">18</text>
 <text x="755.8" y="266" font-size="10" text-anchor="middle" class="f-mut">23</text>
-<g class="in" style="animation-delay:1100ms"><text x="510" y="296" font-size="12" class="f-mut">Busiest hour</text><text x="770" y="296" font-size="12" text-anchor="end" class="f-fg">17:00, 6.8% of messages</text><text x="510" y="318" font-size="12" class="f-mut">Active days</text><text x="770" y="318" font-size="12" text-anchor="end" class="f-fg">58 since 2026-04-23</text><text x="510" y="340" font-size="12" class="f-mut">Tool calls / message</text><text x="770" y="340" font-size="12" text-anchor="end" class="f-fg">50.0 (30 d)</text></g>
+<g class="in" style="animation-delay:1100ms"><text x="510" y="296" font-size="12" class="f-mut">Busiest hour</text><text x="770" y="296" font-size="12" text-anchor="end" class="f-fg">17:00, 6.8% of messages</text><text x="510" y="318" font-size="12" class="f-mut">Active days</text><text x="770" y="318" font-size="12" text-anchor="end" class="f-fg">59 since 2026-04-23</text><text x="510" y="340" font-size="12" class="f-mut">Tool calls / message</text><text x="770" y="340" font-size="12" text-anchor="end" class="f-fg">50.0 (30 d)</text></g>
 <g class="in" style="animation-delay:80ms"><rect x="28.0" y="372" width="177.0" height="86" rx="10" class="f-tile s-line"/><text x="42.0" y="393" font-size="11" font-weight="600" letter-spacing=".04em" class="f-mut">PARALLEL SESSIONS</text><text x="42.0" y="425" font-size="26" font-weight="700" class="f-acc">29</text><text x="42.0" y="445" font-size="11" class="f-mut">peak at once, 22.6/day avg</text></g>
 <g class="in" style="animation-delay:140ms"><rect x="217.0" y="372" width="177.0" height="86" rx="10" class="f-tile s-line"/><text x="231.0" y="393" font-size="11" font-weight="600" letter-spacing=".04em" class="f-mut">SUBAGENTS, 30 D</text><text x="231.0" y="425" font-size="26" font-weight="700" class="f-fg">1.4k</text><text x="231.0" y="445" font-size="11" class="f-mut">1.7k all time</text></g>
-<g class="in" style="animation-delay:200ms"><rect x="406.0" y="372" width="177.0" height="86" rx="10" class="f-tile s-line"/><text x="420.0" y="393" font-size="11" font-weight="600" letter-spacing=".04em" class="f-mut">DAY STREAK</text><text x="420.0" y="425" font-size="26" font-weight="700" class="f-fg">19</text><text x="420.0" y="445" font-size="11" class="f-mut">days longest, now 2</text></g>
+<g class="in" style="animation-delay:200ms"><rect x="406.0" y="372" width="177.0" height="86" rx="10" class="f-tile s-line"/><text x="420.0" y="393" font-size="11" font-weight="600" letter-spacing=".04em" class="f-mut">DAY STREAK</text><text x="420.0" y="425" font-size="26" font-weight="700" class="f-fg">19</text><text x="420.0" y="445" font-size="11" class="f-mut">days longest, now 3</text></g>
 <g class="in" style="animation-delay:260ms"><rect x="595.0" y="372" width="177.0" height="86" rx="10" class="f-tile s-line"/><text x="609.0" y="393" font-size="11" font-weight="600" letter-spacing=".04em" class="f-mut">LINES BY AI</text><text x="609.0" y="425" font-size="26" font-weight="700" class="f-fg">797k</text><text x="609.0" y="445" font-size="11" class="f-mut">written by 5 AI tools</text></g>
 <text x="28" y="482" font-size="11" font-weight="600" letter-spacing=".04em" class="f-mut in" style="animation-delay:900ms">MODEL MIX, OUTPUT TOKENS, 30 D</text><text x="772" y="482" font-size="11" text-anchor="end" class="f-mut in" style="animation-delay:900ms">lighter models (Sonnet, Haiku): 26%</text>
 <g class="hbar" style="animation-delay:950ms">

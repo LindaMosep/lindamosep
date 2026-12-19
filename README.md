@@ -12,7 +12,7 @@ I build games, autonomous AI agent pipelines and small SaaS products that actual
 <img src="assets/activity.svg" alt="Activity, last 30 days" width="800"/>
 <img src="assets/languages.svg" alt="Languages" width="800"/>
 <a href="https://lindamosep.github.io/lindamosep/"><!-- tokens:start -->
-<img src="assets/tokens.svg" alt="AI token usage: 31.0B tokens processed in total, 27.8B in the last 30 days" width="800"/>
+<img src="assets/tokens.svg" alt="AI token usage: 31.1B tokens processed in total, 27.8B in the last 30 days" width="800"/>
 <!-- tokens:end --></a>
 <a href="https://lindamosep.github.io/lindamosep/"><img src="assets/ai.svg" alt="How I work with AI: hand-typed messages, hourly rhythm, cache hit rate, tools per message, parallel sessions and model mix (counts only)" width="800"/></a>
 
