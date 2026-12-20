@@ -1,10 +1,10 @@
 {
  "generated": "2026-12-20",
- "commits": 2546,
- "added": 2100493,
- "deleted": 81072,
- "net": 2019421,
- "repos_scanned": 104,
+ "commits": 2623,
+ "added": 2122488,
+ "deleted": 84362,
+ "net": 2038126,
+ "repos_scanned": 132,
  "skipped_bulk_commits": 0,
  "other_authors_commits": 0,
  "active_days": 80,
@@ -12,18 +12,18 @@
  "first": "2021-03-28",
  "last": "2026-12-20",
  "ai_written": {
-  "total": 796749,
+  "total": 862081,
   "by_source": {
-   "Claude": 695318,
-   "Antigravity": 50749,
+   "Claude": 752909,
+   "Antigravity": 58490,
    "OpenCode": 46356,
    "Gemini": 3116,
    "Codex": 1210
   }
  },
  "last30": {
-  "commits": 2392,
-  "added": 655134
+  "commits": 2393,
+  "added": 655151
  },
  "by_month": {
   "2021-03": 5,
@@ -43,7 +43,7 @@
   "2026-09": 102523,
   "2026-10": 1,
   "2026-11": 267515,
-  "2026-12": 387702
+  "2026-12": 409697
  },
  "daily": {
   "2026-11-20": [
@@ -137,8 +137,8 @@
    15883
   ],
   "2026-12-08": [
-   48,
-   10988,
+   49,
+   11005,
    2992
   ],
   "2026-12-09": [
