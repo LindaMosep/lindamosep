@@ -92,7 +92,7 @@ footer a{color:var(--fg)}
   <header>
     <div>
       <h1>How I work <span>with AI</span></h1>
-      <p class="sub">Every model and tool I run, counted from my own logs and refreshed daily. Numbers only: no prompts, no projects, no code.</p>
+      <p class="sub">Every model and tool I run, counted from my own logs and refreshed every 5 minutes. Numbers only: no prompts, no projects, no code.</p>
     </div>
     <div class="live" id="live"><i></i><span>loading</span></div>
   </header>
@@ -106,6 +106,7 @@ footer a{color:var(--fg)}
 <script>
 (() => {
 const RAW = "https://raw.githubusercontent.com/LindaMosep/LindaMosep/main/data/";
+const LIVE = "https://raw.githubusercontent.com/LindaMosep/lindamosep/live/";  // refreshed every 5 minutes
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const SRC = [["Claude","var(--acc)"],["OpenCode","var(--a2)"],["Antigravity","var(--a6)"],["Codex","var(--a3)"],["Gemini","var(--a4)"],["Evren","var(--a5)"]];
 const $ = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstChild; };
@@ -303,11 +304,21 @@ function render(ai, tk, code) {
   setTimeout(() => [...app.children].forEach(reveal), 2500);   // never leave a card hidden if the observer does not fire
 }
 
-const get = f => fetch(RAW + f, {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
-Promise.all([get("ai.json"), get("tokens.json"), get("code.json").catch(() => null)])
-  .then(([ai, tk, code]) => render(ai, tk, code))
-  .catch(() => { document.getElementById("app").innerHTML = '<p class="err c12">Could not load the data right now. Try again in a minute.</p>';
+const grab = (u) => fetch(u, {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+const get = f => grab(LIVE + f).catch(() => grab(RAW + f));   // live branch first, main as fallback
+let last = "";
+const load = () => Promise.all([get("ai.json"), get("tokens.json"), get("code.json").catch(() => null)])
+  .then(([ai, tk, code]) => {
+    const key = JSON.stringify([ai, tk, code]);
+    if (key !== last) {
+      last = key; render(ai, tk, code);   // render() reveals the cards itself (observer + 2.5 s fallback)
+    }
+    const t = new Date().toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"});
+    document.querySelector("#live span").textContent = `live, checked ${t}`;
+  });
+load().catch(() => { document.getElementById("app").innerHTML = '<p class="err c12">Could not load the data right now. Try again in a minute.</p>';
     document.querySelector("#live span").textContent = "offline"; document.querySelector("#live i").style.animation = "none"; });
+setInterval(() => { if (!document.hidden && last) load().catch(() => {}); }, 5 * 60 * 1000);
 })();
 </script>
 </body>
