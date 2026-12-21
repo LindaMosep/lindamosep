@@ -1,10 +1,10 @@
 {
  "generated": "2026-12-22",
- "commits": 3269,
- "added": 2295247,
- "deleted": 107121,
- "net": 2188126,
- "repos_scanned": 141,
+ "commits": 3278,
+ "added": 2349444,
+ "deleted": 128659,
+ "net": 2220785,
+ "repos_scanned": 144,
  "skipped_bulk_commits": 0,
  "other_authors_commits": 0,
  "active_days": 82,
@@ -43,7 +43,7 @@
   "2026-09": 102523,
   "2026-10": 1,
   "2026-11": 267515,
-  "2026-12": 582456
+  "2026-12": 636653
  },
  "daily": {
   "2026-11-22": [
