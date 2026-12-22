@@ -2,7 +2,7 @@
 // The `live` branch holds live.json and the same file as n/<unix time / 30>.json. GitHub's CDN keeps any file for
 // 300 s and ignores query strings, so the page asks for the name of the current half minute, which it has not cached yet.
 const Live = (() => {
-  const RAW = "https://raw.githubusercontent.com/LindaMosep/lindamosep/live/", STEP = 30, SHIFT = 12, OLD = 600;   // counts reach GitHub about 9 s after each minute: ask just after that
+  const RAW = "https://raw.githubusercontent.com/LindaMosep/lindamosep/live/", STEP = 30, SHIFT = 20, OLD = 600;   // counts reach GitHub 7 to 15 s after each minute: ask just after that
   const subs = new Set(); let data = null, failed = false, timer = 0, busy = false;
   const TEXT = {
     wait: ["reading the counters", "sayaçlar okunuyor", "Zähler werden gelesen", "leyendo los contadores", "lecture des compteurs"],

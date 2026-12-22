@@ -9,7 +9,7 @@
 <p align="center">
 <a href="https://lindamosep.github.io/lindamosep/?lang=de"><picture><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/de/hero-narrow.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/de/hero.svg" alt="Linda Mosep: Spiele, Bots, Apps und KI-Agenten. Erster Commit am 28. Mär 2021. Das Haar der Figur besteht aus 24 Stäben, einem pro Stunde des Tages." width="820"></picture></a>
 <a href="https://lindamosep.github.io/lindamosep/?lang=de#clock"><picture><source media="(max-width: 920px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-de-light-narrow.svg"><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-de-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-de-light.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-de-dark.svg" alt="Laufender Zähler: Zeit seit dem ersten Commit (28. März 2021) und seit Eröffnung des GitHub-Kontos, dazu Token, Codezeilen, Repositories und Aufträge." width="820"></picture></a>
-<br><sub>Das Bild oben wird alle 5 bis 10 Minuten neu gezeichnet, GitHub zeigt es eventuell 5 Minuten länger. <a href="https://lindamosep.github.io/lindamosep/numbers.html?lang=de">Etwa jede Minute gemessene Zähler mit Zoom</a></sub>
+<br><sub>Das Bild oben wird etwa alle 10 Minuten neu gezeichnet, GitHub zeigt es eventuell 5 Minuten länger. <a href="https://lindamosep.github.io/lindamosep/numbers.html?lang=de">Etwa jede Minute gemessene Zähler mit Zoom</a></sub>
 </p>
 
 <p align="center">
