@@ -24,7 +24,7 @@ const Live = (() => {
     try {
       const d = await grab(`n/${Math.floor((Date.now() / 1000 - SHIFT) / STEP)}.json`).catch(() => grab("live.json", {cache: "no-cache"}));
       failed = false; if (!on && (!data || d.at > data.at)) data = d;
-    } catch { failed = true; }
+    } catch { failed = !on; }
     busy = false; tell();
   }
   function open() { clearTimeout(again); if (es || document.hidden) return;
