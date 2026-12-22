@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Token usage collector: local senders stream rows into a UNIX socket, browsers read totals over Server-Sent Events.
 
-  collect.py --dir DATA --sock PATH --port 8791 [--extra live.json] [--publish DIR] [--origin URL]
+  collect.py --dir DATA --sock PATH --port 8947 [--extra live.json] [--publish DIR] [--origin URL]
 
 Every row has a unique key, so sending it again changes nothing."""
 import argparse, asyncio, datetime, json, os, re, shutil, signal, sqlite3, sys, time
@@ -507,7 +507,7 @@ def arguments(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("--dir", required=True)
     p.add_argument("--sock", required=True)
-    p.add_argument("--port", type=int, default=8791)
+    p.add_argument("--port", type=int, default=8947)
     p.add_argument("--extra")
     p.add_argument("--publish")
     p.add_argument("--cards", help="checkout of this repository: also serve the README counter pictures")

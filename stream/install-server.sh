@@ -3,13 +3,14 @@
 # Installs the collector under its own user, the reader of the server's own logs, the minute copy and the public read-only
 # address. Running it again updates the code. Remove everything again with: stream/install-server.sh --remove
 set -euo pipefail
-B=/opt/token-stream; U=/etc/systemd/system; N=/etc/nginx; SELF=$(cd "$(dirname "$0")/.." && pwd)
+B=/opt/token-stream; PORT=8947; U=/etc/systemd/system; N=/etc/nginx; SELF=$(cd "$(dirname "$0")/.." && pwd)
 if [ "${1:-}" = --remove ]; then
   systemctl disable --now token-stream.service token-stream-logs.service token-stream-copy.timer 2>/dev/null || true
   rm -f $U/token-stream*.service $U/token-stream-copy.timer $N/sites-enabled/token-stream $N/conf.d/token-stream.conf /usr/local/bin/token-stream
   systemctl daemon-reload; nginx -t && systemctl reload nginx; echo "removed, the data stays in $B/data"; exit 0
 fi
 HOST="$1"; [[ "$HOST" =~ ^[a-z0-9-]+(\.[a-z0-9-]+)+$ ]] || { echo "bad host name"; exit 2; }
+systemctl is-active -q token-stream || ! ss -ltn | grep -q "127.0.0.1:$PORT " || { echo "port $PORT is taken"; exit 2; }
 id tokstream >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/sbin/nologin tokstream
 install -d -m 755 $B $B/in; install -d -o tokstream -g tokstream -m 755 $B/out; install -d -o tokstream -g tokstream -m 700 $B/data; install -d -m 700 $B/logs
 rm -rf $B/code.new; mkdir $B/code.new; cp -r "$SELF/stream" "$SELF/scripts" "$SELF/data" "$SELF/assets" $B/code.new/ ; git -C "$SELF" rev-parse HEAD > $B/code.new/VERSION
@@ -22,7 +23,7 @@ After=network.target
 [Service]
 User=tokstream
 RuntimeDirectory=token-stream
-ExecStart=/usr/bin/python3 -B $B/code/stream/collect.py --dir $B/data --sock /run/token-stream/collect.sock --port 8791 --extra $B/in/live.json --publish $B/out --cards $B/code --facts $B/in/sayac.json
+ExecStart=/usr/bin/python3 -B $B/code/stream/collect.py --dir $B/data --sock /run/token-stream/collect.sock --port $PORT --extra $B/in/live.json --publish $B/out --cards $B/code --facts $B/in/sayac.json
 Restart=always
 RestartSec=2
 MemoryMax=500M
@@ -105,9 +106,9 @@ cat <<'X'
     proxy_http_version 1.1; proxy_set_header Connection ""; proxy_connect_timeout 3s;
     add_header X-Content-Type-Options nosniff always; add_header Referrer-Policy no-referrer always;
     limit_req_status 429; limit_conn_status 429;
-    location = /stream { limit_req zone=token_req burst=10 nodelay; limit_conn token_conn 12; gzip off; proxy_buffering off; proxy_read_timeout 60s; send_timeout 30s; proxy_pass http://127.0.0.1:8791; }
-    location = /now.json { limit_req zone=token_req burst=10 nodelay; proxy_pass http://127.0.0.1:8791; }
-    location ~ ^/sayac-(en|tr|de|es|fr)-(dark|light)(-narrow)?\.svg$ { limit_req zone=token_pic burst=60 nodelay; add_header Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:" always; add_header X-Content-Type-Options nosniff always; gzip on; gzip_proxied any; gzip_types image/svg+xml; proxy_pass http://127.0.0.1:8791; }
+    location = /stream { limit_req zone=token_req burst=10 nodelay; limit_conn token_conn 12; gzip off; proxy_buffering off; proxy_read_timeout 60s; send_timeout 30s; proxy_pass http://127.0.0.1:8947; }
+    location = /now.json { limit_req zone=token_req burst=10 nodelay; proxy_pass http://127.0.0.1:8947; }
+    location ~ ^/sayac-(en|tr|de|es|fr)-(dark|light)(-narrow)?\.svg$ { limit_req zone=token_pic burst=60 nodelay; add_header Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:" always; add_header X-Content-Type-Options nosniff always; gzip on; gzip_proxied any; gzip_types image/svg+xml; proxy_pass http://127.0.0.1:8947; }
     location / { return 404; }
 }
 X
