@@ -8,18 +8,18 @@
  "languages": [
   {
    "name": "C#",
-   "pct": 34.5,
+   "pct": 34.4,
    "lines": 584900
   },
   {
    "name": "TypeScript",
-   "pct": 33.3,
+   "pct": 33.2,
    "lines": 565100
   },
   {
    "name": "JavaScript",
-   "pct": 20.0,
-   "lines": 338800
+   "pct": 20.1,
+   "lines": 342300
   },
   {
    "name": "HTML",
@@ -27,14 +27,14 @@
    "lines": 58100
   },
   {
+   "name": "Python",
+   "pct": 3.1,
+   "lines": 53300
+  },
+  {
    "name": "CSS",
    "pct": 3.1,
    "lines": 52700
-  },
-  {
-   "name": "Python",
-   "pct": 3.0,
-   "lines": 51200
   },
   {
    "name": "Rust",
