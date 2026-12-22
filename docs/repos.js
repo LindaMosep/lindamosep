@@ -17,7 +17,8 @@ const Repos = (() => {
   let root, L = 0, lang = "en", data = null, bad = false, q = "", show = "all", pl = "", kind = "";
   const w = (k, o = {}) => (W[k][L]).replace(/\{(\w+)\}/g, (_, x) => o[x]);
   const month = (s) => new Date(s.slice(0, 7) + "-01T00:00:00Z").toLocaleDateString(lang, {month: "short", year: "numeric", timeZone: "UTC"});
-  const good = (d) => d && Array.isArray(d.repos) && d.repos.length ? d : Promise.reject("shape");
+  const good = (d) => { if (!d || !Array.isArray(d.repos) || !d.repos.length) return Promise.reject("shape");
+    d.repos.forEach(r => { if (r.private) { delete r.name; delete r.url; } }); return d; };      // repo_list.py never writes them, this is the second lock
   const grab = (u) => fetch(u).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(good);
   const title = (r) => r.name ?? W.kind[r.kind]?.[L] ?? w("kindl");
   const hit = (r) => (show == "all" || (show == "private" ? r.private : show == "forks" ? r.fork : !r.private)) && (!pl || r.lang == pl) && (!kind || r.kind == kind) &&
