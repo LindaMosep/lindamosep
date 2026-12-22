@@ -6,6 +6,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Linda Mosep builds games, bots, apps and AI agents. The story, the work and the technologies, in 3D, in five languages.">
 <meta name="theme-color" content="#ff4a1c">
+<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="film/turn-0.webp" as="image" type="image/webp">
+<link rel="preload" href="now.json" as="fetch" crossorigin><link rel="preload" href="film/index.json" as="fetch" crossorigin>
 <style>
 @font-face{font-family:Anton;src:url(fonts/anton-latin-ext-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -44,6 +47,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .spin{position:absolute;left:50%;bottom:118px;height:calc(100% - 150px);aspect-ratio:1;transform:translateX(-50%);cursor:grab;touch-action:pan-y;user-select:none}
 .spin:active{cursor:grabbing}
 .spin canvas{height:100%;width:100%}
+.spin canvas{background:url(film/turn-0.webp) center/100% 100% no-repeat}.spin.go canvas{background:none}
 .hint{position:absolute;left:50%;bottom:140px;transform:translateX(-50%);background:var(--lime);color:var(--ink);font-weight:700;font-size:16px;padding:8px 14px;white-space:nowrap;transition:opacity .4s;pointer-events:none}
 .hint.off{opacity:0}
 .foot{grid-row:2;position:relative;background:var(--ink);padding:20px var(--pad) 22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;min-height:134px}
@@ -110,6 +114,19 @@ section.wide{padding:clamp(88px,12vw,190px) var(--pad)}
 .row[data-s=live] em{background:var(--lime)}.row[data-s=open] em{background:var(--hot)}
 @media(max-width:820px){.row{grid-template-columns:1fr auto}.row p{grid-column:1/-1;grid-row:2}}
 
+/* ---- repositories */
+.repos{min-height:100vh}
+.rbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:clamp(28px,3.4vw,52px)}
+.rbar input,.rbar select{font:inherit;color:inherit;background:var(--ink);border:2px solid var(--line);min-height:52px;padding:0 14px;border-radius:0}.rbar input{flex:1 1 300px}.rbar select{flex:0 1 auto;max-width:100%}.rbar input::placeholder{color:var(--mut);opacity:1}
+.rseg{display:flex;flex-wrap:wrap;border:2px solid var(--line)}.rseg button{min-height:48px;padding:0 14px;font-weight:700;color:var(--mut)}.rseg [aria-pressed=true]{background:var(--bone);color:var(--ink)}
+.rcount{color:var(--mut);flex:1 0 100%}
+.rlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,64px);margin-top:10px}
+.repo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;padding:14px 0;border-top:2px solid var(--line);text-decoration:none;content-visibility:auto;contain-intrinsic-size:auto 84px}
+.repo b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(21px,1.9vw,30px);line-height:1.35;overflow-wrap:anywhere}.repo .rmeta{color:var(--mut);font-size:16px;grid-row:2;grid-column:1/-1}div.repo b{color:var(--mut)}
+a.repo:hover b{color:var(--hot)}.rtags{display:flex;gap:6px}.rtags em{font-style:normal;font-weight:700;font-size:14px;padding:1px 9px;background:var(--line)}.rtags .o{background:var(--lime);color:var(--ink)}.rtags .f{background:var(--mut);color:var(--ink)}
+@media(max-width:820px){.rlist{grid-template-columns:minmax(0,1fr)}.rbar input,.rbar select,.rseg{flex:1 1 100%}.rseg button{flex:1 1 auto;padding:0 8px}}
+.fresh{display:flex;gap:10px;align-items:baseline;color:var(--mut);margin-top:22px}.fresh::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--mut)}.fresh[data-s=now]::before{background:var(--hot)}.fresh[data-s=old]{color:var(--lime);font-weight:700}
+
 /* ---- keyboard */
 .skills{background:var(--bone);color:var(--ink);overflow:hidden}
 .kb{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,70px);align-items:center;margin-top:clamp(30px,4vw,60px)}
@@ -165,21 +182,23 @@ footer{padding:26px var(--pad) 40px;color:var(--mut)}
   <div class="foot"><div class="roll d" id="roll"><div></div></div><p><span id="since"></span><b id="ago"></b><span id="hair"></span></p></div>
 </section>
 <section class="wide clock" id="clock"><h2 id="t-clock"></h2><div class="two" id="clocks"></div>
-  <dl class="four" id="cnums"></dl><p class="lead" id="estimate"></p><p class="lead" id="csource"></p></section>
+  <dl class="four" id="cnums"></dl><p class="fresh" data-live></p><p class="lead" id="csource"></p></section>
 <section class="story" id="story"><div class="pin">
   <div class="film"><canvas id="fa"></canvas><div class="blade" id="blade"></div><canvas id="fb"></canvas></div>
   <div class="say"><div class="words" id="words" aria-live="polite"><h2></h2><p></p></div><div class="tabs" id="tabs"></div></div>
 </div></section>
 <section class="wide" id="work"><h2 id="t-work"></h2><div class="shows" id="shows"></div>
   <div class="more"><h2 id="t-more"></h2><div id="list" style="margin-top:28px"></div></div></section>
+<section class="wide repos" id="repos"><h2 id="t-repos"></h2><p class="lead" id="reposnote"></p><div id="repolist"></div></section>
 <section class="wide skills" id="skills"><h2 id="t-skills"></h2>
   <div class="kb"><div><div class="gs" id="gs" role="group"></div><p class="about" id="about" aria-live="polite"></p></div><div class="desk"><div class="board" id="board"></div></div></div></section>
-<section class="wide nums" id="numbers"><h2 id="t-nums"></h2><dl id="dl"></dl><p class="lead" id="numnote"></p><a class="go" id="all" href="numbers.html"></a></section>
+<section class="wide nums" id="numbers"><h2 id="t-nums"></h2><dl id="dl"></dl><p class="fresh" data-live></p><p class="lead" id="numnote"></p><a class="go" id="all" href="numbers.html"></a></section>
 <section class="pair" id="writer"><canvas id="meet"></canvas><div class="txt"><h2 id="t-writer"></h2><div><p id="writertext"></p><div class="door" id="door"></div></div></div></section>
 <section class="wide hire" id="hire"><h2 id="t-hire"></h2><p id="hiretext"></p><a class="go" id="hirego" href="https://www.fiverr.com/lindamosep"></a></section>
 </main>
 <footer><a id="back" href="https://github.com/LindaMosep"></a></footer>
 <script src="text.js"></script>
+<script src="live.js"></script>
 <script>
 (async () => {
 const $ = (i) => document.getElementById(i), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -210,8 +229,12 @@ const watch = new IntersectionObserver(es => es.forEach(e => { const f = e.targe
 const lazy = (cv, name) => { const f = new Film(cv); f.want = name; cv._film = f; const m = FILM[name]; cv.width = m.w; cv.height = m.h; watch.observe(cv); return f; };
 
 /* ---- hero: a turntable you can grab */
-const spin = $("spin"), turn = new Film(spin.querySelector("canvas"), "turn"); let ang = 0, vel = still ? 0 : .24, grab = null, touched = false;
-const IDLE = .24, FT = FILM.turn.n;
+const spin = $("spin"), turn = new Film(spin.querySelector("canvas")); let ang = 0, vel = still ? 0 : .24, grab = null, touched = false;
+const IDLE = .24, FT = FILM.turn.n, TURN = matchMedia("(max-width:820px)").matches ? "turn-s" : "turn"; turn.cv.width = FILM[TURN].w; turn.cv.height = FILM[TURN].h;
+// the first frame is a 1-frame picture; the whole turn (the heaviest file here) comes after the page is up, or on the first touch
+let asked = false; const wake = () => { if (asked) return; asked = true; Film.sheet(TURN).decode().then(() => { turn.use(TURN); turn.draw(ang); spin.classList.add("go"); }).catch(() => { asked = false; }); };
+const later = () => { if (!navigator.connection?.saveData && !still) (window.requestIdleCallback ?? setTimeout)(wake); };
+if (document.readyState == "complete") setTimeout(later, 600); else addEventListener("load", () => setTimeout(later, 600)); for (const k of ["pointerdown", "keydown"]) spin.addEventListener(k, wake);
 const seen = () => { if (!touched) { touched = true; $("hint").classList.add("off"); } };
 spin.addEventListener("pointerdown", e => { grab = {x: e.clientX, a: ang, t: e.timeStamp}; vel = 0; spin.setPointerCapture(e.pointerId); });
 spin.addEventListener("pointermove", e => { if (!grab) return; const d = (e.clientX - grab.x) / spin.clientWidth; const a = grab.a + d * FT * .8; vel = clamp((a - ang) / Math.max(8, e.timeStamp - grab.t) * 16, -3, 3); grab.t = e.timeStamp; ang = a; if (Math.abs(d) > .02) seen(); });
@@ -259,8 +282,8 @@ NK.forEach(() => { const d = el("div"); d.append(el("dt"), el("dd")); $("dl").ap
 const roll = $("roll").firstElementChild; let ri = 0;
 if (!still) setInterval(() => { if (document.hidden) return; ri++; roll.style.transition = ""; roll.style.transform = `translateY(${-ri * 1.28}em)`; if (ri == TEXT.kinds[L].length) setTimeout(() => { ri = 0; roll.style.transition = "none"; roll.style.transform = ""; }, 520); }, 2400);
 
-/* ---- the clock: real elapsed time; the token estimate comes only from the last two measurements */
-let MEASURED = NOW;
+/* ---- the clock: real elapsed time, and the counts as they were last measured */
+let MEASURED = {...NOW, lines: NOW.added};
 const addMonths = (d, m) => { const x = new Date(d); x.setUTCDate(1); x.setUTCMonth(x.getUTCMonth() + m); x.setUTCDate(Math.min(d.getUTCDate(), new Date(Date.UTC(x.getUTCFullYear(), x.getUTCMonth() + 1, 0)).getUTCDate())); return x; };
 function elapsed(iso, now) { const s = new Date(iso); let m = (now.getUTCFullYear() - s.getUTCFullYear()) * 12 + now.getUTCMonth() - s.getUTCMonth(); if (addMonths(s, m) > now) m--;
   const rest = Math.floor((now - addMonths(s, m)) / 1000), all = Math.floor((now - s) / 1000);
@@ -273,34 +296,38 @@ function tick() { const now = new Date();
     h.textContent = t(TEXT[BOXES[i]]) + " · " + date(iso.slice(0, 10)); ymd.textContent = (TEXT.ymd[L]).replace(/\{([YMD])\}/g, (_, k) => e[k]); hms.textContent = two(e.h) + ":" + two(e.m) + ":" + two(e.s);
     [Math.floor(e.all / 3600), Math.floor(e.all / 60), e.all].forEach((v, j) => { tot.children[j].children[0].textContent = nf(v); tot.children[j].children[1].textContent = TEXT.units[L][j]; });
     if (!i) $("ago").textContent = ymd.textContent + " " + hms.textContent; });
-  const k = MEASURED.marks ?? [], [a, b] = k.length > 1 ? k.slice(-2) : [];
-  const ahead = a && b[0] > a[0] && b[1] > a[1] ? Math.min(1800, Math.max(0, now / 1000 - b[0])) : 0;
-  $("estimate").textContent = ahead ? TEXT.estimate[L].replace("{est}", nf(Math.round(b[1] + (b[1] - a[1]) / (b[0] - a[0]) * ahead))) : ""; }
+  fresh(); }
+function fresh() { const x = Live.line(L, LANGS[L]); document.querySelectorAll("[data-live]").forEach(e => { e.dataset.s = x.state; if (e.textContent != x.text) e.textContent = x.text; }); }
 function counts() { KINDS.forEach((k, j) => { const d = $("cnums").children[j]; d.children[0].textContent = t(TEXT.cnum[k]);
-  const v = MEASURED[k] ?? (k == "lines" ? NOW.added : NOW[k]); d.children[1].textContent = typeof v == "number" ? big(v) : v; }); }
-fetch("https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac.json").then(r => r.ok ? r.json() : null).then(j => { if (j) { MEASURED = j; counts(); tick(); } }).catch(() => {});
+  const v = MEASURED[k] ?? (k == "lines" ? NOW.added : NOW[k]); d.children[1].textContent = typeof v == "number" ? k == "tokens" ? nf(v) : big(v) : v; });
+  NK.forEach((k, j) => $("dl").children[j].children[1].textContent = big(MEASURED[k] ?? NOW[k])); }
+Live.on(d => { if (d) { const {tokens, msgs, tools, commits} = d.total; MEASURED = {...MEASURED, tokens, msgs, tools, ...(commits ? {commits} : {})}; } counts(); tick(); });
 if (!still) setInterval(() => { if (!document.hidden) tick(); }, 1000);
 
 /* ---- language */
 function speakAll(i) { L = i; document.documentElement.lang = LANGS[i]; document.title = t(TEXT.title);
-  ["drag:hint", "since:since", "hair:hair", "work:t-work", "more:t-more", "skills:t-skills", "clock:t-clock", "csource:csource", "nums:t-nums", "numnote:numnote", "all:all", "writertext:writertext", "hire:t-hire", "hiretext:hiretext", "hirego:hirego", "back:back"].forEach(p => { const [k, id] = p.split(":"); $(id).textContent = t(TEXT[k]); });
+  ["drag:hint", "since:since", "hair:hair", "work:t-work", "more:t-more", "repos:t-repos", "reposnote:reposnote", "skills:t-skills", "clock:t-clock", "csource:csource", "nums:t-nums", "numnote:numnote", "all:all", "writertext:writertext", "hire:t-hire", "hiretext:hiretext", "hirego:hirego", "back:back"].forEach(p => { const [k, id] = p.split(":"); $(id).textContent = t(TEXT[k]); });
   spin.setAttribute("aria-label", t(TEXT.drag));
-  $("nav").replaceChildren(...["story", "work", "skills", "writer"].map((id, j) => { const a = el("a", "", TEXT.nav[L][j]); a.href = "#" + id; return a; }));
+  $("nav").replaceChildren(...["story", "work", "repos", "skills", "writer"].map((id, j) => { const a = el("a", "", TEXT.nav[L][j]); a.href = "#" + id; return a; }));
   ri = 0; roll.style.transition = "none"; roll.style.transform = ""; const w = TEXT.kinds[L]; roll.replaceChildren(...[...w, w[0]].map(x => el("span", "", x)));
   words.children[0].textContent = t(A[Math.max(0, act)].head); words.children[1].textContent = t(A[Math.max(0, act)].text);
   A.forEach((a, j) => { tabs.children[j].firstChild.textContent = t(a.tab); tabs.children[j].setAttribute("aria-label", t(a.tab)); });
   TEXT.shows.forEach((s, j) => { const p = $("shows").children[j].lastChild; p.children[0].textContent = t(s.text); p.children[1].textContent = t(TEXT.open); });
   TEXT.list.forEach((s, j) => { const r = $("list").children[j]; r.children[0].textContent = t(s.name); r.children[1].textContent = t(s.text); r.children[2].textContent = t(TEXT.status[s.status]); });
   TEXT.groups.forEach((g, j) => $("gs").children[j].textContent = t(g.title)); $("about").textContent = t(TEXT.groups[group].text);
-  NK.forEach((k, j) => { const d = $("dl").children[j]; d.children[0].textContent = t(TEXT.num[k]); d.children[1].textContent = big(NOW[k]); });
+  NK.forEach((k, j) => { const d = $("dl").children[j]; d.children[0].textContent = t(TEXT.num[k]);  });
   $("t-writer").replaceChildren(...TEXT.writer[L].map(x => el("span", "", x)));
   if (NOW.writer) { const a = el("a", "go", t(TEXT.writeropen)); a.href = NOW.writer; $("door").replaceChildren(a); } else $("door").textContent = t(TEXT.writersoon);
-  counts(); tick();
+  counts(); tick(); window.Repos?.speak(i, LANGS[i]);
   [...$("lang").children].forEach((b, j) => b.setAttribute("aria-pressed", j == i)); }
 LANGS.forEach((l, i) => { const b = el("button", "", l.toUpperCase()); b.type = "button"; b.lang = l; b.onclick = () => { try { localStorage.setItem("lang", l); } catch {} speakAll(i); scrub(); }; $("lang").append(b); });
 let want = new URLSearchParams(location.search).get("lang"); try { want ??= localStorage.getItem("lang"); } catch {}
 want = [want, ...(navigator.languages || [])].filter(Boolean).map(x => x.slice(0, 2).toLowerCase()).find(x => LANGS.includes(x)) || "en";
 speakAll(LANGS.indexOf(want)); pick(0); scrub();
+
+/* ---- repositories: script and list arrive when the section is near */
+let asking = false; const near2 = new IntersectionObserver(e => { if (!e[0].isIntersecting || asking) return; asking = true; near2.disconnect(); const x = document.createElement("script"); x.src = "repos.js"; x.onload = () => { window.Repos = Repos; Repos.speak(L, LANGS[L]); Repos.mount($("repolist")).then(() => { if (location.hash == "#repos") $("repos").scrollIntoView(); }); }; x.onerror = () => { asking = false; near2.observe($("repos")); }; document.body.append(x); }, {rootMargin: "80% 0%"}); near2.observe($("repos"));
+if (location.hash.length > 1) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
 
 /* ---- one clock for everything */
 let last = 0, acc = 0;

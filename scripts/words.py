@@ -111,6 +111,8 @@ WORDS = {
 "Letter height is each language's share of the code in my repositories. Lines are estimated from bytes.": (
  "Die Buchstabenhöhe zeigt den Anteil jeder Sprache am Code meiner Repositories. Zeilen sind aus Bytes geschätzt.", "La altura de las letras es la cuota de cada lenguaje en el código de mis repositorios. Las líneas se estiman a partir de los bytes.", "La hauteur des lettres est la part de chaque langage dans le code de mes dépôts. Les lignes sont estimées à partir des octets."),
 # project index
+"repositories": ("Repositories", "repositorios", "dépôts"), "EVERY REPOSITORY": ("ALLE REPOSITORIES", "TODOS LOS REPOSITORIOS", "TOUS LES DÉPÔTS"), "Search and filter the whole list": ("Die ganze Liste durchsuchen und filtern", "Busca y filtra en la lista completa", "Chercher et filtrer dans toute la liste"),
+"public": ("öffentlich", "públicos", "publics"), "private": ("privat", "privados", "privés"), "forks": ("Forks", "forks", "forks"), "other": ("andere", "otros", "autres"),
 "live": ("live", "en línea", "en ligne"), "beta": ("Beta", "beta", "bêta"), "in development": ("in Arbeit", "en desarrollo", "en développement"), "open source": ("Open Source", "código abierto", "open source"),
 "More systems: ": ("Weitere Systeme: ", "Más sistemas: ", "D'autres systèmes\u00a0: "), "MORE SYSTEMS": ("WEITERE SYSTEME", "MÁS SISTEMAS", "D'AUTRES SYSTÈMES"),
 "Fryway Tycoon": ("Fryway Tycoon",) * 3, "Lintech OS": ("Lintech OS",) * 3, "Chaoly": ("Chaoly",) * 3, "relaymsg": ("relaymsg",) * 3, "Seyir / Akis": ("Seyir / Akis",) * 3,

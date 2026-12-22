@@ -18,12 +18,16 @@ jobs:
           python-version: "3.12"
       - name: Take the newest counts from the live branch
         run: |
-          # ai.json, tokens.json and code.json are pushed there by the PC (numbers only)
+          # pushed there every few minutes by the machines that count (numbers only)
           if git fetch -q --depth 1 origin live; then
             for f in ai tokens code; do
               git show "FETCH_HEAD:$f.json" > "$RUNNER_TEMP/$f.json" && python3 -m json.tool "$RUNNER_TEMP/$f.json" > /dev/null \
                 && cp "$RUNNER_TEMP/$f.json" "data/$f.json" || echo "$f.json not refreshed, keeping the last one"
             done
+            # the public repository list (scripts/repo_list.py), already without private names
+            git show "FETCH_HEAD:projects.json" > "$RUNNER_TEMP/projects.json" \
+              && python3 -c "import json,sys;d=json.load(open(sys.argv[1]));assert len(d['repos'])==d['all']>0 and not any(r.get('private') and r.get('name') for r in d['repos'])" "$RUNNER_TEMP/projects.json" \
+              && cp "$RUNNER_TEMP/projects.json" docs/projects.json || echo "projects.json not refreshed, keeping the last one"
           fi
       - name: Count repositories and languages
         env:
@@ -55,5 +59,5 @@ jobs:
         run: |
           git config user.name "stats-bot"
           git config user.email "stats-bot@users.noreply.github.com"
-          git add assets data docs/now.json README.md README.tr.md README.de.md README.es.md README.fr.md
+          git add assets data docs/now.json docs/projects.json README.md README.tr.md README.de.md README.es.md README.fr.md
           git diff --cached --quiet || { git commit -qm "Redraw posters"; git pull -q --rebase; git push; }

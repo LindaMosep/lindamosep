@@ -21,6 +21,8 @@ THOUSAND = dict(en=",", tr=".", de=".", es=".", fr="\u00a0")
 SIZES = dict(tr=(" Mr", " Mn", " Bin"), de=(" Mrd.", " Mio.", " Tsd."), es=(None, " M", " mil"), fr=(" Md", " M", " k"))
 
 
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 def mon(i):
     return MONTHS[studio.LANG][i - 1]
 
@@ -56,6 +58,7 @@ def load(folder):
          for k in ("ai", "tokens", "code", "github", "fiverr", "projects", "skills", "links")}
     ai, tk, code = J["ai"], J["tokens"], J["code"]
     F = dict(J=J)
+    F["repos"] = json.load(open(os.path.join(HERE, "docs", "projects.json"), encoding="utf-8"))   # from repo_list.py
     tot = ai["total"]
     F["hours"] = ai["hours30"]
     F["peak_hour"] = max(range(24), key=lambda h: ai["hours30"][h])

@@ -368,6 +368,54 @@ def index(F, th, nw):
     return P
 
 
+# ------------------------------------------------------------------ every repository
+def repos(F, th, nw):
+    R = F["repos"]
+    langs = {}
+    for r in R["repos"]:
+        langs[r["lang"] or ""] = langs.get(r["lang"] or "", 0) + 1
+    top = sorted(((k, v) for k, v in langs.items() if k), key=lambda x: -x[1])[:5]
+    top.append((T("other", "diğer"), len(R["repos"]) - sum(v for _, v in top)))
+    parts = [(R["public"], T("public", "açık")), (R["private"], T("private", "özel")), (R["forks"], T("forks", "fork"))]
+    head, tail = T("EVERY REPOSITORY", "BÜTÜN DEPOLAR"), T("Search and filter the whole list", "Listenin tamamında ara, süz")
+    m = 44 if nw else 56
+    P = Poster(600 if nw else 1200, 100, th, f'{R["all"]} ' + T("repositories", "depo") + ": " + ", ".join(f"{v} {k}" for v, k in parts) + ". " + tail)
+    big = 190 if nw else 210
+    y = m + P.cap(big)
+    num_w = P.width(str(R["all"]), big, "d")
+    P.add(P.text(str(R["all"]), m, y, big, "d", th["hot"]))
+    if nw:
+        x, wd, yy = m, P.w - 2 * m, y + 62 + stage.head_pad(head)[0]
+    else:
+        x, wd = m + num_w + 48, P.w - 2 * m - num_w - 48
+        yy = m + stage.head_pad(head)[0] + 58
+    hs = min(68, P.fit(head, wd))
+    P.add(P.text(head, x, yy, hs, "d"))
+    yy += 42 + stage.head_pad(head)[1]
+    line = "  ·  ".join(f"{v} {k}" for v, k in parts)
+    P.add(P.text(line, x, yy, min(26, P.fit(line, wd, "s")), "s", th["mute"]))
+    yy = max(yy + 34, 0 if nw else y - 22)
+    cols = [th["hot"], th["ink"], th["second"], th["mute"], th["line"], th["line"]]
+    total, bx = len(R["repos"]), x
+    for i, (k, v) in enumerate(top):      # one block per repository, coloured by language
+        w = wd * v / total
+        P.add(f'<rect x="{n(bx)}" y="{n(yy)}" width="{n(max(1, w - 4))}" height="22" fill="{cols[i]}"/>')
+        bx += w
+    yy += 56
+    lx = x
+    for i, (k, v) in enumerate(top):
+        s = f"{k} {v}"
+        w = P.width(s, 20, "b") + 44
+        if lx + w > x + wd + 20:
+            lx, yy = x, yy + 34
+        P.add(f'<rect x="{n(lx)}" y="{n(yy - 13)}" width="13" height="13" fill="{cols[i]}"/>', P.text(s, lx + 21, yy, 20, "b"))
+        lx += w
+    yy += 44
+    P.add(P.text(tail, x, yy, min(24, P.fit(tail, wd, "s")), "s", th["hot"]))
+    P.h = round(yy + m - 8)
+    return P
+
+
 # ------------------------------------------------------------------ Bybit
 def bybit(F, th, nw):
     title = T("Bot lead for Bybit, November 2022 to December 2025. The official UID Verification Bot on Telegram and Discord, coded by hand: 50K+ UIDs registered across 500+ servers and channels", "Bybit bot lideri, Kasım 2022 ile Aralık 2025 arası. Telegram ve Discord'daki resmî UID doğrulama botu, elle kodlandı: 500+ sunucu ve kanalda 50 bin+ UID kaydı")
@@ -454,4 +502,4 @@ def hire(F, th, nw):
     return P
 
 
-CARDS = dict(stack=ticker, exchange=exchange, numbers=ledger, parallel=parallel, tokens=tokens, languages=languages, index=index, bybit=bybit, hire=hire, keyboard=stage.keyboard)
+CARDS = dict(stack=ticker, exchange=exchange, numbers=ledger, parallel=parallel, tokens=tokens, languages=languages, index=index, repos=repos, bybit=bybit, hire=hire, keyboard=stage.keyboard)
