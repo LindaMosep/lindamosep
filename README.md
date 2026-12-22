@@ -3,10 +3,6 @@
 </p>
 
 <p align="center">
-<a href="https://lindamosep.github.io/lindamosep/?lang=en"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/face.jpg" alt="Linda Mosep's portrait in the light of the hour where I live (UTC+7)" width="180" height="180"></a>
-</p>
-
-<p align="center">
 <a href="https://lindamosep.github.io/lindamosep/"><picture><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/hero-narrow.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/hero.svg" alt="Linda Mosep: games, bots, apps and AI agents. First commit on 28 Mar 2021. The character has 24 rods of hair, one for each hour of the day." width="820"></picture></a>
 <a href="https://lindamosep.github.io/lindamosep/?lang=en#clock"><picture><source media="(max-width: 920px) and (prefers-color-scheme: light)" srcset="https://sayac.185-196-21-109.sslip.io/sayac-en-light-narrow.svg"><source media="(max-width: 920px)" srcset="https://sayac.185-196-21-109.sslip.io/sayac-en-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="https://sayac.185-196-21-109.sslip.io/sayac-en-light.svg"><img src="https://sayac.185-196-21-109.sslip.io/sayac-en-dark.svg" alt="A running counter: time since the first commit (28 March 2021) and since the GitHub account was opened, with tokens processed, lines of code, repositories and orders." width="820"></picture></a>
 <br><sub>The picture above is drawn on my server each time this page is opened, with the token total of that second. <a href="https://lindamosep.github.io/lindamosep/numbers.html?lang=en">Watch the numbers move live, with zoom</a></sub>
