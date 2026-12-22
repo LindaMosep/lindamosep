@@ -33,7 +33,7 @@ const Live = (() => {
       if (!document.hidden) { again = setTimeout(open, Math.min(30, 2 ** tries++) * 1000 + Math.random() * 500); if (had || !data) load().finally(plan); else { plan(); tell(); } } }
     s.onerror = lost;
     s.addEventListener("beat", () => { clearTimeout(quiet); quiet = setTimeout(lost, 40000); });
-    s.onmessage = (e) => { let d; try { d = JSON.parse(e.data); d.at = Math.round(d.at / 1000); } catch { return; } if (!ok(d) || es !== s) return;
+    s.onmessage = (e) => { let d; try { d = JSON.parse(e.data); d.at = Math.floor(d.at / 1000); } catch { return; } if (!ok(d) || es !== s) return;
       clearTimeout(quiet); quiet = setTimeout(lost, 40000); clearTimeout(timer); on = true; failed = false; tries = 0; data = d; tell(); }; }
   function plan() { clearTimeout(timer); if (document.hidden || on) return;   // just after the next half minute, spread out a little
     timer = setTimeout(() => load().finally(plan), STEP * 1000 - (Date.now() - SHIFT * 1000) % (STEP * 1000) + 300 + Math.random() * 2000); }

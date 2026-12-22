@@ -14,7 +14,7 @@ systemctl is-active -q token-stream || ! ss -ltn | grep -q "127.0.0.1:$PORT " ||
 for f in $U/token-stream.service $U/token-stream-logs.service $U/token-stream-copy.service; do
   [ ! -e "$f" ] || grep -q "^Description=Token counts:" "$f" || { echo "$f belongs to something else"; exit 2; }
 done
-for f in $N/conf.d/token-stream.conf $N/sites-available/token-stream; do
+for f in $N/conf.d/token-stream.conf $N/sites-available/token-stream $N/sites-enabled/token-stream; do
   [ ! -e "$f" ] || grep -qE "zone=token_req|token-stream-acme" "$f" || { echo "$f belongs to something else"; exit 2; }
 done
 id tokstream >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/sbin/nologin tokstream
