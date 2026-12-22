@@ -33,7 +33,7 @@ def num(x):
 def claude(path, off, line):
     if b'"assistant"' not in line and b'"user"' not in line:
         return
-    d = json.loads(line)
+    d = json.loads(line.decode("utf-8", "ignore"))
     ts, kind = au._ts(d.get("timestamp", "")), d.get("type")
     if ts is None:
         return
