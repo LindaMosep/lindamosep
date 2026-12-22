@@ -83,12 +83,14 @@ def base(files, started, all_tokens=None):
     if all_tokens:
         tot["tokens"] = sum(all_tokens["total"].values())
         tday["tokens"] = sum(sum(d.get(today, [0])) for d in all_tokens["daily"].values())
-    logs, dirs = {}, {}
+    logs, dirs, open_tools = {}, {}, {}
     for fk, ent in files.items():
         root, rel = fk.split("|", 1)
         p = os.path.join(root, rel)
         if ent["sig"][1] > started - RECENT:
             logs[p] = [ent["sig"][0], bool(ent["sub"])]
+            if ent.get("end"):
+                open_tools.setdefault(ent["end"][0], []).extend(ent["end"][1])
             d = os.path.dirname(p)
             while len(d) >= len(root):
                 dirs[d] = 0
@@ -98,7 +100,7 @@ def base(files, started, all_tokens=None):
         dirs.setdefault(root, 0)
     return {"at": started, "today": today, "total": {k: tot[k] for k in FIELDS[:3]}, "day": {k: tday[k] for k in FIELDS[:3]},
             "sids": sorted(sids), "day_sids": sorted(tsid), "hours": hours, "hour_sids": {k: sorted(v) for k, v in hsid.items()},
-            "keys": keys, "users": users, "logs": logs, "dirs": sorted(dirs)}
+            "keys": keys, "open": open_tools, "users": users, "logs": logs, "dirs": sorted(dirs)}
 
 
 def tail(path, start):
@@ -193,7 +195,7 @@ def quick(b, now=None):
     for mid, n in best.items():
         had = b["keys"].get(mid, [0, 0, 0])
         ts = had[2] or first[mid]
-        dt, dn = max(0, n - had[0]), len(tools.get(mid, ()))   # a row split by the base keeps the tools counted there
+        dt, dn = max(0, n - had[0]), len(tools.get(mid, set()) - set(b["open"].get(mid, ())))
         is_today = time.strftime("%Y-%m-%d", time.gmtime(ts)) == today
         for c in (tot, day) if is_today else (tot,):
             c["tokens"] += dt; c["tools"] += dn

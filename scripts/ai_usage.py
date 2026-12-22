@@ -150,7 +150,9 @@ def scan_file(path, limit=None):
     for mid, r in asst.items():
         r[7] = len(tools.get(mid, ()))
         r[8] = sum(wl.get(mid, {}).values())
-    return {"users": users, "asst": list(asst.values()), "sub": sub}
+    # the answer that may still be growing: live_counts.py must know which of its tool calls are counted already
+    end = max(asst.values(), key=lambda r: r[1])[0] if asst else None
+    return {"users": users, "asst": list(asst.values()), "sub": sub, "end": [end, sorted(x for x in tools.get(end, ()) if x)] if end else None}
 
 
 def load_cache():

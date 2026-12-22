@@ -5,6 +5,7 @@ const Repos = (() => {
     all: ["All", "Tümü", "Alle", "Todos", "Tous"], public: ["public", "açık", "öffentlich", "públicos", "publics"], private: ["private", "özel", "privat", "privados", "privés"], forks: ["forks", "fork", "Forks", "forks", "forks"],
     find: ["Search by name, kind or language", "Ad, tür ya da dil ara", "Name, Art oder Sprache suchen", "Buscar nombre, tipo o lenguaje", "Chercher un nom, un type, un langage"], lang: ["Language", "Dil", "Sprache", "Lenguaje", "Langage"], kindl: ["Kind", "Tür", "Art", "Tipo", "Type"], any: ["any", "hepsi", "alle", "todos", "tous"],
     shown: ["{n} of {all}", "{all} içinden {n}", "{n} von {all}", "{n} de {all}", "{n} sur {all}"], none: ["Nothing matches. Clear the search.", "Eşleşen yok. Aramayı temizle.", "Kein Treffer. Suche leeren.", "Sin resultados. Borra la búsqueda.", "Aucun résultat. Effacez la recherche."],
+    read: ["list read {t}", "liste okundu: {t}", "Liste gelesen: {t}", "lista leída: {t}", "liste lue : {t}"],
     err: ["The list cannot be read right now.", "Liste şu an okunamıyor.", "Die Liste ist gerade nicht lesbar.", "Ahora no se puede leer la lista.", "La liste est illisible pour le moment."],
     tagp: ["private", "özel", "privat", "privado", "privé"], tago: ["public", "açık", "öffentlich", "público", "public"], tagf: ["fork", "fork", "Fork", "fork", "fork"], taga: ["archived", "arşiv", "archiviert", "archivado", "archivé"],
     span: ["{a} to {b}", "{a} – {b}", "{a} bis {b}", "{a} a {b}", "{a} à {b}"],
@@ -22,7 +23,7 @@ const Repos = (() => {
   const hit = (r) => (show == "all" || (show == "private" ? r.private : show == "forks" ? r.fork : !r.private)) && (!pl || r.lang == pl) && (!kind || r.kind == kind) &&
     fold([r.name, ...(W.kind[r.kind] ?? []), r.lang, r.since, r.push, ...(r.private ? W.tagp : W.tago), r.fork ? "fork" : ""].join(" ")).includes(fold(q.trim()));
   function list() {
-    const box = root.querySelector(".rlist"), rows = data.repos.filter(hit); root.querySelector(".rcount").textContent = w("shown", {n: rows.length, all: data.repos.length});
+    const box = root.querySelector(".rlist"), rows = data.repos.filter(hit); root.querySelector(".rcount").textContent = w("shown", {n: rows.length, all: data.repos.length}) + (data.at ? " · " + w("read", {t: new Date(data.at * 1000).toLocaleString(lang, {day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"})}) : "");
     box.replaceChildren(...rows.map(r => { const a = el(r.url ? "a" : "div", "repo"); if (r.url) a.href = r.url; const tags = el("span", "rtags"), a0 = month(r.since), b0 = month(r.push);
       tags.append(el("em", r.private ? "p" : "o", w(r.private ? "tagp" : "tago"))); if (r.fork) tags.append(el("em", "f", w("tagf"))); if (r.archived) tags.append(el("em", "f", w("taga")));
       a.append(el("b", "", title(r)), el("span", "rmeta", [r.name ? W.kind[r.kind]?.[L] : null, r.lang, a0 == b0 ? a0 : w("span", {a: a0, b: b0})].filter(Boolean).join(" · ")), tags); return a; }));

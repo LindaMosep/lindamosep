@@ -93,6 +93,13 @@ class LiveCounts(unittest.TestCase):
         self.put("a/s1.jsonl", answer("m2", t - 8))
         self.assertEqual(len(au.scan_file(p, size)["asst"]), 1)
 
+    def test_tool_call_repeated_in_a_later_row_counts_once(self):
+        t = self.now
+        self.put("a/s1.jsonl", answer("m1", t - 9, tools=["t1"]))
+        b = lc.base(self.scan(), t)
+        self.put("a/s1.jsonl", answer("m1", t - 8, tools=["t1", "t2"]))
+        self.assertEqual(self.same(b)["total"]["tools"], 2)
+
     def test_nothing_new_changes_nothing(self):
         self.put("a/s1.jsonl", user("u1", self.now - 300), answer("m1", self.now - 290))
         b = lc.base(self.scan(), self.now)

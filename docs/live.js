@@ -10,7 +10,8 @@ const Live = (() => {
     old: ["OLD DATA: last measured {t}, {ago} ago. The computer that counts is off or busy.", "ESKİ VERİ: son ölçüm {t}, {ago} önce. Sayan bilgisayar kapalı ya da meşgul.", "ALTE DATEN: letzte Messung {t}, vor {ago}. Der zählende Rechner ist aus oder beschäftigt.", "DATOS ANTIGUOS: última medición {t}, hace {ago}. El ordenador que cuenta está apagado u ocupado.", "DONNÉES ANCIENNES : dernière mesure {t}, il y a {ago}. L'ordinateur qui compte est éteint ou occupé."],
     off: ["The live counters cannot be read right now, these are the last saved numbers", "Canlı sayaçlar şu an okunamıyor, bunlar kayıtlı son sayılar", "Die Live-Zähler sind gerade nicht lesbar, das sind die zuletzt gespeicherten Zahlen", "Ahora no se pueden leer los contadores en vivo, estos son los últimos números guardados", "Compteurs en direct illisibles pour le moment, voici les derniers chiffres enregistrés"],
     s: ["{n} s", "{n} sn", "{n} s", "{n} s", "{n} s"], m: ["{n} min", "{n} dk", "{n} Min.", "{n} min", "{n} min"], h: ["{n} h", "{n} saat", "{n} Std.", "{n} h", "{n} h"], d: ["{n} days", "{n} gün", "{n} Tagen", "{n} días", "{n} jours"] };
-  const ok = (d) => d && d.at > 0 && d.total && ["tokens", "msgs", "tools", "sessions"].every(k => Number.isFinite(d.total[k]));
+  const ok = (d) => d && d.at > 0 && d.total && ["tokens", "msgs", "tools", "sessions"].every(k => Number.isFinite(d.total[k])) && d.today && /^\d{4}-\d\d-\d\d$/.test(d.day) &&
+    d.hours && Object.values(d.hours).every(v => Array.isArray(v) && v.every(Number.isFinite));
   const grab = (u, o) => fetch(RAW + u, o).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => { if (!ok(d)) throw "shape"; return d; });
   const tell = () => subs.forEach(f => f(data));
   async function load() {

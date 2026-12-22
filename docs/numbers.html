@@ -218,6 +218,7 @@ function drawLine() { const s = Live.line(L, LANGS[L]), e = document.getElementB
 const ZC = {}; let metric = "tokens", active = null, zoom = null;
 function zoomData() {
   const {tk, ser, code} = D, live = Live.data, i = {tokens: 0, msgs: 1, tools: 2, sessions: 3}[metric], days = {}; let hours = null;
+  // live.today.tokens = every tool at the last full scan + new Claude Code rows since, so what is above the scan is Claude's
   if (metric == "commits") { const s = code && code.series; if (!s) return [{}, null]; for (const [d, n] of Object.entries(s.days)) days[d] = [n]; hours = {t0: s.h0, v: s.hours.map(n => [n])}; }
   else {
     if (metric == "tokens") { const S = ZC.srcs; S.forEach(([s], j) => { for (const [d, v] of Object.entries(tk.daily[s])) (days[d] ??= S.map(() => 0))[j] = sum(v); }); }

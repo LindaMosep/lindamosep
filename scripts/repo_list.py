@@ -6,7 +6,7 @@ raw.json: gh repo list LindaMosep --limit 400 --json name,isPrivate,isFork,isArc
 Same rule as data/projects.json: no customer names, no revenue, no names of private repositories. A private one
 leaves this script as kind + language + year and month, nothing else. Public ones keep their name and link, except
 those named after the person they were made for (handle-Title), which get the neutral title too."""
-import json, re, sys
+import json, re, sys, time
 
 NAMED = re.compile(r"^-?[a-z][a-z0-9_]{4,}-[A-Z]")      # zed123-ShopBot: a customer's handle, then the title
 KINDS = (      # first match wins; the page has the words for each kind in five languages
@@ -73,7 +73,7 @@ def main():
     items = public_list(raw)
     if leaks(items, raw):
         sys.exit("a private name got into the list, not written")
-    stat = {"all": len(raw), "public": sum(not r["isPrivate"] for r in raw), "private": sum(r["isPrivate"] for r in raw),
+    stat = {"at": int(time.time()), "all": len(raw), "public": sum(not r["isPrivate"] for r in raw), "private": sum(r["isPrivate"] for r in raw),
             "forks": sum(bool(r["isFork"]) for r in raw)}
     old = {}
     try:
