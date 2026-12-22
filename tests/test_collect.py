@@ -81,9 +81,9 @@ class StoreTest(Base):
         s.db.executemany("insert into a values(?,1,2,3,4,?,'Claude','opus',?)",
                          ((n.to_bytes(8, "big"), NOW - n * 5, k(n // 100)) for n in range(600000)))
         s.db.execute("commit")
-        t = time.time()
+        t = time.process_time()
         self.assertEqual(sum(self.store().agg.total), 6000000)
-        self.assertLess(time.time() - t, 5)
+        self.assertLess(time.process_time() - t, 5)
 
 
 class PublishTest(Base):

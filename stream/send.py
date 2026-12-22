@@ -203,10 +203,10 @@ class Logs:
     def read(self, p):
         """(rows, new position) of the complete lines added to p, or None."""
         reader = self.files[p][0]
-        off, mark, ino = (self.pos.get(p) or [0, "", 0])[:3]
+        off, mark, ino = (list(self.pos.get(p) or [0, ""]) + [0])[:3]      # a state file of the first version has two fields
         st = os.stat(p)
         size = st.st_size
-        if ino != st.st_ino:         # another file under the same name
+        if ino and ino != st.st_ino:         # another file under the same name
             off = 0
         if size == off:
             return None

@@ -60,6 +60,14 @@ class Reader(unittest.TestCase):
         self.put(answer(2))
         self.assertEqual(self.step(), 2)
 
+    def test_state_of_the_first_version_goes_on(self):
+        self.put(answer(1))
+        self.step()
+        self.logs.pos = {p: v[:2] for p, v in self.logs.pos.items()}
+        self.put(answer(2))
+        self.assertEqual(self.step(), 2)
+        self.assertEqual([len(v) for v in self.logs.pos.values()], [3])
+
     def test_replaced_and_rewritten_files(self):
         self.put("".join(answer(i) for i in range(5)))
         self.step()
