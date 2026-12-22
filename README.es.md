@@ -9,7 +9,7 @@
 <p align="center">
 <a href="https://lindamosep.github.io/lindamosep/?lang=es"><picture><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/es/hero-narrow.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/es/hero.svg" alt="Linda Mosep: juegos, bots, apps y agentes de IA. Primer commit el 28 mar 2021. El pelo del personaje son 24 varillas, una por cada hora del día." width="820"></picture></a>
 <a href="https://lindamosep.github.io/lindamosep/?lang=es#clock"><picture><source media="(max-width: 920px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-es-light-narrow.svg"><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-es-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-es-light.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-es-dark.svg" alt="Contador en marcha: tiempo desde el primer commit (28 de marzo de 2021) y desde que se abrió la cuenta de GitHub, con tokens, líneas de código, repositorios y pedidos." width="820"></picture></a>
-<br><sub>La imagen de arriba se redibuja cada 5 minutos y GitHub puede mostrarla 5 minutos más. <a href="https://lindamosep.github.io/lindamosep/numbers.html?lang=es">Contadores medidos cada minuto aprox., con zoom</a></sub>
+<br><sub>La imagen de arriba se redibuja cada 5 a 10 minutos y GitHub puede mostrarla 5 minutos más. <a href="https://lindamosep.github.io/lindamosep/numbers.html?lang=es">Contadores medidos cada minuto aprox., con zoom</a></sub>
 </p>
 
 <p align="center">

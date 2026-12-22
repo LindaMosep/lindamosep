@@ -2,7 +2,7 @@
 // The `live` branch holds live.json and the same file as n/<unix time / 30>.json. GitHub's CDN keeps any file for
 // 300 s and ignores query strings, so the page asks for the name of the current half minute, which it has not cached yet.
 const Live = (() => {
-  const RAW = "https://raw.githubusercontent.com/LindaMosep/lindamosep/live/", STEP = 30, OLD = 600;
+  const RAW = "https://raw.githubusercontent.com/LindaMosep/lindamosep/live/", STEP = 30, SHIFT = 12, OLD = 600;   // counts reach GitHub about 9 s after each minute: ask just after that
   const subs = new Set(); let data = null, failed = false, timer = 0, busy = false;
   const TEXT = {
     wait: ["reading the counters", "sayaçlar okunuyor", "Zähler werden gelesen", "leyendo los contadores", "lecture des compteurs"],
@@ -17,13 +17,13 @@ const Live = (() => {
   async function load() {
     if (busy) return; busy = true;
     try {
-      const d = await grab(`n/${Math.floor(Date.now() / 1000 / STEP)}.json`).catch(() => grab("live.json", {cache: "no-cache"}));
+      const d = await grab(`n/${Math.floor((Date.now() / 1000 - SHIFT) / STEP)}.json`).catch(() => grab("live.json", {cache: "no-cache"}));
       failed = false; if (!data || d.at > data.at) { data = d; }
     } catch { failed = true; }
     busy = false; tell();
   }
   function plan() { clearTimeout(timer); if (document.hidden) return;   // just after the next half minute, spread out a little
-    timer = setTimeout(() => load().finally(plan), STEP * 1000 - Date.now() % (STEP * 1000) + 500 + Math.random() * 2500); }
+    timer = setTimeout(() => load().finally(plan), STEP * 1000 - (Date.now() - SHIFT * 1000) % (STEP * 1000) + 300 + Math.random() * 2000); }
   document.addEventListener("visibilitychange", () => { if (!document.hidden) load().finally(plan); else clearTimeout(timer); });
   const age = () => data ? Math.max(0, Math.round(Date.now() / 1000 - data.at)) : null;
   function line(L = 0, lang = "en") {      // the sentence under the numbers, and whether they are current
