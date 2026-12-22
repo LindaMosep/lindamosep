@@ -41,7 +41,7 @@ def claude(path, off, line):
     sub = "/subagents/" in path.replace("\\", "/") or base.startswith("agent-")
     if kind == "user":
         if not sub and au.human_text(d) is not None:
-            yield ["u", key("u", d.get("uuid") or base + str(ts)), int(ts)]
+            yield ["u", key("u", d.get("uuid") or line), int(ts)]
     elif kind == "assistant":
         m = d.get("message") or {}
         mid = m.get("id") or d.get("uuid")
@@ -64,7 +64,7 @@ def codex(path, off, line):
     if p.get("type") != "token_count" or not info:
         return
     t, c = info["last_token_usage"], num(info["last_token_usage"].get("cached_input_tokens"))
-    # the running total names the event: a repeated line has the same total and is the same event
+    # the running total names the event: it only grows, so a line with a total seen before reports no new use
     yield ["a", key("codex", os.path.basename(path), json.dumps(info["total_token_usage"], sort_keys=True)), "Codex", "gpt", int(au._ts(d["timestamp"])),
            max(num(t.get("input_tokens")) - c, 0), num(t.get("output_tokens")), c, num(t.get("cache_write_input_tokens")), ""]
 

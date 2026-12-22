@@ -49,6 +49,6 @@ const Live = (() => {
     const at = new Date(data.at * 1000), t = a < 43200 ? at.toLocaleTimeString(lang, {hour: "2-digit", minute: "2-digit", second: "2-digit"}) : at.toLocaleString(lang, {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"});
     const old = a > OLD; return {state: old ? "old" : "now", text: say("cut") + say(old ? "old" : "now", {t, ago: span(a)})}; }
   addEventListener("load", () => setTimeout(() => { const i = document.createElement("link"); i.rel = "icon"; i.href = RAW + "face.jpg"; document.head.append(i); }, 1500));   // the portrait of this hour
-  open(); setTimeout(() => { if (!on) load().finally(plan); }, 1500);      // the saved copy only when the stream is slow
+  open(); setTimeout(() => { if (!on && !data) load().finally(plan); }, 1500);      // the saved copy only when the stream is slow
   return {RAW, get streaming() { return on; }, line, age, get data() { return data; }, on(f) { subs.add(f); if (data || failed) f(data); return () => subs.delete(f); }};
 })();
