@@ -136,7 +136,7 @@ class Logs:
                 self.pos = json.load(f)["pos"]
         except (OSError, ValueError, KeyError):
             self.pos = {}
-        self.files, self.dirs, self.db, self.bad, self.denied = {}, {}, {}, 0, set()
+        self.files, self.dirs, self.db, self.bad, self.why, self.denied = {}, {}, {}, 0, {}, set()
         self.t_walk = self.t_slow = self.saved = 0
         self.dirty = False
 
@@ -223,8 +223,10 @@ class Logs:
         for line in buf.split(b"\n")[:-1]:
             try:
                 rows += [r for r in reader(p, at, line) or ()]
-            except (ValueError, KeyError, TypeError, AttributeError):
+            except (ValueError, KeyError, TypeError, AttributeError) as e:
                 self.bad += 1
+                w = "%s %s %s" % (reader.__name__, type(e).__name__, "usage" if b'"usage"' in line or b"tokens" in line else "no usage")
+                self.why[w] = self.why.get(w, 0) + 1
             at += len(line) + 1
         self.files[p][1] = max(self.files[p][1], time.time() if off else os.stat(p).st_mtime)
         end = off + len(buf)
@@ -456,7 +458,7 @@ def scan(a):
     for src, c, _ in ans.values():
         by[src] = [x + y for x, y in zip(by.get(src, [0] * 4), c)]
     return {"at": int(time.time()), "total": sum(map(sum, by.values())), "by": by, "answers": len(ans), "msgs": len(seen["u"]), "tools": len(seen["t"]),
-            "files": len(logs.files), "unreadable_lines": logs.bad, "no_permission": len(logs.denied)}, ans, seen
+            "files": len(logs.files), "unreadable_lines": logs.bad, "why": logs.why, "no_permission": len(logs.denied)}, ans, seen
 
 
 def keep(rows, ans, seen):
