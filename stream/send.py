@@ -130,21 +130,23 @@ class Logs:
     """Finds the logs, remembers how far each one was read, hands out the rows that were added."""
 
     def __init__(self, homes, state):
-        self.homes, self.state_file = homes, state
+        self.homes, self.state_file, self.pos, self.t_day = homes, state, {}, time.time()
         try:
             with open(state, encoding="utf-8") as f:
-                self.pos = json.load(f)["pos"]
+                d = json.load(f)
+            self.pos, self.t_day = d["pos"], d.get("day", self.t_day)
         except (OSError, ValueError, KeyError):
-            self.pos = {}
+            pass
         self.files, self.dirs, self.db, self.bad, self.why, self.denied = {}, {}, {}, 0, {}, set()
-        self.t_walk = self.t_slow = self.saved = 0
+        self.t_walk = self.t_slow = self.saved = self.t_again = 0
+        self.todo = []
         self.dirty = False
 
     def save(self, force=False):
         if self.dirty and (force or time.time() - self.saved > 3):
             tmp = self.state_file + ".tmp"
             with open(tmp, "w", encoding="utf-8") as f:
-                json.dump({"pos": self.pos}, f, separators=(",", ":"))
+                json.dump({"pos": self.pos, "day": self.t_day}, f, separators=(",", ":"))
             os.replace(tmp, self.state_file)
             self.saved, self.dirty = time.time(), False
 
@@ -201,8 +203,11 @@ class Logs:
     def read(self, p):
         """(rows, new position) of the complete lines added to p, or None."""
         reader = self.files[p][0]
-        off, mark = self.pos.get(p, (0, ""))
-        size = os.stat(p).st_size
+        off, mark, ino = (self.pos.get(p) or [0, "", 0])[:3]
+        st = os.stat(p)
+        size = st.st_size
+        if ino != st.st_ino:         # another file under the same name
+            off = 0
         if size == off:
             return None
         with open(p, "rb") as f:
@@ -238,7 +243,17 @@ class Logs:
             with open(p, "rb") as f:
                 f.seek(max(0, end - 64))
                 tail = f.read(min(64, end))
-        return rows, [end, hashlib.sha256(tail).hexdigest()[:12]]
+        return rows, [end, hashlib.sha256(tail).hexdigest()[:12], st.st_ino]
+
+    def again(self):
+        """Once a day every log of the last two days is read from the start, one at a time: whatever a rewritten file or an
+        unnoticed fault left out is counted then. Rows that are known already change nothing."""
+        now = time.time()
+        if now - self.t_day > 86400:
+            self.t_day, self.todo, self.dirty = now, [p for p, f in self.files.items() if now - f[1] < WARM], True
+        elif self.todo and now - self.t_again > 3:
+            self.t_again = now
+            self.pos.pop(self.todo.pop(), None)
 
     def read_db(self, p):
         """OpenCode keeps its messages in SQLite: look again at the newest ones whenever the file changed."""
@@ -414,6 +429,7 @@ def run(a):
                 if batch or ends:
                     flush()
                 logs.save()
+                logs.again()
                 if time.time() - link.last > 5:
                     link.ask({"ping": 1}, "pong")
                 if time.time() - t_say > 3600:

@@ -14,6 +14,9 @@ systemctl is-active -q token-stream || ! ss -ltn | grep -q "127.0.0.1:$PORT " ||
 for f in $U/token-stream.service $U/token-stream-logs.service $U/token-stream-copy.service; do
   [ ! -e "$f" ] || grep -q "^Description=Token counts:" "$f" || { echo "$f belongs to something else"; exit 2; }
 done
+for f in $N/conf.d/token-stream.conf $N/sites-available/token-stream; do
+  [ ! -e "$f" ] || grep -qE "zone=token_req|token-stream-acme" "$f" || { echo "$f belongs to something else"; exit 2; }
+done
 id tokstream >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/sbin/nologin tokstream
 install -d -m 755 $B $B/in; install -d -o tokstream -g tokstream -m 755 $B/out; install -d -o tokstream -g tokstream -m 700 $B/data; install -d -m 700 $B/logs
 rm -rf $B/code.new; mkdir $B/code.new; cp -r "$SELF/stream" "$SELF/scripts" "$SELF/data" "$SELF/assets" $B/code.new/ ; git -C "$SELF" rev-parse HEAD > $B/code.new/VERSION
