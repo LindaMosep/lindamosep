@@ -208,7 +208,7 @@ class Logs:
         size = st.st_size
         if ino and ino != st.st_ino:         # another file under the same name
             off = 0
-        if size == off:
+        if size == off and (ino or not off):
             return None
         with open(p, "rb") as f:
             if off:      # the bytes before the position must still be the ones read last time, else the log was rewritten
@@ -216,6 +216,8 @@ class Logs:
                 f.seek(off - n)
                 if size < off or hashlib.sha256(f.read(n)).hexdigest()[:12] != mark:
                     off = 0
+            if off and size == off:          # an entry of the first version, checked once and completed with the identity
+                return [], [off, mark, st.st_ino]
             f.seek(off)
             buf = f.read(CHUNK)
             while b"\n" not in buf:

@@ -67,6 +67,13 @@ class Reader(unittest.TestCase):
         self.put(answer(2))
         self.assertEqual(self.step(), 2)
         self.assertEqual([len(v) for v in self.logs.pos.values()], [3])
+        self.logs.pos = {p: v[:2] for p, v in self.logs.pos.items()}
+        self.assertEqual(self.step(), 0)                # nothing new, but the entry is completed
+        self.assertEqual([len(v) for v in self.logs.pos.values()], [3])
+        self.logs.pos = {p: v[:2] for p, v in self.logs.pos.items()}
+        self.put(answer(3) + answer(4), "w")            # another content of the same size
+        self.assertEqual(self.step(), 4)
+        self.assertEqual(len(self.got), 4)
 
     def test_replaced_and_rewritten_files(self):
         self.put("".join(answer(i) for i in range(5)))
