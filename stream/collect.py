@@ -4,7 +4,7 @@
   collect.py --dir DATA --sock PATH --port 8791 [--extra live.json] [--publish DIR] [--origin URL]
 
 Every row has a unique key, so sending it again changes nothing."""
-import argparse, asyncio, datetime, json, os, re, shutil, signal, sqlite3, subprocess, sys, time
+import argparse, asyncio, datetime, json, os, re, shutil, signal, sqlite3, sys, time
 from concurrent.futures import ThreadPoolExecutor
 
 SOURCES = ("Claude", "Codex", "Gemini", "OpenCode", "Evren", "Antigravity")
@@ -257,7 +257,7 @@ class Cards:
 
 class App:
     def __init__(self, a):
-        self.a, self.after = a, None
+        self.a = a
         self.cards = Cards(a.cards, a.facts) if a.cards else None
         self.store = Store(a.dir)
         self.seen = self.saved_seen = int(self.store.get("seen", 0))
@@ -326,8 +326,6 @@ class App:
         write_atomic(os.path.join(d, "live.json"), live_data(g, self.last_seen(), now))
         write_atomic(os.path.join(d, "series.json"), series_data(g, now))
         write_atomic(os.path.join(d, "tokens.json"), tokens_data(g, now))
-        if self.a.after and (self.after is None or self.after.poll() is not None):       # the copy on GitHub, never two at once
-            self.after = subprocess.Popen(self.a.after, shell=True, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     # ---- senders
     async def sender(self, reader, writer):
@@ -512,7 +510,6 @@ def arguments(argv=None):
     p.add_argument("--port", type=int, default=8791)
     p.add_argument("--extra")
     p.add_argument("--publish")
-    p.add_argument("--after", help="command to run after each --publish")
     p.add_argument("--cards", help="checkout of this repository: also serve the README counter pictures")
     p.add_argument("--facts", help="sayac.json with the fixed figures of the picture")
     p.add_argument("--origin", default="https://lindamosep.github.io")
