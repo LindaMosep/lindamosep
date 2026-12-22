@@ -395,7 +395,7 @@ def repos(F, th, nw):
     line = "  ·  ".join(f"{v} {k}" for v, k in parts)
     P.add(P.text(line, x, yy, min(26, P.fit(line, wd, "s")), "s", th["mute"]))
     yy = max(yy + 34, 0 if nw else y - 22)
-    cols = [th["hot"], th["ink"], th["second"], th["mute"], th["line"], th["line"]]
+    cols = [th["hot"], th["ink"], th["second"] if th["name"] == "dark" else "#7d8a10", th["mute"], ORANGE + "80", th["line"]]
     total, bx = len(R["repos"]), x
     for i, (k, v) in enumerate(top):      # one block per repository, coloured by language
         w = wd * v / total
