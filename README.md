@@ -1,98 +1,55 @@
-<div align="center">
+<p align="center">
+<a href="https://github.com/LindaMosep"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/lang-en-on.svg" alt="English" width="19%"></a><a href="https://github.com/LindaMosep/lindamosep/blob/main/README.tr.md"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/lang-tr.svg" alt="Türkçe" width="19%"></a><a href="https://github.com/LindaMosep/lindamosep/blob/main/README.de.md"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/lang-de.svg" alt="Deutsch" width="19%"></a><a href="https://github.com/LindaMosep/lindamosep/blob/main/README.es.md"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/lang-es.svg" alt="Español" width="19%"></a><a href="https://github.com/LindaMosep/lindamosep/blob/main/README.fr.md"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/lang-fr.svg" alt="Français" width="19%"></a>
+</p>
 
-# Linda Mosep
+<p align="center">
+<a href="https://lindamosep.github.io/lindamosep/"><picture><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/hero-narrow.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/hero.svg" alt="Linda Mosep: games, bots, apps and AI agents. 5 years and 8 months since the first commit. The character has 24 rods of hair, one for each hour of the day." width="820"></picture></a>
+</p>
 
-**Game developer · AI agent systems · SaaS**
+<p align="center">
+<a href="https://github.com/LindaMosep?tab=repositories"><picture><source media="(max-width: 920px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/stack-light-narrow.svg"><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/stack-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/stack-light.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/stack-dark.svg" alt="Stack: C#, TypeScript, Node.js, Python, Go, Dart, Unity, PostgreSQL, Discord API, Telegram API, Claude Code, JavaScript" width="820"></picture></a>
+<a href="https://lindamosep.github.io/lindamosep/#story"><picture><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/story-narrow.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/story.svg" alt="How it started, in five scenes. IT STARTED WITH GAMES: Still in high school, I learned C# in Unity to make games. Six months later I put the games down and went all in on the code. JUST A BOT, FOR FUN: Friends told me I could build a Discord bot for fun. Bots taught me APIs, and by August 2022 this was my full-time job. EVERY LINE BY HAND: No AI yet. Bots, APIs and automation in C#, Python and Node.js, key by key. More than 400 projects by October 2024. BYBIT, WITH MY OWN HANDS: Bot lead, November 2022 to December 2025. I coded the official UID verification bot: 50K+ UIDs in 500+ servers and channels. NOW WE ARE 37: Counted since 23 Apr 2026: 36.9B tokens, and 37 AI sessions at the same moment at the peak. I still decide what ships." width="820"></picture></a>
+<a href="https://lindamosep.github.io/lindamosep/#skills"><picture><source media="(max-width: 920px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/keyboard-light-narrow.svg"><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/keyboard-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/keyboard-light.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/keyboard-dark.svg" alt="Technologies: GAMES: Unity, C#, Canvas, WebSocket, Modding, Game AI; BOTS &amp; APIS: Discord, Telegram, WhatsApp, Instagram, Twitter, Steam, Spotify, YouTube, Guilded; LANGUAGES: C#, TypeScript, JavaScript, Python, Go, Dart, Rust, Java, HTML, CSS; WEB &amp; APPS: Node.js, Flutter, REST, WebSocket, WordPress, Android; DATA: PostgreSQL, MySQL, Redis, Selenium, Tesseract OCR; CRYPTO &amp; WEB3: Binance, Uniswap, Dex.guru, OpenSea, Solidity, Hardhat; SERVERS: Linux, nginx, pm2, systemd, GitHub Actions; AI AGENTS: Claude Code, Codex, Gemini, OpenCode, MCP" width="820"></picture></a>
+</p>
 
-I build games, autonomous AI agent pipelines and small SaaS products that actually run in production.
-5+ years at Lintech, 400+ completed Fiverr orders at a 5.0 rating, and Bot Lead of the official Bybit UID Verification Bot: bots, automation, API integrations, mobile and desktop apps.
+<p align="center">
+<a href="https://fryway.gomm.bot"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/work-fryway.svg" alt="Fryway: party kitchen game for 1 to 8 players, phones are the controllers. Play at fryway.gomm.bot" width="408"></a> <a href="https://rivals.gomm.bot"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/work-vantis.svg" alt="Vantis: hero shooter stats tracker and companion site. Open rivals.gomm.bot" width="408"></a>
+<a href="https://adpilot.gomm.bot"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/work-adpilot.svg" alt="AdPilot: ads and SEO control panel where every spend waits for approval. Open adpilot.gomm.bot" width="408"></a> <a href="https://lintechdev.com"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/work-lintech.svg" alt="Lintech Studio: apps, sites, bots and playable demos. Open lintechdev.com" width="408"></a>
+<a href="https://lindamosep.github.io/lindamosep/#work"><picture><source media="(max-width: 920px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/index-light-narrow.svg"><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/index-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/index-light.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/index-dark.svg" alt="More systems: Fryway Tycoon, Build mode: from one kitchen to a chain (in development); Lintech OS, Runs a team of AI agents: tasks, audit gates, usage (live); Chaoly, Motorbike, scooter and monitor rentals with live map (in development); relaymsg, Discord message relay: bot, API, admin panel (live); Seyir / Akis, Home media hub: movies, series, YouTube, music (beta); Discord bots, The early bots, written by hand in C# (open source); Voice service, Text to speech as an API, in Python (open source); QR generator, QR codes in C# (open source)" width="820"></picture></a>
+<a href="https://www.fiverr.com/lindamosep"><picture><source media="(max-width: 920px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/bybit-light-narrow.svg"><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/bybit-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/bybit-light.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/bybit-dark.svg" alt="Bot lead for Bybit, November 2022 to December 2025. The official UID Verification Bot on Telegram and Discord, coded by hand: 50K+ UIDs registered across 500+ servers and channels" width="820"></picture></a>
+</p>
 
-<img src="assets/factory.svg" alt="Animated automation factory: plan, build, test, ship" width="800"/>
-<img src="assets/overview.svg" alt="GitHub overview" width="800"/>
-<img src="assets/activity.svg" alt="Activity, last 30 days" width="800"/>
-<img src="assets/languages.svg" alt="Languages" width="800"/>
-<a href="https://lindamosep.github.io/lindamosep/"><!-- tokens:start -->
-<img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/tokens.svg" alt="AI token usage: 36.5B tokens processed in total, 33.3B in the last 30 days" width="800"/>
-<!-- tokens:end --></a>
-<a href="https://lindamosep.github.io/lindamosep/"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/ai.svg" alt="How I work with AI: hand-typed messages, hourly rhythm, cache hit rate, tools per message, parallel sessions and model mix (counts only)" width="800"/></a>
+<p align="center">
+<a href="https://lindamosep.github.io/lindamosep/numbers.html"><picture><source media="(max-width: 920px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/exchange-light-narrow.svg"><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/exchange-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/exchange-light.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/exchange-dark.svg" alt="One message in, 47 tool calls out. On average I type 256 characters and get 33.5K tokens and 238 lines of code back." width="820"></picture></a>
+<a href="https://lindamosep.github.io/lindamosep/numbers.html"><picture><source media="(max-width: 920px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/numbers-light-narrow.svg"><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/numbers-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/numbers-light.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/numbers-dark.svg" alt="Last 30 days and all time: 3,278 commits, 2.3M lines of code added, 3,515 messages typed to AI, 167K tool calls by agents, 836K lines written by Claude Code, 36.9B tokens processed" width="820"></picture></a>
+<a href="https://lindamosep.github.io/lindamosep/numbers.html"><picture><source media="(max-width: 920px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/parallel-light-narrow.svg"><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/parallel-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/parallel-light.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/parallel-dark.svg" alt="37 AI sessions running at the same moment, the 30-day peak. 29 sessions a day on average, 170 on the busiest day, 1,653 sub-agents in 30 days." width="820"></picture></a>
+<a href="https://lindamosep.github.io/lindamosep/numbers.html"><picture><source media="(max-width: 920px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/tokens-light-narrow.svg"><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/tokens-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/tokens-light.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/tokens-dark.svg" alt="36.9B tokens processed. Apr 27.4M, May 45.5M, Sep 2.4B, Oct 745M, Nov 6.8B, Dec 26.8B" width="820"></picture></a>
+<a href="https://github.com/LindaMosep?tab=repositories"><picture><source media="(max-width: 920px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/languages-light-narrow.svg"><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/languages-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/languages-light.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/languages-dark.svg" alt="Languages by share of code: C# 38.8%, TypeScript 34.2%, JavaScript 13.9%, HTML 3.8%, Python 3.4%, CSS 3.1%, Rust 0.8%, Dart 0.8%" width="820"></picture></a>
+</p>
 
-</div>
+<p align="center">
+<a href="https://lindamosep.github.io/lindamosep/#writer"><picture><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/writer-narrow.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/writer.svg" alt="ONE WRITES CODE / ONE WRITES POEMS. Same head, different hair. The developer has keys for hair, the writer has pens. The writer's site is being built, and this picture will open it." width="820"></picture></a>
+<a href="https://www.fiverr.com/lindamosep"><picture><source media="(max-width: 920px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/hire-light-narrow.svg"><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/hire-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/hire-light.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/hire-dark.svg" alt="Hire me on Fiverr: 5.0 from 291 reviews, 288 of them five stars. More than 400 orders by my own count." width="820"></picture></a>
+</p>
 
-## Work with us
+**Open source:** [Discord bots in C#](https://github.com/LindaMosep?tab=repositories&q=Discord), [text to speech service in Python](https://github.com/LindaMosep/VoiceProcessingProject-public), [QR code generator in C#](https://github.com/LindaMosep/QR-Code-Generator)
 
-<div align="center">
+**Contact:** Fiverr only, at [fiverr.com/lindamosep](https://www.fiverr.com/lindamosep)
 
-<a href="https://www.fiverr.com/lindamosep"><img src="assets/fiverr.svg" alt="Fiverr profile" width="800"/></a>
-<a href="https://www.fiverr.com/lindamosep"><img src="assets/showcase-bybit-uid-bot.svg" alt="Bybit UID Verification Bot" width="800"/></a>
+<details>
+<summary>How the numbers are counted</summary>
+<br>
 
-<a href="https://www.fiverr.com/lindamosep"><img src="assets/fiverr-qr.svg" alt="QR code to the Fiverr profile" width="164"/></a>
-&nbsp;&nbsp;
-<a href="https://www.fiverr.com/lindamosep"><img src="assets/hire.svg" alt="Hire me on Fiverr" width="420"/></a>
+Every poster is drawn by [`scripts/`](scripts) from the JSON files in [`data/`](data) and redrawn twice a day, in five languages. The shapes are the data: bars, circles, letters and dots are to scale. The lanes in the sessions poster are the exception, they show the peak count and not real session times.
 
-**Contact: Fiverr only.** Orders, questions and quotes go through [www.fiverr.com/lindamosep](https://www.fiverr.com/lindamosep).
+- **The 3D scenes** were modelled and rendered once for this page. The hair of the character is data too: 24 rods, one per hour, as long as the messages I typed in that hour over the 30 days that ended on 21 December 2026. It does not change until the scene is rendered again.
+- **Years** are counted from the first commit in my git history, 28 March 2021.
+- **The story** follows what I wrote in the 2022 and 2024 versions of this README. The project count (400+) and the Bybit figures are my own statements.
+- **Commits and lines** come from the git history of every machine I work on. Lockfiles, builds, dependencies, images and JSON are left out.
+- **Messages, tool calls, sessions and tokens** are counted from my own local logs. Only counts leave the machine, never a prompt, a file name or a project name.
+- **Languages** are GitHub's byte counts over all my repositories, private ones included. Lines are estimated from bytes.
+- **Fiverr rating and reviews** are read from my public Fiverr page, on the date written on the poster. Client work outside Fiverr is not counted anywhere.
 
-</div>
+The [numbers page](https://lindamosep.github.io/lindamosep/numbers.html) refreshes every few minutes. Type is Anton and Inter Tight, both under the SIL Open Font License.
 
-## What we build
-
-<div align="center">
-
-<a href="https://fryway.gomm.bot"><img src="assets/panel-fryway.svg" alt="Fryway: multiplayer pixel kitchen game, phones are the controllers" width="400"/></a>
-<a href="https://gomm.bot"><img src="assets/panel-gomm.svg" alt="gomm.bot: home of our live products" width="400"/></a>
-<a href="https://www.fiverr.com/lindamosep"><img src="assets/panel-trading.svg" alt="Trading bots: crypto exchange automation" width="400"/></a>
-<a href="https://www.fiverr.com/lindamosep"><img src="assets/panel-relaymsg.svg" alt="relaymsg: Discord message relay bot" width="400"/></a>
-
-<img src="assets/projects.svg" alt="Current projects and their status" width="800"/>
-
-</div>
-
-## Featured projects
-
-| Project | What it is |
-|---|---|
-| **[Fryway](https://fryway.gomm.bot)** (private) | Multiplayer pixel-art kitchen game where phones are the controllers, built with its own playtest engine and an AI "bureau" workflow. A tycoon build mode (one kitchen to a chain) is in development. |
-| **Lintech OS** (private) | Operations layer that runs a team of AI agents: task splitting, audit gates, usage tracking. |
-| **[Vantis / Rivals](https://rivals.gomm.bot)** (private) | Marvel Rivals stats tracker and companion site. |
-| **Chaoly** (private) | Rental platform for motorbikes, scooters and monitors: live map, verification queue, delivery to a pin. |
-| **[AdPilot](https://adpilot.gomm.bot)** (private) | Ads and SEO control panel; every spend or publish waits in an approval queue. |
-| **Fryway Ops** (private) | AI operations system for freelance gig management. |
-| **Seyir / Akis** (private) | Home media hub for movies, series, YouTube and music. |
-| **relaymsg** (private) | Discord message relay: listener, delivery bot, API, admin panel, watchdog. |
-| [Discord bot collection](https://github.com/LindaMosep?tab=repositories&q=Discord) | Many C# Discord and Telegram bots (open source). |
-| [VoiceProcessingProject-public](https://github.com/LindaMosep/VoiceProcessingProject-public) | Voice processing in Python. |
-| [QR-Code-Generator](https://github.com/LindaMosep/QR-Code-Generator) | QR code generator in C#. |
-
-## Stack
-
-![C#](https://img.shields.io/badge/C%23-239120?logo=csharp&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
-![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-![Go](https://img.shields.io/badge/Go-00ADD8?logo=go&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white)
-![Unity](https://img.shields.io/badge/Unity-000000?logo=unity&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
-![Claude](https://img.shields.io/badge/Claude_Code-D97757?logo=anthropic&logoColor=white)
-![Discord](https://img.shields.io/badge/Discord_API-5865F2?logo=discord&logoColor=white)
-![Telegram](https://img.shields.io/badge/Telegram_API-26A5E4?logo=telegram&logoColor=white)
-
-## Developer cards
-
-The same card set (Fiverr card, animated showcase cards, QR code, hire button) can be generated for any developer on the team from one JSON file:
-
-```bash
-pip install segno                      # QR codes
-cp devcards/example.json devcards/<handle>.json   # edit: handle, Fiverr link, numbers, highlights, colors
-python3 scripts/devcard.py devcards/<handle>.json --out cards/<handle> --readme
-```
-
-`--readme` prints a ready "Work with us" block for that developer's profile README. Config fields: `handle`, `fiverr_url`, `theme` (accent colors), `fiverr` (orders, rating, response time, active gigs, repeat buyers), `notable_client`, `categories`, `reviews` (real reviews only, shortened, country instead of name) and `showcases`. An optional `fiverr_data` feed file can supply live numbers; its `override` object always wins, so owner-stated values are never replaced by a partial feed.
-
-## About the cards
-
-The cards are generated by [`scripts/`](scripts) and refreshed daily by [GitHub Actions](.github/workflows/stats.yml); project panels come from [`data/projects.json`](data/projects.json). They are pure SVG (CSS and SMIL animation, no JavaScript) in a fixed dark theme. A faint factory scene (conveyors, robot arms, gears, a building going up) loops behind the content and stops when the viewer prefers reduced motion.
-Private repositories contribute to totals only; no names, content or customer details are published. Line counts come from git history (lockfiles, dist, node_modules, images and JSON excluded; bulk vendored imports ignored); language lines are estimated from bytes.
-The Fiverr card shows public profile metrics only (no customer names, order details or earnings). The Bybit UID Verification Bot is an official Bybit community bot; Linda Mosep was its Bot Lead.
-
-<sub>Maintainer setup: add a `GH_TOKEN` secret (classic PAT with `repo` and `read:user`) so private repos are counted, and optionally `FIVERR_STATS_URL` (+ `FIVERR_STATS_TOKEN`) pointing at a read-only JSON summary. Fallback option: [github-readme-stats](https://github.com/anuraghazra/github-readme-stats).</sub>
+</details>

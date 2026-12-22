@@ -16,5 +16,21 @@
   "level": null,
   "repeat_buyers": "17%",
   "repeat_note": "recent"
+ },
+ "public": {
+  "_note": "Read from the public page fiverr.com/lindamosep. Update by hand or from the PC; the workflow keeps this object.",
+  "read_on": "2026-12-21",
+  "rating": 5.0,
+  "reviews": 291,
+  "stars": {
+   "5": 288,
+   "4": 2,
+   "3": 0,
+   "2": 0,
+   "1": 1
+  },
+  "level": "Level 1",
+  "response_time": "1 hour",
+  "gigs": 5
  }
 }

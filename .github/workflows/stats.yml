@@ -1,60 +1,59 @@
-name: Update stats card
+name: Redraw posters
 on:
   schedule:
-    - cron: "17 3 * * *"   # her gun 03:17 UTC
-    - cron: "43 15 * * *"  # yedek: GitHub zamanlanmis isleri bazen atliyor
+    - cron: "17 3 * * *"
+    - cron: "43 15 * * *"  # second run: GitHub sometimes skips a scheduled one
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: posters
 jobs:
-  stats:
+  posters:
     runs-on: ubuntu-latest
     steps:
-      - name: Token kontrol
-        id: tok
-        env:
-          T: ${{ secrets.GH_TOKEN }}
-        run: |
-          if [ -z "$T" ]; then echo "GH_TOKEN secret yok: ozel repolar sayilamaz, kart degistirilmedi"; echo ok=0 >> $GITHUB_OUTPUT; else echo ok=1 >> $GITHUB_OUTPUT; fi
       - uses: actions/checkout@v4
-        if: steps.tok.outputs.ok == '1'
       - uses: actions/setup-python@v5
-        if: steps.tok.outputs.ok == '1'
         with:
           python-version: "3.12"
-      - name: Collect and render
-        if: steps.tok.outputs.ok == '1'
+      - name: Take the newest counts from the live branch
+        run: |
+          # ai.json, tokens.json and code.json are pushed there by the PC (numbers only)
+          if git fetch -q --depth 1 origin live; then
+            for f in ai tokens code; do
+              git show "FETCH_HEAD:$f.json" > "$RUNNER_TEMP/$f.json" && python3 -m json.tool "$RUNNER_TEMP/$f.json" > /dev/null \
+                && cp "$RUNNER_TEMP/$f.json" "data/$f.json" || echo "$f.json not refreshed, keeping the last one"
+            done
+          fi
+      - name: Count repositories and languages
         env:
-          # Ozel repolari okumak icin: Settings > Secrets > Actions > GH_TOKEN
-          # (classic PAT, scope: repo, read:user). Yoksa sadece acik repolar sayilir.
+          # classic PAT with repo and read:user; without it private repositories cannot be counted
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
           CI: "1"
-          FIVERR_STATS_URL: ${{ secrets.FIVERR_STATS_URL }}
-          FIVERR_STATS_TOKEN: ${{ secrets.FIVERR_STATS_TOKEN }}
           CLONES: ${{ runner.temp }}/clones
           RAW: ${{ runner.temp }}/raw.json
         run: |
-          mkdir -p "$CLONES" out data
-          python3 scripts/collect.py
-          # Optional Fiverr summary (public metrics only): JSON with rating, reviews,
-          # orders_completed, level, response_time, active_gigs, member_since, updated
-          if [ -n "$FIVERR_STATS_URL" ]; then
-            if curl -fsS ${FIVERR_STATS_TOKEN:+-H "Authorization: Bearer $FIVERR_STATS_TOKEN"} "$FIVERR_STATS_URL" -o "$RUNNER_TEMP/fiverr.json"; then
-              # keep the owner-stated "override" object; the feed only refreshes the other fields
-              python3 -c "import json,sys;o=json.load(open('data/fiverr.json')).get('override');n=json.load(open(sys.argv[1]));n['override']=o if o else n.get('override');json.dump(n,open('data/fiverr.json','w'),indent=1,ensure_ascii=False)" "$RUNNER_TEMP/fiverr.json" || echo "fiverr merge failed, keeping last data"
-            else echo "fiverr feed unavailable, keeping last data"; fi
-          fi
-          pip install -q segno || echo "segno unavailable, QR kept"
-          cd out && python3 ../scripts/render.py "$RAW"
-          cd .. && cp out/*.svg assets/ && rm -rf out
-          python3 scripts/devcard.py devcards/lindamosep.json --out assets
-          python3 scripts/factory_card.py --out assets
-          python3 scripts/panels.py --data data/projects.json --out assets
-          # stats.json public repoda tutulmaz (ozel repo adlari icerir)
+          if [ -z "$GH_TOKEN" ]; then echo "GH_TOKEN is missing, keeping the last data"; exit 0; fi
+          mkdir -p "$CLONES"
+          python3 scripts/collect.py > /dev/null && python3 scripts/repo_facts.py "$RAW" data/github.json || echo "keeping the last repository data"
+      - name: Refresh the Fiverr figures
+        env:
+          FIVERR_STATS_URL: ${{ secrets.FIVERR_STATS_URL }}
+          FIVERR_STATS_TOKEN: ${{ secrets.FIVERR_STATS_TOKEN }}
+        run: |
+          [ -n "$FIVERR_STATS_URL" ] || exit 0
+          curl -fsS ${FIVERR_STATS_TOKEN:+-H "Authorization: Bearer $FIVERR_STATS_TOKEN"} "$FIVERR_STATS_URL" -o "$RUNNER_TEMP/fiverr.json" \
+            && python3 -c "import json,sys;o=json.load(open('data/fiverr.json'));n=json.load(open(sys.argv[1]));n.update({k:o[k] for k in ('override','public') if k in o});json.dump(n,open('data/fiverr.json','w'),indent=1,ensure_ascii=False)" "$RUNNER_TEMP/fiverr.json" \
+            || echo "fiverr feed unavailable, keeping the last data"
+      - name: Draw
+        # the 3D posters weigh megabytes, so they are redrawn on the first of the month or on a manual run
+        run: |
+          light=--light
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || [ "$(date -u +%d)" = 01 ]; then light=; fi
+          python3 scripts/build.py --readme $light
       - name: Commit
-        if: steps.tok.outputs.ok == '1'
         run: |
           git config user.name "stats-bot"
           git config user.email "stats-bot@users.noreply.github.com"
-          git add assets/*.svg data/fiverr.json 2>/dev/null || git add assets/*.svg
-          git diff --cached --quiet || git commit -m "Update stats card" && git push
+          git add assets data docs/now.json README.md README.tr.md README.de.md README.es.md README.fr.md
+          git diff --cached --quiet || { git commit -qm "Redraw posters"; git pull -q --rebase; git push; }

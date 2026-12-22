@@ -1,125 +1,96 @@
 {
- "_note": "Source for scripts/panels.py. Add a project here when it goes live (status: live | beta | dev). No customer names, revenue or private repo names beyond these public titles.",
- "panels": [
-  {
-   "slug": "trading",
-   "kind": "trading",
-   "title": "Trading bots",
-   "tag": "Crypto exchange automation",
-   "points": [
-    "Exchange API integrations",
-    "Strategy and signal bots",
-    "Telegram, Discord alerts"
-   ],
-   "chips": [
-    "Exchange APIs",
-    "C#",
-    "Python"
-   ],
-   "status": "client work",
-   "char": "bot"
-  },
-  {
-   "slug": "relaymsg",
-   "kind": "relay",
-   "title": "relaymsg",
-   "tag": "Discord message relay bot",
-   "points": [
-    "Listener to delivery bot",
-    "REST API and admin panel",
-    "Watchdog auto-restart"
-   ],
-   "chips": [
-    "Discord API",
-    "Python",
-    "Postgres",
-    "Redis"
-   ],
-   "status": "live",
-   "char": "stick"
-  },
-  {
-   "slug": "gomm",
-   "kind": "gomm",
-   "title": "gomm.bot",
-   "tag": "Home of our live products",
-   "points": [
-    "Fryway, Rivals, AdPilot",
-    "nginx, pm2, health checks",
-    "Rollback-ready releases"
-   ],
-   "chips": [
-    "VPS",
-    "nginx",
-    "pm2"
-   ],
-   "status": "live",
-   "char": "poly",
-   "url": "https://gomm.bot"
-  },
-  {
-   "slug": "fryway",
-   "kind": "game",
-   "title": "Fryway",
-   "tag": "Phones are the controllers",
-   "points": [
-    "Co-op kitchen, 1-8 players",
-    "Saboteur, campaign modes",
-    "Own AI playtest engine"
-   ],
-   "chips": [
-    "TypeScript",
-    "Canvas",
-    "WebSocket"
-   ],
-   "status": "live",
-   "char": "stick",
-   "url": "https://fryway.gomm.bot"
-  }
- ],
+ "_note": "Projects shown on the profile. Add one here when it goes live (status: live | beta | dev | open). No customer names, revenue or private repo names beyond these public titles.",
  "projects": [
   {
    "name": "Fryway",
    "what": "Multiplayer pixel kitchen game, phones as controllers",
    "status": "live",
-   "url": "https://fryway.gomm.bot"
+   "url": "https://fryway.gomm.bot",
+   "what_tr": "Telefonların kumanda olduğu çok oyunculu mutfak oyunu"
   },
   {
    "name": "Fryway Tycoon",
    "what": "Build mode: from one kitchen to a chain",
-   "status": "dev"
+   "status": "dev",
+   "what_tr": "İnşa modu: tek mutfaktan zincire",
+   "more": "Tycoon game on top of Fryway",
+   "more_tr": "Fryway üzerine kurulu işletme oyunu"
   },
   {
    "name": "Lintech OS",
    "what": "Runs a team of AI agents: tasks, audit gates, usage",
-   "status": "live"
+   "status": "live",
+   "what_tr": "Yapay zekâ ajan ekibini yönetir: görev, denetim, kullanım",
+   "more": "No agent's work lands without passing the gate",
+   "more_tr": "Hiçbir ajanın işi kapıdan geçmeden yayına girmez"
   },
   {
    "name": "Vantis (Rivals)",
    "what": "Marvel Rivals stats tracker and companion site",
    "status": "live",
-   "url": "https://rivals.gomm.bot"
+   "url": "https://rivals.gomm.bot",
+   "what_tr": "Marvel Rivals istatistik ve yardımcı sitesi"
   },
   {
    "name": "Chaoly",
    "what": "Motorbike, scooter and monitor rentals with live map",
-   "status": "dev"
+   "status": "dev",
+   "what_tr": "Canlı haritalı motosiklet, scooter ve monitör kiralama",
+   "more": "Listings, booking requests and a live map",
+   "more_tr": "İlanlar, kiralama talepleri ve canlı harita"
   },
   {
    "name": "AdPilot",
    "what": "Ads and SEO control panel with approval queue",
    "status": "live",
-   "url": "https://adpilot.gomm.bot"
+   "url": "https://adpilot.gomm.bot",
+   "what_tr": "Onay kuyruklu reklam ve SEO paneli"
   },
   {
    "name": "relaymsg",
    "what": "Discord message relay: bot, API, admin panel",
-   "status": "live"
+   "status": "live",
+   "what_tr": "Discord mesaj aktarıcı: bot, API, yönetim paneli",
+   "more": "Listener to delivery bot, watchdog that restarts it",
+   "more_tr": "Dinleyiciden dağıtıcı bota, düşerse kaldıran bekçi"
   },
   {
    "name": "Seyir / Akis",
    "what": "Home media hub: movies, series, YouTube, music",
-   "status": "beta"
+   "status": "beta",
+   "what_tr": "Ev medya merkezi: film, dizi, YouTube, müzik",
+   "more": "One screen for everything watched at home",
+   "more_tr": "Evde izlenen her şey için tek ekran"
+  },
+  {
+   "name": "Discord bots",
+   "name_tr": "Discord botları",
+   "what": "The early bots, written by hand in C#",
+   "what_tr": "İlk botlar, C# ile elle yazıldı",
+   "more": "Open source, the code is as it was",
+   "more_tr": "Açık kaynak, kod olduğu gibi duruyor",
+   "status": "open",
+   "url": "https://github.com/LindaMosep?tab=repositories&q=Discord"
+  },
+  {
+   "name": "Voice service",
+   "name_tr": "SES SERVİSİ",
+   "what": "Text to speech as an API, in Python",
+   "what_tr": "Metni sese çeviren API, Python ile",
+   "more": "Open source",
+   "more_tr": "Açık kaynak",
+   "status": "open",
+   "url": "https://github.com/LindaMosep/VoiceProcessingProject-public"
+  },
+  {
+   "name": "QR generator",
+   "name_tr": "QR ÜRETİCİ",
+   "what": "QR codes in C#",
+   "what_tr": "C# ile QR kodları",
+   "more": "Open source",
+   "more_tr": "Açık kaynak",
+   "status": "open",
+   "url": "https://github.com/LindaMosep/QR-Code-Generator"
   }
  ]
 }
