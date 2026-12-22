@@ -7,11 +7,14 @@ e-mail addresses or session ids are written to the output; dates and hours are t
 
 Usage:
   ai_usage.py --out data/ai.json [--tz 7] ROOT [ROOT ...]
+  --series FILE   also write counts by day and by hour (UTC) for the zoomable chart
+  --base FILE     also write the local starting point for live_counts.py (never leaves the machine)
+  --tokens FILE   tokens.json of every tool, so the base starts from the full total
   ROOT: a Claude projects folder, e.g. ~/.claude/projects (unreachable roots keep their cached data)
 
 A per-file cache (~/.cache/ai-usage/cache.json.gz) keyed on size and mtime keeps daily runs fast.
 """
-import argparse, datetime as dt, gzip, json, os, sys
+import argparse, datetime as dt, gzip, json, os, sys, time
 from collections import Counter, defaultdict
 
 CACHE_VERSION = 3
@@ -96,17 +99,22 @@ def model_family(m):
     return "other"
 
 
-def scan_file(path):
-    """Per-file records. users: [uuid, ts, chars]; asst: [key, ts, family, in, out, cr, cw, tools]."""
+def scan_file(path, limit=None):
+    """Per-file records, up to byte `limit` (a log may grow while it is read; live_counts.py goes on from there).
+    users: [uuid, ts, chars]; asst: [key, ts, family, in, out, cr, cw, tools]."""
     users, asst, tools, wl = [], {}, defaultdict(set), defaultdict(dict)
     norm = os.path.normpath(path).replace("\\", "/")
     sub = "/subagents/" in norm or os.path.basename(path).startswith("agent-")
-    with open(path, encoding="utf-8", errors="ignore") as fh:
+    pos = 0
+    with open(path, "rb") as fh:
         for line in fh:
-            if '"user"' not in line and '"assistant"' not in line:
+            pos += len(line)
+            if limit is not None and pos > limit:
+                break
+            if b'"user"' not in line and b'"assistant"' not in line:
                 continue
             try:
-                d = json.loads(line)
+                d = json.loads(line.decode("utf-8", "ignore"))
             except Exception:
                 continue
             kind = d.get("type") if isinstance(d, dict) else None
@@ -204,7 +212,7 @@ def scan_roots(roots, verbose=False):
                 if ent and ent.get("sig") == sig:
                     continue
                 try:
-                    data = scan_file(p)
+                    data = scan_file(p, sig[0])
                 except OSError:
                     failed = True
                     continue
@@ -321,7 +329,7 @@ def build(files, tz_hours):
         "yesterday": {"date": yday, **agg([yday])},
         "month": {"month": month, **agg(d for d in alldays if d.startswith(month))},
         "last30": {**l30, **ratios(l30)},
-        "total": {**tot, **ratios(tot)},
+        "total": {**tot, **ratios(tot), "sessions": len(set().union(*sessions_day.values())) if sessions_day else 0},
         "hours": hours, "hours30": hours30,
         "models": mix(fam_out), "models30": mix(fam_out30),
         "parallel": {"avg_sessions_per_day30": round(sum(sess30) / 30, 1), "max_sessions_day30": max(sess30 or [0]),
@@ -338,8 +346,12 @@ def main():
     ap.add_argument("roots", nargs="+")
     ap.add_argument("--out", required=True)
     ap.add_argument("--tz", type=int, default=int(os.environ.get("AI_TZ_OFFSET", "7")))
+    ap.add_argument("--series")
+    ap.add_argument("--base")
+    ap.add_argument("--tokens")
     ap.add_argument("-v", action="store_true")
     a = ap.parse_args()
+    started = time.time()
     files = scan_roots(a.roots, a.v)
     res = build(files, a.tz)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
@@ -347,6 +359,13 @@ def main():
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(res, f, indent=1)
     os.replace(tmp, a.out)
+    if a.series or a.base:
+        import live_counts
+        if a.series:
+            live_counts.write(a.series, live_counts.series(files))
+        if a.base:
+            every = json.load(open(a.tokens, encoding="utf-8")) if a.tokens else None
+            live_counts.write(a.base, live_counts.base(files, started, every))
     print(f"ai usage: {res['total']['msgs']} messages, {res['total']['out']} output tokens -> {a.out}")
 
 

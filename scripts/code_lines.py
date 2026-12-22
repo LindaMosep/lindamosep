@@ -11,7 +11,7 @@ merge: code_lines.py merge --out data/code.json part.json [part.json ...]
        keeps the owner's commits and writes public totals.
 Lock files, build output, vendored code, images, JSON and minified files are excluded.
 """
-import argparse, collections, datetime as dt, json, os, re, subprocess, sys
+import argparse, collections, datetime as dt, json, os, re, subprocess, sys, time
 
 EXCLUDE = ["*node_modules*", "*package-lock.json", "*yarn.lock", "*pnpm-lock.yaml", "*dist/*", "*.min.js",
            "*.lock", "*build/*", "*.png", "*.jpg", "*.jpeg", "*.gif", "*.webp", "*.svg", "*.json", "*vendor/*",
@@ -125,6 +125,8 @@ def cmd_merge(a):
     tot = [0, 0, 0]; per_day = collections.defaultdict(lambda: [0, 0, 0]); by_month = collections.Counter()
     bulk = 0
     others = 0
+    h0 = int(time.time() // 3600) * 3600 - (24 * 31 - 1) * 3600      # UTC days and hours for the zoomable chart
+    utc_days, utc_hours = collections.Counter(), [0] * (24 * 31)
     for t, mine, ad, de in allc.values():
         if not mine:
             others += 1
@@ -136,6 +138,9 @@ def cmd_merge(a):
         tot[0] += 1; tot[1] += ad; tot[2] += de
         p = per_day[d]; p[0] += 1; p[1] += ad; p[2] += de
         by_month[d[:7]] += ad
+        utc_days[time.strftime("%Y-%m-%d", time.gmtime(t))] += 1
+        if 0 <= t - h0 < 24 * 31 * 3600:
+            utc_hours[int(t - h0) // 3600] += 1
     days = sorted(dt.date.fromisoformat(d) for d in per_day)
     best = run = 0; prev = None
     for d in days:
@@ -161,10 +166,11 @@ def cmd_merge(a):
            "ai_written": ai,
            "last30": {"commits": sum(per_day[d][0] for d in days30), "added": sum(per_day[d][1] for d in days30)},
            "by_month": dict(sorted(by_month.items())),
-           "daily": {d: per_day[d] for d in days30}}
+           "daily": {d: per_day[d] for d in days30},
+           "series": {"tz": "UTC", "days": dict(sorted(utc_days.items())), "h0": h0, "hours": utc_hours}}
     tmp = a.out + ".tmp"
     with open(tmp, "w") as f:
-        json.dump(res, f, indent=1)
+        json.dump(res, f, separators=(",", ":"))
     os.replace(tmp, a.out)
     print(f"code: {res['commits']} commits, +{res['added']} lines -> {a.out}")
 
