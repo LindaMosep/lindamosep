@@ -323,7 +323,7 @@ const load = () => Promise.all([get("ai.json"), get("tokens.json"), get("code.js
     const again = D; D = {ai, tk, code, ser}; last = key; if (again) { feed(); drawStrip(); } else { render(); drawStrip(); } });
 load().catch(() => { document.getElementById("app").innerHTML = `<p class="err c12">${esc(t("err"))}</p>`; });
 Live.on(() => { drawStrip(); drawLine(); feed(); });
-setInterval(() => { if (document.hidden) return; drawLine(); if (Date.now() - at > 5 * 60 * 1000) { at = Date.now(); load().catch(() => {}); } }, 1000);
+setInterval(() => { if (document.hidden) return; drawLine(); if (Date.now() - at > 5 * 60 * 1000) { at = Date.now(); load().catch(() => { at = Date.now() - 4 * 60 * 1000; }); } }, 1000);
 
 function speak(i) { L = i; document.documentElement.lang = LANGS[i]; document.title = t("title") + " · Linda Mosep"; const h = document.getElementById("h1"); h.replaceChildren(NT.h1[i][0] + " ", Object.assign(document.createElement("span"), {textContent: NT.h1[i][1]}));
   for (const [id, k] of [["sub", "sub"], ["f-data", "data"], ["f-3d", "d3"], ["f-repos", "repos"], ["f-back", "back"]]) document.getElementById(id).textContent = t(k);
