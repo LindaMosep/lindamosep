@@ -3,7 +3,8 @@
 
 Writes sayac-<lang>-<theme>[-narrow].svg and sayac.json. A README cannot run scripts, so the SVG starts at
 the moment it was drawn and CSS rolls the digits from there: it is behind by the age of the picture.
-The VPS redraws it every few minutes onto the `live` branch; the 3D page reads sayac.json and the real clock."""
+The server draws it for every page view (stream/collect.py) and keeps a copy on the `live` branch every
+few minutes; the 3D page reads sayac.json and the real clock."""
 import argparse, calendar, datetime as dt, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -117,7 +118,7 @@ class Clock:
 
 
 def figures(D):
-    return [(facts.short(D["tokens"]), w("tokens")), (facts.short(D["lines"]), w("lines")),
+    return [(facts.num(D["tokens"]), w("tokens")), (facts.short(D["lines"]), w("lines")),
             (facts.num(D["repos"]), w("repos")), (D["orders"], w("orders"))]
 
 

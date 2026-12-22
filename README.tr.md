@@ -8,8 +8,8 @@
 
 <p align="center">
 <a href="https://lindamosep.github.io/lindamosep/?lang=tr"><picture><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/tr/hero-narrow.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/tr/hero.svg" alt="Linda Mosep: oyunlar, botlar, uygulamalar ve yapay zekâ ajanları. İlk commit 28 Mar 2021. Karakterin saçında günün her saati için bir çubuk, toplam 24 çubuk var." width="820"></picture></a>
-<a href="https://lindamosep.github.io/lindamosep/?lang=tr#clock"><picture><source media="(max-width: 920px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-tr-light-narrow.svg"><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-tr-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-tr-light.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-tr-dark.svg" alt="İşleyen sayaç: ilk commit'ten (28 Mart 2021) ve GitHub hesabı açıldığından beri geçen süre; işlenen token, kod satırı, depo ve sipariş sayıları." width="820"></picture></a>
-<br><sub>Yukarıdaki resim yaklaşık 10 dakikada bir yeniden çizilir, GitHub onu 5 dakika daha eski gösterebilir. <a href="https://lindamosep.github.io/lindamosep/numbers.html?lang=tr">Yaklaşık dakikada bir ölçülen, yakınlaştırılabilen sayaçlar</a></sub>
+<a href="https://lindamosep.github.io/lindamosep/?lang=tr#clock"><picture><source media="(max-width: 920px) and (prefers-color-scheme: light)" srcset="https://sayac.185-196-21-109.sslip.io/sayac-tr-light-narrow.svg"><source media="(max-width: 920px)" srcset="https://sayac.185-196-21-109.sslip.io/sayac-tr-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="https://sayac.185-196-21-109.sslip.io/sayac-tr-light.svg"><img src="https://sayac.185-196-21-109.sslip.io/sayac-tr-dark.svg" alt="İşleyen sayaç: ilk commit'ten (28 Mart 2021) ve GitHub hesabı açıldığından beri geçen süre; işlenen token, kod satırı, depo ve sipariş sayıları." width="820"></picture></a>
+<br><sub>Yukarıdaki resim bu sayfa her açıldığında sunucumda o saniyenin token toplamıyla çizilir. <a href="https://lindamosep.github.io/lindamosep/numbers.html?lang=tr">Sayıların canlı ilerleyişini izle, yakınlaştır</a></sub>
 </p>
 
 <p align="center">
@@ -52,13 +52,13 @@
 Her afişi [`scripts/`](scripts) klasöründeki kod, [`data/`](data) içindeki JSON dosyalarından beş dilde çizer ve günde iki kez yeniler. Şekiller verinin kendisi: çubuklar, daireler, harfler ve noktalar ölçekli. Tek istisna oturum afişindeki şeritler, onlar gerçek saatleri değil zirvedeki sayıyı gösterir.
 
 - **3D sahneler** bu sayfa için bir kez modellendi ve çizildi. Karakterin saçı da veri: 24 çubuk, her saate bir tane, uzunluğu 21 Aralık 2026'da biten 30 günde o saatte yazdığım mesaj kadar. Sahne yeniden çizilene kadar değişmez.
-- **Yıllar** git geçmişimdeki ilk commit'ten, 28 Mart 2021'den sayılır. İlk afişin altındaki sayaç sunucumda birkaç dakikada bir yeniden çizilir ve o andan başlar; birkaç dakika geride olabilir.
+- **Yıllar** git geçmişimdeki ilk commit'ten, 28 Mart 2021'den sayılır. İlk afişin altındaki sayaç sayfa açıldığında sunucumda çizilir. README içinde kod çalışmaz; token toplamı sayfa yenilenene kadar o saniyede kalır.
 - **Serüven** bu README'nin 2022 ve 2024 sürümlerinde yazdıklarımı izler. Proje sayısı (400+) ve Bybit rakamları kendi beyanım.
 - **Commit ve satırlar** çalıştığım bütün makinelerin git geçmişinden gelir. Kilit dosyaları, derlemeler, bağımlılıklar, görseller ve JSON sayılmaz.
 - **Mesaj, araç çağrısı, oturum ve token** kendi yerel kayıtlarımdan sayılır. Makineden yalnızca adetler çıkar; mesaj, dosya adı ya da proje adı çıkmaz.
 - **Diller** özel olanlar dahil bütün depolarım için GitHub'ın bayt sayımı. Satırlar bayttan tahmin.
 - **Fiverr puanı ve yorumları** herkese açık Fiverr sayfamdan, afişte yazan tarihte okundu. Fiverr dışındaki işler hiçbir yerde sayılmaz.
 
-[Sayılar sayfası](https://lindamosep.github.io/lindamosep/numbers.html) birkaç dakikada bir yenilenir. Yazı tipleri Anton ve Inter Tight, ikisi de SIL Open Font License ile.
+[Sayılar sayfası](https://lindamosep.github.io/lindamosep/numbers.html) canlı akıştır: bir model yanıt verdiği anda sayı değişir. Yazı tipleri Anton ve Inter Tight, ikisi de SIL Open Font License ile.
 
 </details>

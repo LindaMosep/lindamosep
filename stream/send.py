@@ -400,6 +400,7 @@ def run(a):
                     if ends:
                         logs.pos.update(ends)
                         logs.dirty = True
+                        logs.save()
                     batch, ends = [], {}
                 for rows, p, end in logs.news():
                     batch += rows
@@ -449,7 +450,10 @@ def scan(a):
             logs.pos[p] = r[1]
             keep(r[0], ans, seen)
     by = {}
-    for src, c in ans.values():
+    if a.dump:       # one line per answer, to compare with the collector's own table
+        with open(a.dump, "w") as f:
+            f.writelines("%s %d %d\n" % (k, sum(c), ts) for k, (_, c, ts) in ans.items())
+    for src, c, _ in ans.values():
         by[src] = [x + y for x, y in zip(by.get(src, [0] * 4), c)]
     return {"at": int(time.time()), "total": sum(map(sum, by.values())), "by": by, "answers": len(ans), "msgs": len(seen["u"]), "tools": len(seen["t"]),
             "files": len(logs.files), "unreadable_lines": logs.bad, "no_permission": len(logs.denied)}, ans, seen
@@ -459,7 +463,7 @@ def keep(rows, ans, seen):
     for r in rows:
         if r[0] == "a":
             o = ans.get(r[1])
-            ans[r[1]] = (r[2], r[5:9]) if o is None else (o[0], [max(x, y) for x, y in zip(o[1], r[5:9])])
+            ans[r[1]] = (r[2], r[5:9], r[4]) if o is None else (o[0], [max(x, y) for x, y in zip(o[1], r[5:9])], o[2])
         else:
             seen[r[0]].add(r[1])
 
@@ -505,6 +509,7 @@ if __name__ == "__main__":
     ap.add_argument("--sock")
     ap.add_argument("--bridge")
     ap.add_argument("--scan", action="store_true")
+    ap.add_argument("--dump", help="with --scan: also write key, tokens and time of every answer to this file")
     ap.add_argument("--install", action="store_true")
     a = ap.parse_args()
     a.homes = [h.replace("\\", "/").rstrip("/") for h in a.homes or [os.path.expanduser("~")]]

@@ -8,8 +8,8 @@
 
 <p align="center">
 <a href="https://lindamosep.github.io/lindamosep/?lang=de"><picture><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/de/hero-narrow.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/de/hero.svg" alt="Linda Mosep: Spiele, Bots, Apps und KI-Agenten. Erster Commit am 28. Mär 2021. Das Haar der Figur besteht aus 24 Stäben, einem pro Stunde des Tages." width="820"></picture></a>
-<a href="https://lindamosep.github.io/lindamosep/?lang=de#clock"><picture><source media="(max-width: 920px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-de-light-narrow.svg"><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-de-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-de-light.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-de-dark.svg" alt="Laufender Zähler: Zeit seit dem ersten Commit (28. März 2021) und seit Eröffnung des GitHub-Kontos, dazu Token, Codezeilen, Repositories und Aufträge." width="820"></picture></a>
-<br><sub>Das Bild oben wird etwa alle 10 Minuten neu gezeichnet, GitHub zeigt es eventuell 5 Minuten länger. <a href="https://lindamosep.github.io/lindamosep/numbers.html?lang=de">Etwa jede Minute gemessene Zähler mit Zoom</a></sub>
+<a href="https://lindamosep.github.io/lindamosep/?lang=de#clock"><picture><source media="(max-width: 920px) and (prefers-color-scheme: light)" srcset="https://sayac.185-196-21-109.sslip.io/sayac-de-light-narrow.svg"><source media="(max-width: 920px)" srcset="https://sayac.185-196-21-109.sslip.io/sayac-de-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="https://sayac.185-196-21-109.sslip.io/sayac-de-light.svg"><img src="https://sayac.185-196-21-109.sslip.io/sayac-de-dark.svg" alt="Laufender Zähler: Zeit seit dem ersten Commit (28. März 2021) und seit Eröffnung des GitHub-Kontos, dazu Token, Codezeilen, Repositories und Aufträge." width="820"></picture></a>
+<br><sub>Das Bild oben zeichnet mein Server bei jedem Öffnen dieser Seite, mit der Token-Summe dieser Sekunde. <a href="https://lindamosep.github.io/lindamosep/numbers.html?lang=de">Die Zahlen live laufen sehen, mit Zoom</a></sub>
 </p>
 
 <p align="center">
@@ -52,13 +52,13 @@
 Jedes Plakat zeichnet der Code in [`scripts/`](scripts) aus den JSON-Dateien in [`data/`](data), zweimal am Tag und in fünf Sprachen. Die Formen sind die Daten: Balken, Kreise, Buchstaben und Punkte sind maßstäblich. Ausnahme sind die Spuren im Sitzungsplakat, sie zeigen die Höchstzahl und keine echten Uhrzeiten.
 
 - **Die 3D-Szenen** wurden für diese Seite einmal modelliert und gerendert. Auch das Haar der Figur ist Daten: 24 Stäbe, einer pro Stunde, so lang wie die Zahl meiner Nachrichten in dieser Stunde während der 30 Tage bis zum 21. Dezember 2026. Es ändert sich erst, wenn die Szene neu gerendert wird.
-- **Die Jahre** zählen ab dem ersten Commit in meinem Git-Verlauf, dem 28. März 2021. Der laufende Zähler unter dem ersten Poster wird alle paar Minuten auf meinem Server neu gezeichnet und kann einige Minuten nachgehen.
+- **Die Jahre** zählen ab dem ersten Commit in meinem Git-Verlauf, dem 28. März 2021. Der laufende Zähler unter dem ersten Poster wird beim Öffnen der Seite auf meinem Server gezeichnet. Ein README führt keinen Code aus, deshalb bleibt die Token-Summe bis zum Neuladen stehen.
 - **Die Geschichte** folgt dem, was ich in den Fassungen dieser README von 2022 und 2024 geschrieben habe. Die Projektzahl (400+) und die Bybit-Zahlen sind meine eigenen Angaben.
 - **Commits und Zeilen** stammen aus dem Git-Verlauf aller Rechner, an denen ich arbeite. Lockfiles, Builds, Abhängigkeiten, Bilder und JSON zählen nicht mit.
 - **Nachrichten, Werkzeugaufrufe, Sitzungen und Tokens** werden aus meinen eigenen lokalen Protokollen gezählt. Nur Anzahlen verlassen den Rechner, nie eine Eingabe, ein Dateiname oder ein Projektname.
 - **Sprachen** sind GitHubs Bytezahlen über alle meine Repositories, auch die privaten. Zeilen sind aus Bytes geschätzt.
 - **Fiverr-Bewertung und Rezensionen** sind von meiner öffentlichen Fiverr-Seite abgelesen, am Datum, das auf dem Plakat steht. Kundenarbeit außerhalb von Fiverr wird nirgends mitgezählt.
 
-Die [Zahlenseite](https://lindamosep.github.io/lindamosep/numbers.html) aktualisiert sich alle paar Minuten. Schriften: Anton und Inter Tight, beide unter der SIL Open Font License.
+Die [Zahlenseite](https://lindamosep.github.io/lindamosep/numbers.html) ist ein Live-Stream: Eine Zahl springt, sobald ein Modell antwortet. Schriften: Anton und Inter Tight, beide unter der SIL Open Font License.
 
 </details>
