@@ -69,5 +69,6 @@ if a.readme:  # the 3D page reads its figures from here
     J = F["J"]
     now = dict(years=F["years"], months=F["months_more"], peak=F["peak"], tokens=F["tokens"], cached=round(F["cached"] * 100), date=F["updated"],
                commits=J["code"]["commits"], added=J["code"]["added"], msgs=J["ai"]["total"]["msgs"], tools=J["ai"]["total"]["tools"], repos=J["github"]["repos"]["own"],
-               rating=F["rating"], reviews=F["reviews"], five=F["five"], fvdate=J["fiverr"]["public"]["read_on"], writer=J["links"].get("writer", ""))
+               rating=F["rating"], reviews=F["reviews"], five=F["five"], fvdate=J["fiverr"]["public"]["read_on"], writer=J["links"].get("writer", ""), orders=F["orders"],
+               **{k: v for k, v in json.load(open(os.path.join(a.data, "dates.json"))).items() if not k.endswith("_source")})
     json.dump(now, open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "now.json"), "w", encoding="utf-8"), indent=1)

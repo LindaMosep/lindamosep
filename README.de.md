@@ -3,7 +3,8 @@
 </p>
 
 <p align="center">
-<a href="https://lindamosep.github.io/lindamosep/?lang=de"><picture><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/de/hero-narrow.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/de/hero.svg" alt="Linda Mosep: Spiele, Bots, Apps und KI-Agenten. 5 Jahre und 8 Monate seit dem ersten Commit. Das Haar der Figur besteht aus 24 Stäben, einem pro Stunde des Tages." width="820"></picture></a>
+<a href="https://lindamosep.github.io/lindamosep/?lang=de"><picture><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/de/hero-narrow.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/de/hero.svg" alt="Linda Mosep: Spiele, Bots, Apps und KI-Agenten. Erster Commit am 28. Mär 2021. Das Haar der Figur besteht aus 24 Stäben, einem pro Stunde des Tages." width="820"></picture></a>
+<a href="https://lindamosep.github.io/lindamosep/?lang=de#clock"><picture><source media="(max-width: 920px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-de-light-narrow.svg"><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-de-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-de-light.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-de-dark.svg" alt="Laufender Zähler: Zeit seit dem ersten Commit (28. März 2021) und seit Eröffnung des GitHub-Kontos, dazu Token, Codezeilen, Repositories und Aufträge." width="820"></picture></a>
 </p>
 
 <p align="center">
@@ -43,7 +44,7 @@
 Jedes Plakat zeichnet der Code in [`scripts/`](scripts) aus den JSON-Dateien in [`data/`](data), zweimal am Tag und in fünf Sprachen. Die Formen sind die Daten: Balken, Kreise, Buchstaben und Punkte sind maßstäblich. Ausnahme sind die Spuren im Sitzungsplakat, sie zeigen die Höchstzahl und keine echten Uhrzeiten.
 
 - **Die 3D-Szenen** wurden für diese Seite einmal modelliert und gerendert. Auch das Haar der Figur ist Daten: 24 Stäbe, einer pro Stunde, so lang wie die Zahl meiner Nachrichten in dieser Stunde während der 30 Tage bis zum 21. Dezember 2026. Es ändert sich erst, wenn die Szene neu gerendert wird.
-- **Die Jahre** zählen ab dem ersten Commit in meinem Git-Verlauf, dem 28. März 2021.
+- **Die Jahre** zählen ab dem ersten Commit in meinem Git-Verlauf, dem 28. März 2021. Der laufende Zähler unter dem ersten Poster wird alle paar Minuten auf meinem Server neu gezeichnet und kann einige Minuten nachgehen.
 - **Die Geschichte** folgt dem, was ich in den Fassungen dieser README von 2022 und 2024 geschrieben habe. Die Projektzahl (400+) und die Bybit-Zahlen sind meine eigenen Angaben.
 - **Commits und Zeilen** stammen aus dem Git-Verlauf aller Rechner, an denen ich arbeite. Lockfiles, Builds, Abhängigkeiten, Bilder und JSON zählen nicht mit.
 - **Nachrichten, Werkzeugaufrufe, Sitzungen und Tokens** werden aus meinen eigenen lokalen Protokollen gezählt. Nur Anzahlen verlassen den Rechner, nie eine Eingabe, ein Dateiname oder ein Projektname.

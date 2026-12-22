@@ -3,7 +3,8 @@
 </p>
 
 <p align="center">
-<a href="https://lindamosep.github.io/lindamosep/?lang=fr"><picture><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/fr/hero-narrow.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/fr/hero.svg" alt="Linda Mosep : jeux, bots, applis et agents IA. 5 ans et 8 mois depuis le premier commit. Les cheveux du personnage sont 24 tiges, une par heure de la journée." width="820"></picture></a>
+<a href="https://lindamosep.github.io/lindamosep/?lang=fr"><picture><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/fr/hero-narrow.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/fr/hero.svg" alt="Linda Mosep : jeux, bots, applis et agents IA. Premier commit le 28 mars 2021. Les cheveux du personnage sont 24 tiges, une par heure de la journée." width="820"></picture></a>
+<a href="https://lindamosep.github.io/lindamosep/?lang=fr#clock"><picture><source media="(max-width: 920px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-fr-light-narrow.svg"><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-fr-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-fr-light.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-fr-dark.svg" alt="Compteur en marche : temps écoulé depuis le premier commit (28 mars 2021) et depuis l'ouverture du compte GitHub, avec tokens, lignes de code, dépôts et commandes." width="820"></picture></a>
 </p>
 
 <p align="center">
@@ -43,7 +44,7 @@
 Chaque affiche est dessinée par le code de [`scripts/`](scripts) à partir des fichiers JSON de [`data/`](data), deux fois par jour et en cinq langues. Les formes sont les données : barres, cercles, lettres et points sont à l'échelle. Seule exception, les lignes de l'affiche des sessions, qui montrent le nombre maximal et non de vrais horaires.
 
 - **Les scènes 3D** ont été modélisées et rendues une seule fois pour cette page. Les cheveux du personnage sont aussi des données : 24 tiges, une par heure, aussi longues que les messages que j'ai tapés à cette heure pendant les 30 jours qui se terminent le 21 décembre 2026. Rien ne change tant que la scène n'est pas rendue à nouveau.
-- **Les années** se comptent depuis le premier commit de mon historique git, le 28 mars 2021.
+- **Les années** se comptent depuis le premier commit de mon historique git, le 28 mars 2021. Le compteur sous la première affiche est redessiné toutes les quelques minutes sur mon serveur et peut retarder de quelques minutes.
 - **L'histoire** suit ce que j'ai écrit dans les versions 2022 et 2024 de ce README. Le nombre de projets (400+) et les chiffres de Bybit sont mes propres déclarations.
 - **Les commits et les lignes** viennent de l'historique git de toutes les machines sur lesquelles je travaille. Lockfiles, builds, dépendances, images et JSON ne comptent pas.
 - **Les messages, appels d'outils, sessions et tokens** sont comptés dans mes propres journaux locaux. Seuls des nombres quittent la machine, jamais un message, un nom de fichier ou un nom de projet.

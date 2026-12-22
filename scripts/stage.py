@@ -25,20 +25,15 @@ def cycle(P, words, x, y, size, width, hold=2.4, fill=ORANGE):
     return f'<g clip-path="{c}">{P.anim(col, fr, hold * N, "out")}</g>'
 
 
-def age(F):
-    y, m = F["years"], F["months_more"]
-    return T(f'{y} years' + (f' and {m} months' if m > 1 else ' and 1 month' if m else ''), f'{y} yıl' + (f' {m} ay' if m else ''))
-
-
 # ------------------------------------------------------------------ hero
 def hero(F, nw):
-    title = T(f'Linda Mosep: games, bots, apps and AI agents. {age(F)} since the first commit. The character has 24 rods of hair, one for each hour of the day.',
-              f'Linda Mosep: oyunlar, botlar, uygulamalar ve yapay zekâ ajanları. İlk commit\'ten bu yana {age(F)}. Karakterin saçında günün her saati için bir çubuk, toplam 24 çubuk var.')
+    title = T(f'Linda Mosep: games, bots, apps and AI agents. First commit on {F["code_first"]}. The character has 24 rods of hair, one for each hour of the day.',
+              f'Linda Mosep: oyunlar, botlar, uygulamalar ve yapay zekâ ajanları. İlk commit {F["code_first"]}. Karakterin saçında günün her saati için bir çubuk, toplam 24 çubuk var.')
     words = T(["GAMES", "BOTS", "APPS", "AI AGENTS"], ["OYUN", "BOT", "UYGULAMA", "AJAN"])
     f = FILM["hero"]
     note = T(f'The hair is a clock: 24 rods, one per hour. The longer the rod, the more I typed to my agents in that hour. Lime is the busiest, 15:00 {F["tz"]}. Set on {F["hair_day"]}.',
              f'Saç bir saat: 24 çubuk, her saate bir tane. Çubuk ne kadar uzunsa o saatte ajanlarıma o kadar çok yazmışım. Limon yeşili en yoğun saat, 15:00 {F["tz"]}. Ölçüm {F["hair_day"]}.')
-    first = T(f'{age(F)} since the first commit', f'İlk commit\'ten bu yana {age(F)}')
+    first = T(f'First commit on {F["code_first"]}', f'İlk commit {F["code_first"]}')
     W, H = (600, 1236) if nw else (1200, 800)
     P = Poster(W, H, dict(SOLO, ink=INK), title, bg=ORANGE)
     g = P.radial([(0, "#ff8257", 1), (.55, "#ff5a2c", .75), (1, "#f23d10", 0)])

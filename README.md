@@ -3,7 +3,8 @@
 </p>
 
 <p align="center">
-<a href="https://lindamosep.github.io/lindamosep/"><picture><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/hero-narrow.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/hero.svg" alt="Linda Mosep: games, bots, apps and AI agents. 5 years and 8 months since the first commit. The character has 24 rods of hair, one for each hour of the day." width="820"></picture></a>
+<a href="https://lindamosep.github.io/lindamosep/"><picture><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/hero-narrow.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/hero.svg" alt="Linda Mosep: games, bots, apps and AI agents. First commit on 28 Mar 2021. The character has 24 rods of hair, one for each hour of the day." width="820"></picture></a>
+<a href="https://lindamosep.github.io/lindamosep/?lang=en#clock"><picture><source media="(max-width: 920px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-en-light-narrow.svg"><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-en-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-en-light.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-en-dark.svg" alt="A running counter: time since the first commit (28 March 2021) and since the GitHub account was opened, with tokens processed, lines of code, repositories and orders." width="820"></picture></a>
 </p>
 
 <p align="center">
@@ -43,7 +44,7 @@
 Every poster is drawn by [`scripts/`](scripts) from the JSON files in [`data/`](data) and redrawn twice a day, in five languages. The shapes are the data: bars, circles, letters and dots are to scale. The lanes in the sessions poster are the exception, they show the peak count and not real session times.
 
 - **The 3D scenes** were modelled and rendered once for this page. The hair of the character is data too: 24 rods, one per hour, as long as the messages I typed in that hour over the 30 days that ended on 21 December 2026. It does not change until the scene is rendered again.
-- **Years** are counted from the first commit in my git history, 28 March 2021.
+- **Years** are counted from the first commit in my git history, 28 March 2021. The running counter under the first poster is redrawn every few minutes on my server and starts from that moment, so it can be a few minutes behind.
 - **The story** follows what I wrote in the 2022 and 2024 versions of this README. The project count (400+) and the Bybit figures are my own statements.
 - **Commits and lines** come from the git history of every machine I work on. Lockfiles, builds, dependencies, images and JSON are left out.
 - **Messages, tool calls, sessions and tokens** are counted from my own local logs. Only counts leave the machine, never a prompt, a file name or a project name.

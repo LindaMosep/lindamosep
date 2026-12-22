@@ -3,7 +3,8 @@
 </p>
 
 <p align="center">
-<a href="https://lindamosep.github.io/lindamosep/?lang=tr"><picture><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/tr/hero-narrow.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/tr/hero.svg" alt="Linda Mosep: oyunlar, botlar, uygulamalar ve yapay zekâ ajanları. İlk commit'ten bu yana 5 yıl 8 ay. Karakterin saçında günün her saati için bir çubuk, toplam 24 çubuk var." width="820"></picture></a>
+<a href="https://lindamosep.github.io/lindamosep/?lang=tr"><picture><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/tr/hero-narrow.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/tr/hero.svg" alt="Linda Mosep: oyunlar, botlar, uygulamalar ve yapay zekâ ajanları. İlk commit 28 Mar 2021. Karakterin saçında günün her saati için bir çubuk, toplam 24 çubuk var." width="820"></picture></a>
+<a href="https://lindamosep.github.io/lindamosep/?lang=tr#clock"><picture><source media="(max-width: 920px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-tr-light-narrow.svg"><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-tr-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-tr-light.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac-tr-dark.svg" alt="İşleyen sayaç: ilk commit'ten (28 Mart 2021) ve GitHub hesabı açıldığından beri geçen süre; işlenen token, kod satırı, depo ve sipariş sayıları." width="820"></picture></a>
 </p>
 
 <p align="center">
@@ -43,7 +44,7 @@
 Her afişi [`scripts/`](scripts) klasöründeki kod, [`data/`](data) içindeki JSON dosyalarından beş dilde çizer ve günde iki kez yeniler. Şekiller verinin kendisi: çubuklar, daireler, harfler ve noktalar ölçekli. Tek istisna oturum afişindeki şeritler, onlar gerçek saatleri değil zirvedeki sayıyı gösterir.
 
 - **3D sahneler** bu sayfa için bir kez modellendi ve çizildi. Karakterin saçı da veri: 24 çubuk, her saate bir tane, uzunluğu 21 Aralık 2026'da biten 30 günde o saatte yazdığım mesaj kadar. Sahne yeniden çizilene kadar değişmez.
-- **Yıllar** git geçmişimdeki ilk commit'ten, 28 Mart 2021'den sayılır.
+- **Yıllar** git geçmişimdeki ilk commit'ten, 28 Mart 2021'den sayılır. İlk afişin altındaki sayaç sunucumda birkaç dakikada bir yeniden çizilir ve o andan başlar; birkaç dakika geride olabilir.
 - **Serüven** bu README'nin 2022 ve 2024 sürümlerinde yazdıklarımı izler. Proje sayısı (400+) ve Bybit rakamları kendi beyanım.
 - **Commit ve satırlar** çalıştığım bütün makinelerin git geçmişinden gelir. Kilit dosyaları, derlemeler, bağımlılıklar, görseller ve JSON sayılmaz.
 - **Mesaj, araç çağrısı, oturum ve token** kendi yerel kayıtlarımdan sayılır. Makineden yalnızca adetler çıkar; mesaj, dosya adı ya da proje adı çıkmaz.

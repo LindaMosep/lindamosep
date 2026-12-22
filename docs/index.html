@@ -55,6 +55,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media(max-width:820px){.hero{max-height:none;height:auto;min-height:0}.stage{position:relative;height:min(128vw,74svh)}.name{flex-direction:column;align-items:center;justify-content:space-between;padding:74px 0 0}.name span{font-size:39vw;transform:none;line-height:1.05}.name span+span{color:var(--ink)}.spin{bottom:0;height:86%}.hint{bottom:14px}.foot{grid-template-columns:1fr;gap:12px;padding-block:22px 28px}.roll{font-size:19vw}}
 @media(min-width:821px){.stage{position:static}}
 
+/* ---- clock */
+.clock .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:clamp(30px,4vw,60px)}
+.clock h3{font:700 17px "Inter Tight",sans-serif;color:var(--mut)}
+.clock .ymd{font-family:Anton,Impact,sans-serif;font-size:clamp(28px,3.4vw,56px);line-height:1.3;margin-top:10px}
+.clock .hms{font-family:Anton,Impact,sans-serif;font-size:clamp(58px,9vw,150px);line-height:1.15;color:var(--hot);font-variant-numeric:tabular-nums;white-space:nowrap}
+.clock .two>div+div .hms{color:var(--lime)}
+.clock .tot{display:grid;gap:4px;border-top:2px solid var(--line);padding-top:12px}
+.clock .tot b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(28px,3vw,46px);line-height:1.25;font-variant-numeric:tabular-nums;margin-right:10px}
+.clock .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:clamp(40px,6vw,90px) 0 0}
+.clock .four div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.clock .four dd{margin:0;font-family:Anton,Impact,sans-serif;font-size:clamp(46px,5.6vw,96px);line-height:1.15}
+.clock .four dt,.clock .lead{color:var(--mut)}
+@media(max-width:820px){.clock .two{grid-template-columns:minmax(0,1fr)}.clock .hms{font-size:19vw}.clock .four{grid-template-columns:repeat(2,minmax(0,1fr))}.foot b{font-variant-numeric:tabular-nums}}
+
 /* ---- story */
 .story{position:relative;height:620vh}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);background:var(--ink)}
@@ -148,8 +162,10 @@ footer{padding:26px var(--pad) 40px;color:var(--mut)}
   <h1 class="name d" aria-label="Linda Mosep"><span>LINDA</span><span>MOSEP</span></h1>
   <div class="spin" id="spin" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"><canvas></canvas></div>
   <div class="hint" id="hint"></div></div>
-  <div class="foot"><div class="roll d" id="roll"><div></div></div><p><b id="since"></b><span id="hair"></span></p></div>
+  <div class="foot"><div class="roll d" id="roll"><div></div></div><p><span id="since"></span><b id="ago"></b><span id="hair"></span></p></div>
 </section>
+<section class="wide clock" id="clock"><h2 id="t-clock"></h2><div class="two" id="clocks"></div>
+  <dl class="four" id="cnums"></dl><p class="lead" id="estimate"></p><p class="lead" id="csource"></p></section>
 <section class="story" id="story"><div class="pin">
   <div class="film"><canvas id="fa"></canvas><div class="blade" id="blade"></div><canvas id="fb"></canvas></div>
   <div class="say"><div class="words" id="words" aria-live="polite"><h2></h2><p></p></div><div class="tabs" id="tabs"></div></div>
@@ -177,7 +193,7 @@ const nf = (v, o) => new Intl.NumberFormat(LANGS[L], o).format(v);
 const big = (v) => nf(v, v >= 1e4 ? {notation: "compact", maximumFractionDigits: v >= 1e6 ? 1 : 0} : {useGrouping: true});
 const date = (s) => new Date(s + "T00:00:00Z").toLocaleDateString(LANGS[L], {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"});
 const KEYS = [...new Set(TEXT.groups.flatMap(g => g.keys))];
-const fill = (s) => s.replace(/\{(\w+)\}/g, (_, k) => k == "date" || k == "fvdate" ? date(NOW[k]) : k == "keys" ? KEYS.length : k == "tokens" ? big(NOW.tokens) : k == "rating" ? nf(NOW.rating, {minimumFractionDigits: 1}) : NOW[k]);
+const fill = (s) => s.replace(/\{(\w+)\}/g, (_, k) => k == "date" || k == "fvdate" ? date(NOW[k]) : k == "first" ? date(NOW.first_commit.slice(0, 10)) : k == "keys" ? KEYS.length : k == "tokens" ? big(NOW.tokens) : k == "rating" ? nf(NOW.rating, {minimumFractionDigits: 1}) : NOW[k]);
 const t = (a) => fill(a[L] ?? a[0]);
 
 /* ---- films: one sheet per loop, 12 frames a second */
@@ -243,9 +259,31 @@ NK.forEach(() => { const d = el("div"); d.append(el("dt"), el("dd")); $("dl").ap
 const roll = $("roll").firstElementChild; let ri = 0;
 if (!still) setInterval(() => { if (document.hidden) return; ri++; roll.style.transition = ""; roll.style.transform = `translateY(${-ri * 1.28}em)`; if (ri == TEXT.kinds[L].length) setTimeout(() => { ri = 0; roll.style.transition = "none"; roll.style.transform = ""; }, 520); }, 2400);
 
+/* ---- the clock: real elapsed time; the token estimate comes only from the last two measurements */
+let MEASURED = NOW;
+const addMonths = (d, m) => { const x = new Date(d); x.setUTCDate(1); x.setUTCMonth(x.getUTCMonth() + m); x.setUTCDate(Math.min(d.getUTCDate(), new Date(Date.UTC(x.getUTCFullYear(), x.getUTCMonth() + 1, 0)).getUTCDate())); return x; };
+function elapsed(iso, now) { const s = new Date(iso); let m = (now.getUTCFullYear() - s.getUTCFullYear()) * 12 + now.getUTCMonth() - s.getUTCMonth(); if (addMonths(s, m) > now) m--;
+  const rest = Math.floor((now - addMonths(s, m)) / 1000), all = Math.floor((now - s) / 1000);
+  return {Y: Math.floor(m / 12), M: m % 12, D: Math.floor(rest / 86400), h: Math.floor(rest / 3600) % 24, m: Math.floor(rest / 60) % 60, s: rest % 60, all}; }
+const two = (v) => String(v).padStart(2, "0"), BOXES = ["cfirst", "caccount"], KINDS = ["tokens", "lines", "repos", "orders"];
+BOXES.forEach(() => { const d = el("div"), tot = el("p", "tot"); for (let i = 0; i < 3; i++) { const q = el("span"); q.append(el("b"), el("span")); tot.append(q); } d.append(el("h3"), el("div", "ymd"), el("div", "hms"), tot); $("clocks").append(d); });
+KINDS.forEach(() => { const d = el("div"); d.append(el("dt"), el("dd")); $("cnums").append(d); });
+function tick() { const now = new Date();
+  [NOW.first_commit, NOW.account_created].forEach((iso, i) => { const e = elapsed(iso, now), [h, ymd, hms, tot] = $("clocks").children[i].children;
+    h.textContent = t(TEXT[BOXES[i]]) + " · " + date(iso.slice(0, 10)); ymd.textContent = (TEXT.ymd[L]).replace(/\{([YMD])\}/g, (_, k) => e[k]); hms.textContent = two(e.h) + ":" + two(e.m) + ":" + two(e.s);
+    [Math.floor(e.all / 3600), Math.floor(e.all / 60), e.all].forEach((v, j) => { tot.children[j].children[0].textContent = nf(v); tot.children[j].children[1].textContent = TEXT.units[L][j]; });
+    if (!i) $("ago").textContent = ymd.textContent + " " + hms.textContent; });
+  const k = MEASURED.marks ?? [], [a, b] = k.length > 1 ? k.slice(-2) : [];
+  const ahead = a && b[0] > a[0] && b[1] > a[1] ? Math.min(1800, Math.max(0, now / 1000 - b[0])) : 0;
+  $("estimate").textContent = ahead ? TEXT.estimate[L].replace("{est}", nf(Math.round(b[1] + (b[1] - a[1]) / (b[0] - a[0]) * ahead))) : ""; }
+function counts() { KINDS.forEach((k, j) => { const d = $("cnums").children[j]; d.children[0].textContent = t(TEXT.cnum[k]);
+  const v = MEASURED[k] ?? (k == "lines" ? NOW.added : NOW[k]); d.children[1].textContent = typeof v == "number" ? big(v) : v; }); }
+fetch("https://raw.githubusercontent.com/LindaMosep/lindamosep/live/sayac.json").then(r => r.ok ? r.json() : null).then(j => { if (j) { MEASURED = j; counts(); tick(); } }).catch(() => {});
+if (!still) setInterval(() => { if (!document.hidden) tick(); }, 1000);
+
 /* ---- language */
 function speakAll(i) { L = i; document.documentElement.lang = LANGS[i]; document.title = t(TEXT.title);
-  ["drag:hint", "since:since", "hair:hair", "work:t-work", "more:t-more", "skills:t-skills", "nums:t-nums", "numnote:numnote", "all:all", "writertext:writertext", "hire:t-hire", "hiretext:hiretext", "hirego:hirego", "back:back"].forEach(p => { const [k, id] = p.split(":"); $(id).textContent = t(TEXT[k]); });
+  ["drag:hint", "since:since", "hair:hair", "work:t-work", "more:t-more", "skills:t-skills", "clock:t-clock", "csource:csource", "nums:t-nums", "numnote:numnote", "all:all", "writertext:writertext", "hire:t-hire", "hiretext:hiretext", "hirego:hirego", "back:back"].forEach(p => { const [k, id] = p.split(":"); $(id).textContent = t(TEXT[k]); });
   spin.setAttribute("aria-label", t(TEXT.drag));
   $("nav").replaceChildren(...["story", "work", "skills", "writer"].map((id, j) => { const a = el("a", "", TEXT.nav[L][j]); a.href = "#" + id; return a; }));
   ri = 0; roll.style.transition = "none"; roll.style.transform = ""; const w = TEXT.kinds[L]; roll.replaceChildren(...[...w, w[0]].map(x => el("span", "", x)));
@@ -257,6 +295,7 @@ function speakAll(i) { L = i; document.documentElement.lang = LANGS[i]; document
   NK.forEach((k, j) => { const d = $("dl").children[j]; d.children[0].textContent = t(TEXT.num[k]); d.children[1].textContent = big(NOW[k]); });
   $("t-writer").replaceChildren(...TEXT.writer[L].map(x => el("span", "", x)));
   if (NOW.writer) { const a = el("a", "go", t(TEXT.writeropen)); a.href = NOW.writer; $("door").replaceChildren(a); } else $("door").textContent = t(TEXT.writersoon);
+  counts(); tick();
   [...$("lang").children].forEach((b, j) => b.setAttribute("aria-pressed", j == i)); }
 LANGS.forEach((l, i) => { const b = el("button", "", l.toUpperCase()); b.type = "button"; b.lang = l; b.onclick = () => { try { localStorage.setItem("lang", l); } catch {} speakAll(i); scrub(); }; $("lang").append(b); });
 let want = new URLSearchParams(location.search).get("lang"); try { want ??= localStorage.getItem("lang"); } catch {}

@@ -2,19 +2,16 @@
 that is already in place. Order: de, es, fr. A text without an entry stays English and build.py names it."""
 WORDS = {
 # hero
-"Linda Mosep: games, bots, apps and AI agents. {} since the first commit. The character has 24 rods of hair, one for each hour of the day.": (
- "Linda Mosep: Spiele, Bots, Apps und KI-Agenten. {} seit dem ersten Commit. Das Haar der Figur besteht aus 24 Stäben, einem pro Stunde des Tages.",
- "Linda Mosep: juegos, bots, apps y agentes de IA. {} desde el primer commit. El pelo del personaje son 24 varillas, una por cada hora del día.",
- "Linda Mosep\u00a0: jeux, bots, applis et agents IA. {} depuis le premier commit. Les cheveux du personnage sont 24 tiges, une par heure de la journée."),
+"Linda Mosep: games, bots, apps and AI agents. First commit on {}. The character has 24 rods of hair, one for each hour of the day.": (
+ "Linda Mosep: Spiele, Bots, Apps und KI-Agenten. Erster Commit am {}. Das Haar der Figur besteht aus 24 Stäben, einem pro Stunde des Tages.",
+ "Linda Mosep: juegos, bots, apps y agentes de IA. Primer commit el {}. El pelo del personaje son 24 varillas, una por cada hora del día.",
+ "Linda Mosep\u00a0: jeux, bots, applis et agents IA. Premier commit le {}. Les cheveux du personnage sont 24 tiges, une par heure de la journée."),
 "GAMES": ("SPIELE", "JUEGOS", "JEUX"), "BOTS": ("BOTS", "BOTS", "BOTS"), "APPS": ("APPS", "APPS", "APPLIS"), "AI AGENTS": ("KI-AGENTEN", "AGENTES IA", "AGENTS IA"),
 "The hair is a clock: 24 rods, one per hour. The longer the rod, the more I typed to my agents in that hour. Lime is the busiest, 15:00 {}. Set on {}.": (
  "Das Haar ist eine Uhr: 24 Stäbe, einer pro Stunde. Je länger der Stab, desto mehr habe ich in dieser Stunde an meine Agenten geschrieben. Limette ist die stärkste, 15:00 {}. Stand {}.",
  "El pelo es un reloj: 24 varillas, una por hora. Cuanto más larga, más escribí a mis agentes en esa hora. La lima es la más activa, las 15:00 {}. Medido el {}.",
  "Les cheveux sont une horloge\u00a0: 24 tiges, une par heure. Plus la tige est longue, plus j'ai écrit à mes agents à cette heure. La verte est la plus chargée, 15:00 {}. Mesuré le {}."),
-"{} since the first commit": ("{} seit dem ersten Commit", "{} desde el primer commit", "{} depuis le premier commit"),
-"{} years and {} months": ("{} Jahre und {} Monate", "{} años y {} meses", "{} ans et {} mois"),
-"{} years and 1 month": ("{} Jahre und 1 Monat", "{} años y 1 mes", "{} ans et 1 mois"),
-"{} years": ("{} Jahre", "{} años", "{} ans"),
+"First commit on {}": ("Erster Commit am {}", "Primer commit el {}", "Premier commit le {}"),
 "Lintech Studio": ("Lintech Studio",) * 3,
 # story
 "SCHOOL": ("SCHULE", "INSTITUTO", "LYCÉE"), "FIRST BOTS": ("ERSTE BOTS", "PRIMEROS BOTS", "PREMIERS BOTS"), "BY HAND": ("VON HAND", "A MANO", "À LA MAIN"), "AI": ("KI", "IA", "IA"),
