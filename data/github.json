@@ -1,50 +1,50 @@
 {
  "generated": "2026-12-22",
  "repos": {
-  "own": 64,
+  "own": 88,
   "public": 29,
-  "private": 35
+  "private": 59
  },
  "languages": [
   {
-   "name": "C#",
-   "pct": 34.4,
-   "lines": 584900
+   "name": "HTML",
+   "pct": 39.9,
+   "lines": 1380100
   },
   {
    "name": "TypeScript",
-   "pct": 33.2,
-   "lines": 565100
+   "pct": 18.5,
+   "lines": 639800
+  },
+  {
+   "name": "C#",
+   "pct": 16.9,
+   "lines": 584900
   },
   {
    "name": "JavaScript",
-   "pct": 20.1,
-   "lines": 342300
-  },
-  {
-   "name": "HTML",
-   "pct": 3.4,
-   "lines": 58100
+   "pct": 16.1,
+   "lines": 557300
   },
   {
    "name": "Python",
-   "pct": 3.1,
-   "lines": 53300
+   "pct": 5.1,
+   "lines": 176700
   },
   {
    "name": "CSS",
-   "pct": 3.1,
-   "lines": 52700
+   "pct": 1.8,
+   "lines": 62900
   },
   {
    "name": "Rust",
-   "pct": 0.7,
-   "lines": 12500
+   "pct": 0.4,
+   "lines": 14500
   },
   {
-   "name": "Dart",
-   "pct": 0.7,
-   "lines": 11600
+   "name": "Shell",
+   "pct": 0.4,
+   "lines": 13400
   }
  ]
 }
