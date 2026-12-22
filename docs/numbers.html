@@ -120,6 +120,7 @@ footer a{color:var(--fg)}
     <div class="live" id="live" data-s="wait"><i></i><span></span></div>
   </header>
   <div class="strip" id="strip"></div>
+  <p class="note" id="fix"></p>
   <div id="app" class="grid"></div>
   <footer>
     <span><span id="f-data">Data</span>: <a href="https://github.com/LindaMosep/lindamosep/tree/live">live.json, tokens.json, series.json</a></span>
@@ -322,11 +323,12 @@ const load = () => Promise.all([get("ai.json"), get("tokens.json"), get("code.js
   .then(([ai, tk, code, ser]) => { at = Date.now(); const key = JSON.stringify([ai, tk, code, ser && ser.at]); if (key === last) return;
     const again = D; D = {ai, tk, code, ser}; last = key; if (again) { feed(); drawStrip(); } else { render(); drawStrip(); } });
 load().catch(() => { document.getElementById("app").innerHTML = `<p class="err c12">${esc(t("err"))}</p>`; });
-Live.on(() => { drawStrip(); drawLine(); feed(); });
+let fed = 0, due = 0;
+Live.on(() => { drawStrip(); drawLine(); clearTimeout(due); due = setTimeout(() => { fed = Date.now(); feed(); }, Math.max(0, fed + 2000 - Date.now())); });   // numbers at once, the chart every 2 s
 setInterval(() => { if (document.hidden) return; drawLine(); if (Date.now() - at > 5 * 60 * 1000) { at = Date.now(); load().catch(() => { at = Date.now() - 4 * 60 * 1000; }); } }, 1000);
 
 function speak(i) { L = i; document.documentElement.lang = LANGS[i]; document.title = t("title") + " · Linda Mosep"; const h = document.getElementById("h1"); h.replaceChildren(NT.h1[i][0] + " ", Object.assign(document.createElement("span"), {textContent: NT.h1[i][1]}));
-  for (const [id, k] of [["sub", "sub"], ["f-data", "data"], ["f-3d", "d3"], ["f-repos", "repos"], ["f-back", "back"]]) document.getElementById(id).textContent = t(k);
+  for (const [id, k] of [["sub", "sub"], ["fix", "fix"], ["f-data", "data"], ["f-3d", "d3"], ["f-repos", "repos"], ["f-back", "back"]]) document.getElementById(id).textContent = t(k);
   [...document.getElementById("lang").children].forEach((b, j) => b.setAttribute("aria-pressed", j == i)); drawStrip(); drawLine(); if (D) render(); }
 LANGS.forEach((l, i) => { const b = $(`<button type="button" lang="${l}">${l.toUpperCase()}</button>`); b.onclick = () => { try { localStorage.setItem("lang", l); } catch {} speak(i); }; document.getElementById("lang").append(b); });
 let want = new URLSearchParams(location.search).get("lang"); try { want ??= localStorage.getItem("lang"); } catch {}
