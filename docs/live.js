@@ -30,14 +30,14 @@ const Live = (() => {
   function open() { clearTimeout(again); if (es || document.hidden) return;
     const s = es = new EventSource(STREAM); let quiet = setTimeout(lost, 8000);
     function lost() { clearTimeout(quiet); if (es !== s) return; s.close(); es = null; const had = on; on = false;      // our own retry: a browser gives up for good after an error page
-      if (!document.hidden) { again = setTimeout(open, Math.min(30, 2 ** tries++) * 1000 + Math.random() * 500); if (had || !data) load().finally(plan); else { plan(); tell(); } } }
+      if (!document.hidden) { again = setTimeout(open, Math.min(30, 2 ** tries++) * 1000 + Math.random() * 500); if (had || !data) load().finally(plan); else { if (!timer) plan(); tell(); } } }
     s.onerror = lost;
     s.addEventListener("beat", () => { clearTimeout(quiet); quiet = setTimeout(lost, 40000); });
     s.onmessage = (e) => { let d; try { d = JSON.parse(e.data); d.at = Math.floor(d.at / 1000); } catch { return; } if (!ok(d) || es !== s) return;
-      clearTimeout(quiet); quiet = setTimeout(lost, 40000); clearTimeout(timer); on = true; failed = false; tries = 0; data = d; tell(); }; }
-  function plan() { clearTimeout(timer); if (document.hidden || on) return;   // just after the next half minute, spread out a little
-    timer = setTimeout(() => load().finally(plan), STEP * 1000 - (Date.now() - SHIFT * 1000) % (STEP * 1000) + 300 + Math.random() * 2000); }
-  document.addEventListener("visibilitychange", () => { if (document.hidden) { clearTimeout(timer); clearTimeout(again); es?.close(); es = null; on = false; } else { tries = 0; open(); } });
+      clearTimeout(quiet); quiet = setTimeout(lost, 40000); clearTimeout(timer); timer = 0; on = true; failed = false; tries = 0; data = d; tell(); }; }
+  function plan() { clearTimeout(timer); timer = 0; if (document.hidden || on) return;   // just after the next half minute, spread out a little
+    timer = setTimeout(() => { timer = 0; load().finally(plan); }, STEP * 1000 - (Date.now() - SHIFT * 1000) % (STEP * 1000) + 300 + Math.random() * 2000); }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { clearTimeout(timer); timer = 0; clearTimeout(again); es?.close(); es = null; on = false; } else { tries = 0; open(); } });
   const age = () => data ? Math.max(0, Math.round(Date.now() / 1000 - data.at)) : null;
   function line(L = 0, lang = "en") {      // the sentence under the numbers, and whether they are current
     const say = (k, o = {}) => TEXT[k][L].replace(/\{(\w+)\}/g, (_, x) => o[x]);
