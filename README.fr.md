@@ -33,6 +33,8 @@
 <a href="https://www.fiverr.com/lindamosep"><picture><source media="(max-width: 920px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/fr/hire-light-narrow.svg"><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/fr/hire-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/fr/hire-light.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/fr/hire-dark.svg" alt="Travaillez avec moi sur Fiverr : 5,0 sur 291 avis, dont 288 à cinq étoiles. Plus de 400 commandes selon mon propre décompte." width="820"></picture></a>
 </p>
 
+**Jouer dans le navigateur :** [Fryway](https://fryway.gomm.bot), [Lumen Siege](https://lintechdev.com/work/lumen-siege/), [Lumen Siege Classic](https://lintechdev.com/work/topdown/), [Lantern Run](https://lintechdev.com/work/platformer/), [Ridgeline Rally](https://lintechdev.com/work/racer3d/), [Glow Garden](https://lintechdev.com/work/puzzle/), [Emberwake Isle II](https://lintechdev.com/work/emberwake2/), [Emberwake Isle](https://lintechdev.com/work/adventure3d/), [Lantern Table](https://lintechdev.com/work/lantern-table/)
+
 **Open source :** [bots Discord en C#](https://github.com/LindaMosep?tab=repositories&q=Discord), [service de synthèse vocale en Python](https://github.com/LindaMosep/VoiceProcessingProject-public), [générateur de codes QR en C#](https://github.com/LindaMosep/QR-Code-Generator)
 
 **Contact :** uniquement sur Fiverr, [fiverr.com/lindamosep](https://www.fiverr.com/lindamosep)

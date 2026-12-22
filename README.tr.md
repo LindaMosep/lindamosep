@@ -33,6 +33,8 @@
 <a href="https://www.fiverr.com/lindamosep"><picture><source media="(max-width: 920px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/tr/hire-light-narrow.svg"><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/tr/hire-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/tr/hire-light.svg"><img src="https://raw.githubusercontent.com/LindaMosep/lindamosep/main/assets/tr/hire-dark.svg" alt="Fiverr'da benimle çalış: 291 yorumdan 5,0, 288 tanesi beş yıldız. Kendi sayımıma göre 400'den fazla sipariş." width="820"></picture></a>
 </p>
 
+**Tarayıcıda oyna:** [Fryway](https://fryway.gomm.bot), [Lumen Siege](https://lintechdev.com/work/lumen-siege/), [Lumen Siege Classic](https://lintechdev.com/work/topdown/), [Lantern Run](https://lintechdev.com/work/platformer/), [Ridgeline Rally](https://lintechdev.com/work/racer3d/), [Glow Garden](https://lintechdev.com/work/puzzle/), [Emberwake Isle II](https://lintechdev.com/work/emberwake2/), [Emberwake Isle](https://lintechdev.com/work/adventure3d/), [Lantern Table](https://lintechdev.com/work/lantern-table/)
+
 **Açık kaynak:** [C# ile Discord botları](https://github.com/LindaMosep?tab=repositories&q=Discord), [Python ile metin okuma servisi](https://github.com/LindaMosep/VoiceProcessingProject-public), [C# ile QR kod üretici](https://github.com/LindaMosep/QR-Code-Generator)
 
 **İletişim:** Yalnızca Fiverr, [fiverr.com/lindamosep](https://www.fiverr.com/lindamosep)
