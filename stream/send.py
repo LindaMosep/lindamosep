@@ -296,7 +296,7 @@ class Logs:
                 if not r:
                     break
                 yield r[0], p, r[1]
-                if self.pos.get(p, [0])[0] != r[1][0]:
+                if self.pos.get(p) != r[1]:
                     break                # not accepted yet
         for p in list(self.db):
             try:

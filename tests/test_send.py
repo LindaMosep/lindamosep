@@ -75,6 +75,14 @@ class Reader(unittest.TestCase):
         self.assertEqual(self.step(), 4)
         self.assertEqual(len(self.got), 4)
 
+    def test_each_file_is_handed_out_once_until_it_is_accepted(self):
+        self.put(answer(1))
+        self.step()
+        self.logs.pos = {p: v[:2] for p, v in self.logs.pos.items()}
+        news = self.logs.news()
+        self.assertEqual(next(news)[0], [])
+        self.assertIsNone(next(news, None))             # the same entry again and again would hold back every other file
+
     def test_replaced_and_rewritten_files(self):
         self.put("".join(answer(i) for i in range(5)))
         self.step()
