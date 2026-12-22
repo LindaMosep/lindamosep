@@ -67,6 +67,7 @@ cat > $U/token-stream-copy.service <<X
 Description=Token counts: minute copy on GitHub
 [Service]
 Type=oneshot
+Environment=HOME=/root
 ExecStart=/root/tokstat/live.sh quick
 X
 cat > $U/token-stream-copy.timer <<X

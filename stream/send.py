@@ -134,7 +134,7 @@ class Logs:
         try:
             with open(state, encoding="utf-8") as f:
                 d = json.load(f)
-            self.pos, self.t_day = d["pos"], d.get("day", self.t_day)
+            self.pos, self.t_day = d["pos"], d.get("day", 0)      # the first version kept no day: reread recent logs at once
         except (OSError, ValueError, KeyError):
             pass
         self.files, self.dirs, self.db, self.bad, self.why, self.denied = {}, {}, {}, 0, {}, set()
