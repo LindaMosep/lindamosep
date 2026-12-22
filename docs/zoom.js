@@ -6,7 +6,7 @@ function ZoomChart(root, {fmt, words, colors, lang = "en", height = 260, onTip =
   root.classList.add("zoom"); cv.tabIndex = 0; cv.setAttribute("role", "img"); cv.style.height = height + "px"; hint.className = "zhint"; said.className = "note"; said.setAttribute("aria-live", "polite");
   root.append(cv, hint, said);
   let days = [], hours = null, lo = 0, hi = 1, a = 0, b = 1, ta = 0, tb = 1, top = 1, on = null, bars = [], unit = "day", hot = -1, engaged = false, raf = 0, W = 0, talk = 0, hintT = 0;
-  const P = 46, FOOT = 24, HEAD = 10, clamp = (x, l, h) => Math.max(l, Math.min(h, x));
+  const P = 56, FOOT = 24, HEAD = 10, clamp = (x, l, h) => Math.max(l, Math.min(h, x));
   const plot = () => Math.max(1, W - P);
   const pickUnit = (x, y) => y - x >= 150 * D ? "month" : y - x >= 4 * D || !hours || x < hours.t0 - H ? "day" : "hour";
   const monthStart = (t, add = 0) => { const d = new Date(t * 1000); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + add, 1) / 1000; };
@@ -46,7 +46,7 @@ function ZoomChart(root, {fmt, words, colors, lang = "en", height = 260, onTip =
   function speak() { clearTimeout(talk); talk = setTimeout(() => { const u = pickUnit(ta, tb), r = collect(u, ta, tb); if (!r.length) { said.textContent = words("empty"); return; }
     const day = {day: "numeric", month: "short", year: "numeric"}, x = Math.max(ta, r[0].t0), y = Math.min(tb, r.at(-1).t1) - 1, long = {...day, hour: "2-digit", minute: "2-digit"};
     const range = f(x, u == "hour" ? long : day) + " – " + f(y, u == "hour" ? long : day), sum = r.reduce((p, q) => p + q.sum, 0);
-    said.textContent = words("said", {range, unit: words(u), sum: fmt(sum)}) + (u == "hour" ? " " + words("hournote") : ""); cv.setAttribute("aria-label", said.textContent + " " + words("keys")); }, 180); }
+    said.textContent = words("said", {range, unit: words(u), sum: fmt(sum)}) + (u == "hour" ? ". " + words("hournote") : ""); cv.setAttribute("aria-label", said.textContent + " " + words("keys")); }, 180); }
   function view(x, y) { const full = hi - lo; let w = clamp(y - x, Math.min(MIN, full), full); const mid = (x + y) / 2; x = clamp(mid - w / 2, lo, hi - w); 
     if (w < 4 * D && (!hours || x < hours.t0 - H)) { w = Math.min(full, Math.max(w, 4 * D)); x = clamp(mid - w / 2, lo, hi - w); }     // no hours that far back
     ta = x; tb = x + w; hot = -1; onTip(null); paint(); speak(); }
@@ -85,5 +85,5 @@ function ZoomChart(root, {fmt, words, colors, lang = "en", height = 260, onTip =
     set(d, hr) { const first = !days.length, wasFull = isFull(), atEnd = tb >= hi - 1, w = tb - ta; days = Object.entries(d).map(([k, v]) => [Date.parse(k + "T00:00:00Z") / 1000, v]).sort((p, q) => p[0] - q[0]); hours = hr;
       if (!days.length) return speak(); lo = days[0][0]; hi = days.at(-1)[0] + D; if (first) { a = ta = lo; b = tb = hi; top = 1; } else if (wasFull) { ta = lo; tb = hi; } else if (atEnd) { ta = Math.max(lo, hi - w); tb = hi; } paint(); speak(); },
     only(s) { on = s; paint(); speak(); }, colors(c) { colors = c; paint(); }, lang(l) { lang = l; paint(); speak(); },
-    in: () => zoomAt(2), out: () => zoomAt(.5), reset, last(n) { view(hi - n * D, hi); }, view: () => ({a: ta, b: tb, lo, hi, unit: pickUnit(ta, tb)}), bars: () => collect(pickUnit(ta, tb), ta, tb), settled: () => a == ta && b == tb && !raf };
+    in: () => zoomAt(2), out: () => zoomAt(.5), reset, last(n) { const e = n < 4 && hours ? Math.min(hi, hours.t0 + hours.v.length * H) : hi; view(e - n * D, e); }, view: () => ({a: ta, b: tb, lo, hi, unit: pickUnit(ta, tb)}), bars: () => collect(pickUnit(ta, tb), ta, tb), settled: () => a == ta && b == tb && !raf };
 }
