@@ -1,15 +1,15 @@
 {
  "generated": "2026-12-24",
  "repos": {
-  "own": 88,
-  "public": 29,
+  "own": 89,
+  "public": 30,
   "private": 59
  },
  "languages": [
   {
    "name": "HTML",
    "pct": 39.9,
-   "lines": 1380100
+   "lines": 1380700
   },
   {
    "name": "TypeScript",
@@ -24,17 +24,17 @@
   {
    "name": "JavaScript",
    "pct": 16.1,
-   "lines": 557300
+   "lines": 558100
   },
   {
    "name": "Python",
-   "pct": 5.1,
-   "lines": 176700
+   "pct": 5.2,
+   "lines": 181700
   },
   {
    "name": "CSS",
    "pct": 1.8,
-   "lines": 62900
+   "lines": 63000
   },
   {
    "name": "Rust",
@@ -44,7 +44,7 @@
   {
    "name": "Shell",
    "pct": 0.4,
-   "lines": 13400
+   "lines": 13500
   }
  ]
 }
